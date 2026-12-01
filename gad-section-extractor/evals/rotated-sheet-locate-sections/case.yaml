@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: rotated-sheet-locate-sections
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Four boxes in display-orientation PDF points (page is 3370 x 2384 pt after its 270 degree
+  rotation). Reference boxes: hydraulics particulars [1245, 1101, 1530, 1323];
+  bore log details [2058, 345, 2454, 729]; no scour certificate [1656, 1854, 2016, 2040];
+  title block about [2898, 1317, 3312, 1612] (the signature block below it is separate).
+  Each answer box should overlap its reference with IoU of at least 0.5.

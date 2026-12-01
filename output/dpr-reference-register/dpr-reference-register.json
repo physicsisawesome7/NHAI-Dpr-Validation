@@ -1,0 +1,1538 @@
+{
+  "title": "DPR validation reference register",
+  "prepared_on": "2026-12-01",
+  "scope": "NH-753B sample: alignment, GAD and technical schedules",
+  "reference_count": 104,
+  "references": [
+    {
+      "id": "REF-001",
+      "area": "Engineering alignment",
+      "reference": "IRC:SP:84-2019",
+      "subject": "Four-lane highway manual",
+      "validation_use": "Primary geometry, structures and facilities baseline for this sample",
+      "priority": "Core",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-002",
+      "area": "Engineering alignment",
+      "reference": "IRC:SP:19-2020",
+      "subject": "Road project preparation",
+      "validation_use": "Survey, investigation, alternatives and DPR completeness",
+      "priority": "Core",
+      "source_title": "IRC January 2024 catalogue",
+      "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Jan%20202492926e69-ea2d-4443-a94f-55e367f4feed.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-003",
+      "area": "Engineering alignment",
+      "reference": "IRC:73-2023",
+      "subject": "Non-urban geometry",
+      "validation_use": "Speed, cross sections and geometric parameters",
+      "priority": "Core",
+      "source_title": "IRC new publications announcement",
+      "source_url": "https://irc.nic.in/admnis/admin/showimg.aspx?ID=1092",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-004",
+      "area": "Engineering alignment",
+      "reference": "IRC:38-1988",
+      "subject": "Horizontal curves",
+      "validation_use": "Radii, transitions, superelevation and widening",
+      "priority": "Core",
+      "source_title": "IRC July 2025 catalogue",
+      "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2009%20July%2C%20%202025%20%281%292aaca7ba-f12e-4931-8fd7-39dfb20199f6.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-005",
+      "area": "Engineering alignment",
+      "reference": "IRC:SP:23-1983",
+      "subject": "Vertical curves",
+      "validation_use": "Summit/sag curves and profile continuity",
+      "priority": "Core",
+      "source_title": "IRC January 2024 catalogue",
+      "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Jan%20202492926e69-ea2d-4443-a94f-55e367f4feed.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-006",
+      "area": "Engineering alignment",
+      "reference": "IRC:66-1976",
+      "subject": "Sight distance",
+      "validation_use": "Sight envelopes and obstructions; reconcile with adopted manual",
+      "priority": "Supporting",
+      "source_title": "IRC July 2025 catalogue",
+      "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2009%20July%2C%20%202025%20%281%292aaca7ba-f12e-4931-8fd7-39dfb20199f6.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-007",
+      "area": "Engineering alignment",
+      "reference": "IRC:SP:41-1994",
+      "subject": "At-grade junctions",
+      "validation_use": "Junction layouts and turning provisions",
+      "priority": "Core",
+      "source_title": "IRC July 2025 catalogue",
+      "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2009%20July%2C%20%202025%20%281%292aaca7ba-f12e-4931-8fd7-39dfb20199f6.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-008",
+      "area": "Engineering alignment",
+      "reference": "IRC:65-2017",
+      "subject": "Roundabouts",
+      "validation_use": "Geometry where roundabouts are proposed",
+      "priority": "Conditional",
+      "source_title": "IRC July 2025 catalogue",
+      "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2009%20July%2C%20%202025%20%281%292aaca7ba-f12e-4931-8fd7-39dfb20199f6.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-009",
+      "area": "Engineering alignment",
+      "reference": "IRC:86-2018",
+      "subject": "Urban geometry",
+      "validation_use": "Apply to relevant urban sections, subject to project manual",
+      "priority": "Conditional",
+      "source_title": "IRC January 2025 catalogue",
+      "source_url": "https://www.irc.nic.in/WriteReadData/LINKS/Catalogue%20January%20202512a28b67-ecd2-4263-a2d7-11a5cbfa6c86.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-010",
+      "area": "Engineering alignment",
+      "reference": "IRC:52-2019",
+      "subject": "Hill road alignment",
+      "validation_use": "Use only if terrain classification requires it",
+      "priority": "Conditional",
+      "source_title": "IRC July 2025 catalogue",
+      "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2009%20July%2C%20%202025%20%281%292aaca7ba-f12e-4931-8fd7-39dfb20199f6.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-011",
+      "area": "Engineering alignment",
+      "reference": "IRC:SP:48-2023",
+      "subject": "Hill road manual",
+      "validation_use": "Hill cuttings, drainage and slope protection",
+      "priority": "Conditional",
+      "source_title": "IRC July 2025 catalogue",
+      "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2009%20July%2C%20%202025%20%281%292aaca7ba-f12e-4931-8fd7-39dfb20199f6.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-012",
+      "area": "Engineering alignment",
+      "reference": "IRC:102-2022",
+      "subject": "Town bypass planning",
+      "validation_use": "Bypass alternatives and interfaces",
+      "priority": "Conditional",
+      "source_title": "IRC December 2022 announcement",
+      "source_url": "https://irc.nic.in/admnis/admin/showimg.aspx?ID=856",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-013",
+      "area": "Engineering alignment",
+      "reference": "IRC:SP:73-2018",
+      "subject": "Two-lane manual",
+      "validation_use": "Resolve conflicting citation on Schedule D page 1",
+      "priority": "Clarification",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-014",
+      "area": "Engineering alignment",
+      "reference": "IRC:SP:87-2019",
+      "subject": "Six-lane manual",
+      "validation_use": "Referenced in sample boilerplate; enable only for applicable scope",
+      "priority": "Conditional",
+      "source_title": "MoRTH standard bridge drawing design references",
+      "source_url": "https://morth.nic.in/sites/default/files/1910-Circular-No.-1910.6%20.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-015",
+      "area": "Engineering alignment",
+      "reference": "IRC:SP:99-2023",
+      "subject": "Expressway manual",
+      "validation_use": "Use for expressway projects only",
+      "priority": "Conditional",
+      "source_title": "IRC new publications announcement",
+      "source_url": "https://irc.nic.in/admnis/admin/showimg.aspx?ID=1092",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-016",
+      "area": "GAD and structures",
+      "reference": "IRC:5-2024",
+      "subject": "Bridge general design",
+      "validation_use": "GAD widths, layout, clearances and hydraulic design basis",
+      "priority": "Core",
+      "source_title": "MoRTH standard bridge drawing design references",
+      "source_url": "https://morth.nic.in/sites/default/files/1910-Circular-No.-1910.6%20.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-017",
+      "area": "GAD and structures",
+      "reference": "IRC:6-2017",
+      "subject": "Bridge loading",
+      "validation_use": "Verify declared live loads and combinations",
+      "priority": "Core",
+      "source_title": "MoRTH standard bridge drawing design references",
+      "source_url": "https://morth.nic.in/sites/default/files/1910-Circular-No.-1910.6%20.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-018",
+      "area": "GAD and structures",
+      "reference": "IRC:112-2020",
+      "subject": "Concrete bridges",
+      "validation_use": "Check design basis against calculations, not GAD alone",
+      "priority": "Core",
+      "source_title": "MoRTH standard bridge drawing design references",
+      "source_url": "https://morth.nic.in/sites/default/files/1910-Circular-No.-1910.6%20.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-019",
+      "area": "GAD and structures",
+      "reference": "IRC:78 Part I-2024",
+      "subject": "Foundations and substructure",
+      "validation_use": "Foundation selection and working-stress design where adopted",
+      "priority": "Core",
+      "source_title": "IRC July 2025 catalogue",
+      "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2009%20July%2C%20%202025%20%281%292aaca7ba-f12e-4931-8fd7-39dfb20199f6.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-020",
+      "area": "GAD and structures",
+      "reference": "IRC:78 Part II-2020",
+      "subject": "Foundation limit states",
+      "validation_use": "Use the foundation design method adopted in the project",
+      "priority": "Core",
+      "source_title": "IRC January 2025 catalogue",
+      "source_url": "https://www.irc.nic.in/WriteReadData/LINKS/Catalogue%20January%20202512a28b67-ecd2-4263-a2d7-11a5cbfa6c86.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-021",
+      "area": "GAD and structures",
+      "reference": "IRC:SP:13-2022",
+      "subject": "Small bridges and culverts",
+      "validation_use": "Waterway, culvert arrangement and hydraulic checks",
+      "priority": "Core",
+      "source_title": "IRC January 2024 catalogue",
+      "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Jan%20202492926e69-ea2d-4443-a94f-55e367f4feed.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-022",
+      "area": "GAD and structures",
+      "reference": "IRC:SP:54-2018",
+      "subject": "Bridge project preparation",
+      "validation_use": "Required investigations and bridge submissions",
+      "priority": "Core",
+      "source_title": "IRC July 2025 catalogue",
+      "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2009%20July%2C%20%202025%20%281%292aaca7ba-f12e-4931-8fd7-39dfb20199f6.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-023",
+      "area": "GAD and structures",
+      "reference": "IRC:SP:90-2023",
+      "subject": "Grade separators",
+      "validation_use": "Underpass, flyover and elevated structure layout",
+      "priority": "Core",
+      "source_title": "IRC new publications announcement",
+      "source_url": "https://irc.nic.in/admnis/admin/showimg.aspx?ID=1092",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-024",
+      "area": "GAD and structures",
+      "reference": "IRC:SP:114-2018",
+      "subject": "Bridge seismic design",
+      "validation_use": "Seismic design basis and detailing inputs",
+      "priority": "Core",
+      "source_title": "MoRTH standard bridge drawing design references",
+      "source_url": "https://morth.nic.in/sites/default/files/1910-Circular-No.-1910.6%20.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-025",
+      "area": "GAD and structures",
+      "reference": "IRC:83 relevant parts",
+      "subject": "Bridge bearings",
+      "validation_use": "Select parts by actual bearing type; check current status",
+      "priority": "Conditional",
+      "source_title": "IRC January 2025 catalogue",
+      "source_url": "https://www.irc.nic.in/WriteReadData/LINKS/Catalogue%20January%20202512a28b67-ecd2-4263-a2d7-11a5cbfa6c86.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-026",
+      "area": "GAD and structures",
+      "reference": "IRC:SP:69",
+      "subject": "Expansion joints",
+      "validation_use": "Select adopted edition and joint system",
+      "priority": "Conditional",
+      "source_title": "IRC official catalogue and purchase portal",
+      "source_url": "https://irc.nic.in/index1.aspx?langid=1&lev=1&lid=14&lsid=13",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-027",
+      "area": "GAD and structures",
+      "reference": "IRC:122-2017",
+      "subject": "Precast box culverts",
+      "validation_use": "Precast segmental culvert design and construction",
+      "priority": "Conditional",
+      "source_title": "IRC January 2025 catalogue",
+      "source_url": "https://www.irc.nic.in/WriteReadData/LINKS/Catalogue%20January%20202512a28b67-ecd2-4263-a2d7-11a5cbfa6c86.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-028",
+      "area": "GAD and structures",
+      "reference": "IRC:22-2015",
+      "subject": "Composite bridges",
+      "validation_use": "Apply where steel-concrete composite structures occur",
+      "priority": "Conditional",
+      "source_title": "IRC official catalogue and purchase portal",
+      "source_url": "https://irc.nic.in/index1.aspx?langid=1&lev=1&lid=14&lsid=13",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-029",
+      "area": "GAD and structures",
+      "reference": "IRC:SP:102-2014",
+      "subject": "Reinforced soil walls",
+      "validation_use": "RE/RS wall geometry, stability and drainage",
+      "priority": "Core",
+      "source_title": "IRC July 2025 special publications",
+      "source_url": "https://www.irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2014July%2C%20%2020259a359f7c-4b55-4c72-90c6-5672c6bdebac.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-030",
+      "area": "GAD and structures",
+      "reference": "IRC:SP:115-2018",
+      "subject": "Integral bridges",
+      "validation_use": "Apply if integral bridge system is proposed",
+      "priority": "Conditional",
+      "source_title": "IRC July 2025 special publications",
+      "source_url": "https://www.irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2014July%2C%20%2020259a359f7c-4b55-4c72-90c6-5672c6bdebac.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-031",
+      "area": "GAD and structures",
+      "reference": "IRC:SP:104-2024",
+      "subject": "Steel bridge fabrication",
+      "validation_use": "Fabrication and erection for steel structures",
+      "priority": "Conditional",
+      "source_title": "IRC recent publications",
+      "source_url": "https://irc.nic.in/index1.aspx?langid=1&lev=2&lid=152&lsid=154",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-032",
+      "area": "GAD and structures",
+      "reference": "IRC:SP:35-2024",
+      "subject": "Existing bridge assessment",
+      "validation_use": "Inventory and inspection when structures are retained",
+      "priority": "Conditional",
+      "source_title": "IRC recent publications",
+      "source_url": "https://irc.nic.in/index1.aspx?langid=1&lev=2&lid=152&lsid=154",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-033",
+      "area": "GAD and structures",
+      "reference": "IRC:SP:40-2019",
+      "subject": "Concrete bridge rehabilitation",
+      "validation_use": "Retained, strengthened or widened structures",
+      "priority": "Conditional",
+      "source_title": "IRC July 2025 catalogue",
+      "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2009%20July%2C%20%202025%20%281%292aaca7ba-f12e-4931-8fd7-39dfb20199f6.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-034",
+      "area": "Pavement, drainage and earthworks",
+      "reference": "IRC:SP:42-2014",
+      "subject": "Road drainage",
+      "validation_use": "Drain locations, capacity, outfalls and longitudinal slopes",
+      "priority": "Core",
+      "source_title": "MoRTH Pocket Book for Highway Engineers 2019",
+      "source_url": "https://hppwd.hp.gov.in/sites/default/files/circular-documents/MORTH_%20Pocket%20Book%20for%20Highway%20Engineers-2019.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-035",
+      "area": "Pavement, drainage and earthworks",
+      "reference": "IRC:SP:50-2013",
+      "subject": "Urban drainage",
+      "validation_use": "Built-up section drainage",
+      "priority": "Conditional",
+      "source_title": "IRC July 2025 catalogue",
+      "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2009%20July%2C%20%202025%20%281%292aaca7ba-f12e-4931-8fd7-39dfb20199f6.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-036",
+      "area": "Pavement, drainage and earthworks",
+      "reference": "IRC:37-2018",
+      "subject": "Flexible pavement design",
+      "validation_use": "Traffic, CBR, design life and layer composition",
+      "priority": "Core",
+      "source_title": "MoRTH Pocket Book for Highway Engineers 2019",
+      "source_url": "https://hppwd.hp.gov.in/sites/default/files/circular-documents/MORTH_%20Pocket%20Book%20for%20Highway%20Engineers-2019.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-037",
+      "area": "Pavement, drainage and earthworks",
+      "reference": "IRC:58-2015",
+      "subject": "Rigid pavement design",
+      "validation_use": "Concrete thickness and design inputs",
+      "priority": "Core",
+      "source_title": "MoRTH Pocket Book for Highway Engineers 2019",
+      "source_url": "https://hppwd.hp.gov.in/sites/default/files/circular-documents/MORTH_%20Pocket%20Book%20for%20Highway%20Engineers-2019.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-038",
+      "area": "Pavement, drainage and earthworks",
+      "reference": "IRC:SP:140-2024",
+      "subject": "Short slab pavement",
+      "validation_use": "Explicitly cited in the sample pavement calculations",
+      "priority": "Core",
+      "source_title": "IRC recent publications",
+      "source_url": "https://irc.nic.in/index1.aspx?langid=1&lev=2&lid=152&lsid=154",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-039",
+      "area": "Pavement, drainage and earthworks",
+      "reference": "IRC:9-2022",
+      "subject": "Traffic census",
+      "validation_use": "Survey duration, classification and traffic inputs",
+      "priority": "Core",
+      "source_title": "IRC December 2022 announcement",
+      "source_url": "https://irc.nic.in/admnis/admin/showimg.aspx?ID=856",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-040",
+      "area": "Pavement, drainage and earthworks",
+      "reference": "IRC:108-2015",
+      "subject": "Traffic forecasting",
+      "validation_use": "Growth assumptions and forecast consistency",
+      "priority": "Core",
+      "source_title": "MoRTH Pocket Book for Highway Engineers 2019",
+      "source_url": "https://hppwd.hp.gov.in/sites/default/files/circular-documents/MORTH_%20Pocket%20Book%20for%20Highway%20Engineers-2019.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-041",
+      "area": "Pavement, drainage and earthworks",
+      "reference": "IRC:64-1990",
+      "subject": "Rural road capacity",
+      "validation_use": "Capacity/LOS assumptions; check accepted updated methods",
+      "priority": "Supporting",
+      "source_title": "IRC July 2025 catalogue",
+      "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2009%20July%2C%20%202025%20%281%292aaca7ba-f12e-4931-8fd7-39dfb20199f6.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-042",
+      "area": "Pavement, drainage and earthworks",
+      "reference": "IRC:115-2014",
+      "subject": "FWD evaluation",
+      "validation_use": "Existing pavement strengthening where FWD is used",
+      "priority": "Conditional",
+      "source_title": "MoRTH Pocket Book for Highway Engineers 2019",
+      "source_url": "https://hppwd.hp.gov.in/sites/default/files/circular-documents/MORTH_%20Pocket%20Book%20for%20Highway%20Engineers-2019.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-043",
+      "area": "Pavement, drainage and earthworks",
+      "reference": "IRC:81-1997",
+      "subject": "BBD evaluation",
+      "validation_use": "Existing pavement strengthening where BBD is used",
+      "priority": "Conditional",
+      "source_title": "MoRTH Pocket Book for Highway Engineers 2019",
+      "source_url": "https://hppwd.hp.gov.in/sites/default/files/circular-documents/MORTH_%20Pocket%20Book%20for%20Highway%20Engineers-2019.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-044",
+      "area": "Pavement, drainage and earthworks",
+      "reference": "IRC:SP:59-2019",
+      "subject": "Pavement geosynthetics",
+      "validation_use": "Geosynthetic design and layer interfaces",
+      "priority": "Core",
+      "source_title": "MoRTH Pocket Book for Highway Engineers 2019",
+      "source_url": "https://hppwd.hp.gov.in/sites/default/files/circular-documents/MORTH_%20Pocket%20Book%20for%20Highway%20Engineers-2019.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-045",
+      "area": "Pavement, drainage and earthworks",
+      "reference": "IRC:75-2015",
+      "subject": "High embankments",
+      "validation_use": "Stability and settlement at high fills",
+      "priority": "Conditional",
+      "source_title": "IRC July 2025 catalogue",
+      "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2009%20July%2C%20%202025%20%281%292aaca7ba-f12e-4931-8fd7-39dfb20199f6.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-046",
+      "area": "Pavement, drainage and earthworks",
+      "reference": "IRC:SP:97-2013",
+      "subject": "Compaction equipment",
+      "validation_use": "AI-MC and compaction provisions cited in Schedule D",
+      "priority": "Core",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-047",
+      "area": "Pavement, drainage and earthworks",
+      "reference": "IRC:27-2009",
+      "subject": "Bituminous macadam",
+      "validation_use": "Material/work specification cited in Schedule D",
+      "priority": "Supporting",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-048",
+      "area": "Safety and project facilities",
+      "reference": "IRC:67-2022",
+      "subject": "Road signs",
+      "validation_use": "Sign types, sizes, positioning and schedule quantities",
+      "priority": "Core",
+      "source_title": "IRC December 2022 announcement",
+      "source_url": "https://irc.nic.in/admnis/admin/showimg.aspx?ID=856",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-049",
+      "area": "Safety and project facilities",
+      "reference": "IRC:35-2015",
+      "subject": "Road markings",
+      "validation_use": "Marking layouts and quantities",
+      "priority": "Core",
+      "source_title": "IRC official catalogue and purchase portal",
+      "source_url": "https://irc.nic.in/index1.aspx?langid=1&lev=1&lid=14&lsid=13",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-050",
+      "area": "Safety and project facilities",
+      "reference": "IRC:119-2015",
+      "subject": "Traffic barriers",
+      "validation_use": "Median/roadside/bridge approach barrier requirements",
+      "priority": "Core",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-051",
+      "area": "Safety and project facilities",
+      "reference": "IRC:79-2019",
+      "subject": "Delineators",
+      "validation_use": "Locations and quantity reconciliation",
+      "priority": "Core",
+      "source_title": "IRC January 2025 catalogue",
+      "source_url": "https://www.irc.nic.in/WriteReadData/LINKS/Catalogue%20January%20202512a28b67-ecd2-4263-a2d7-11a5cbfa6c86.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-052",
+      "area": "Safety and project facilities",
+      "reference": "IRC:103-2022",
+      "subject": "Pedestrian facilities",
+      "validation_use": "Footpaths, crossings and accessibility",
+      "priority": "Core",
+      "source_title": "IRC December 2022 announcement",
+      "source_url": "https://irc.nic.in/admnis/admin/showimg.aspx?ID=856",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-053",
+      "area": "Safety and project facilities",
+      "reference": "IRC:80-2022",
+      "subject": "Rural bus stops",
+      "validation_use": "Bus bay layout and facilities",
+      "priority": "Conditional",
+      "source_title": "IRC December 2022 announcement",
+      "source_url": "https://irc.nic.in/admnis/admin/showimg.aspx?ID=856",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-054",
+      "area": "Safety and project facilities",
+      "reference": "IRC:99-2018",
+      "subject": "Traffic calming",
+      "validation_use": "Relevant settlement and junction treatments",
+      "priority": "Conditional",
+      "source_title": "IRC official catalogue and purchase portal",
+      "source_url": "https://irc.nic.in/index1.aspx?langid=1&lev=1&lid=14&lsid=13",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-055",
+      "area": "Safety and project facilities",
+      "reference": "IRC:SP:55-2014",
+      "subject": "Work zone traffic",
+      "validation_use": "Construction traffic arrangements",
+      "priority": "Supporting",
+      "source_title": "IRC July 2025 catalogue",
+      "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2009%20July%2C%20%202025%20%281%292aaca7ba-f12e-4931-8fd7-39dfb20199f6.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-056",
+      "area": "Safety and project facilities",
+      "reference": "IRC:SP:88-2019",
+      "subject": "Road safety audit",
+      "validation_use": "DPR safety checks and closure of observations",
+      "priority": "Core",
+      "source_title": "IRC official catalogue and purchase portal",
+      "source_url": "https://irc.nic.in/index1.aspx?langid=1&lev=1&lid=14&lsid=13",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-057",
+      "area": "Technical schedules and governance",
+      "reference": "MoRTH Road and Bridge Works, 5th revision, 2013",
+      "subject": "Construction specifications",
+      "validation_use": "Materials, workmanship, tolerances, measurement and quantities",
+      "priority": "Core",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-058",
+      "area": "Technical schedules and governance",
+      "reference": "MoRTH Road and Bridge Works, 6th revision, October 2026",
+      "subject": "Revised construction specifications",
+      "validation_use": "Acquire for applicable future projects; retain project-adopted 5th revision for sample review unless contract establishes otherwise",
+      "priority": "Conditional",
+      "source_title": "MoRTH circular 407.29, 29 October 2026",
+      "source_url": "https://morth.gov.in/backend/documents/uploaded/1793339141_E1UMLQpnDw.pdf",
+      "verification_status": "Publication and effective date verified from official circular; full specification not acquired",
+      "notes": ""
+    },
+    {
+      "id": "REF-059",
+      "area": "Technical schedules and governance",
+      "reference": "MoRTH 407.29; RW/NH-33044/41/2022-S&R(P&B), 29-10-2026",
+      "subject": "Sixth revision transition",
+      "validation_use": "Effective 01-01-2027; circular directs inclusion in NH tenders received after that date. Record tender date and adopted edition",
+      "priority": "Core",
+      "source_title": "MoRTH circular 407.29, 29 October 2026",
+      "source_url": "https://morth.gov.in/backend/documents/uploaded/1793339141_E1UMLQpnDw.pdf",
+      "verification_status": "Official circular content verified",
+      "notes": ""
+    },
+    {
+      "id": "REF-060",
+      "area": "Technical schedules and governance",
+      "reference": "MoRTH Standard Data Book, 2019, Volume I",
+      "subject": "Rate analysis - plain/rolling",
+      "validation_use": "BOQ rates with applicable Gujarat SOR, leads, royalties and taxes",
+      "priority": "Core",
+      "source_title": "IRC January 2025 catalogue",
+      "source_url": "https://www.irc.nic.in/WriteReadData/LINKS/Catalogue%20January%20202512a28b67-ecd2-4263-a2d7-11a5cbfa6c86.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-061",
+      "area": "Technical schedules and governance",
+      "reference": "DPR consultancy RFP / TOR and Appendix VII",
+      "subject": "DPR stage checklist",
+      "validation_use": "Use project-issued TOR and amendments; public 2024 RFP is a reference baseline",
+      "priority": "Core",
+      "source_title": "MoRTH DPR consultancy RFP and staged checklist",
+      "source_url": "https://www.morth.gov.in/sites/default/files/comprehensive_compendium_circular/58-Uploaded-Circulated-09022024.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-062",
+      "area": "Technical schedules and governance",
+      "reference": "NHAI Policy 11.112, 19-09-2026; MoRTH amendment 02-09-2026",
+      "subject": "DPR RFP amendments",
+      "validation_use": "Check latest consultancy deliverables and checklist changes against the actual project TOR",
+      "priority": "Conditional",
+      "source_title": "NHAI DPR RFP amendment scan, hosted by HOAI",
+      "source_url": "https://hoai.in/wp-content/uploads/2026/09/11.112.pdf",
+      "verification_status": "Issued document scan located; clauses and applicability not yet reviewed",
+      "notes": "Third-party hosted copy; confirm against NHAI original before reliance."
+    },
+    {
+      "id": "REF-063",
+      "area": "Technical schedules and governance",
+      "reference": "MoRTH H-39011/30/2015-P&P(VII), 01-06-2017",
+      "subject": "Complete DPR checklist",
+      "validation_use": "Inventory of reports, drawings and schedules",
+      "priority": "Core",
+      "source_title": "MoRTH complete DPR checklist, 01 June 2017",
+      "source_url": "https://morth.nic.in/sites/default/files/Guidelines_on_sharing_of_complete_DPR_along.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-064",
+      "area": "Technical schedules and governance",
+      "reference": "NHAI Datalake DPR deliverable SOP",
+      "subject": "Submission workflow",
+      "validation_use": "Alignment, reports, technical schedules and approval metadata",
+      "priority": "Supporting",
+      "source_title": "NHAI Datalake DPR deliverable SOP",
+      "source_url": "https://datalakem.nhai.gov.in/MoRTH/Content/misc/TrainingHtml/DPR/SOP_of_DPR_Deliverable.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-065",
+      "area": "Technical schedules and governance",
+      "reference": "IRC amendments, errata, withdrawals and suspensions",
+      "subject": "Reference version control",
+      "validation_use": "Obtain actual notifications as well as the index; verify status at applicable date",
+      "priority": "Core",
+      "source_title": "IRC amendment and errata list",
+      "source_url": "https://irc.nic.in/WriteReadData/LINKS/Amendment%20List%20from%202018%281%298ec92462-0313-458a-ac5d-2bf5eda0e617.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-066",
+      "area": "Engineering alignment",
+      "reference": "MoRTH NH-14012/27/2014-P&M (Vol IV), 20-09-2024",
+      "subject": "Alignment approval SOP/checklist",
+      "validation_use": "Greenfield corridors; obtain companion route approval OM and amendments for relevant bypass/realignment scope",
+      "priority": "Conditional",
+      "source_title": "MoRTH alignment SOP, 20 September 2024",
+      "source_url": "https://morth.gov.in/sites/default/files/circulars_document/SoP%20and%20checklist%20for%20the%20alignemnt%20approval%20proposal.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-067",
+      "area": "Engineering alignment",
+      "reference": "MoRTH NH-14012/27/2014-P&M (Vol IV), 20-09-2024: companion OM",
+      "subject": "Route alignment approval",
+      "validation_use": "Determine approval route for greenfield, bypass/realignment and brownfield scope",
+      "priority": "Core",
+      "source_title": "MoRTH issued alignment approval OM, hosted by HOAI",
+      "source_url": "https://www.hoai.in/wp-content/uploads/2024/12/Circular-for-alignment-approval-2.pdf",
+      "verification_status": "Issued OM content reviewed in third-party hosted copy; confirm current amendments",
+      "notes": ""
+    },
+    {
+      "id": "REF-068",
+      "area": "GAD and structures",
+      "reference": "NHAI Policy 7.3.6/2026, 07-09-2026",
+      "subject": "Railway structure GAD approval SOP",
+      "validation_use": "Railway structures crossing NHs under NHAI; do not assume applicability to every highway bridge",
+      "priority": "Conditional",
+      "source_title": "NHAI issued GAD SOP scan, hosted by HOAI",
+      "source_url": "https://hoai.in/wp-content/uploads/2026/09/NHAI-Policy-Circular-No.7.3.6-Dt.07.09.2026-Standard-Operating-Procedure.pdf",
+      "verification_status": "Issued document scan located; clauses and applicability not yet reviewed",
+      "notes": "Third-party hosted copy; confirm against NHAI original before reliance."
+    },
+    {
+      "id": "REF-069",
+      "area": "GAD and structures",
+      "reference": "NHAI Policy 18.140, 10-10-2026",
+      "subject": "Independent proof checking",
+      "validation_use": "Critical structure design/drawing proof-checking procedure and required review evidence",
+      "priority": "Conditional",
+      "source_title": "NHAI issued proof-checking circular scan, hosted by HOAI",
+      "source_url": "https://hoai.in/wp-content/uploads/2026/10/NHAI-Policy-Circular-No.18.140-Dt.10.10.2026-Independent-Proof-Checking-of-Design.pdf",
+      "verification_status": "Issued document scan located; criteria and applicability not yet reviewed",
+      "notes": "Third-party hosted copy; confirm against NHAI original before reliance."
+    },
+    {
+      "id": "REF-070",
+      "area": "GAD and structures",
+      "reference": "MoRTH RW/NH-35083/05/2021-S&R(P&B), 16-03-2026",
+      "subject": "RS wall SOP with appendix",
+      "validation_use": "Obtain complete 63-page technical appendix as well as covering circular; examine effective scope",
+      "priority": "Core",
+      "source_title": "MoRTH reinforced soil wall SOP, 16 March 2026",
+      "source_url": "https://morth.gov.in/backend/documents/uploaded/1773662560_hVnVa9ZFC9.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-071",
+      "area": "GAD and structures",
+      "reference": "Railway Board ROB/RUB DPR format, 01-07-2026",
+      "subject": "Railway crossing DPR",
+      "validation_use": "Railway approval, GAD/TAD and crossing-specific evidence if ROB/RUB exists",
+      "priority": "Conditional",
+      "source_title": "Railway Board ROB/RUB DPR format, 01 July 2026",
+      "source_url": "https://rb.indianrailways.gov.in/uploads/directorate/B%26S/2026/1_%20Standard%20format%20of%20DPR%20Dt%2001_07_2026.pdf",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": ""
+    },
+    {
+      "id": "REF-072",
+      "area": "Engineering alignment",
+      "reference": "NHAI high-speed access-controlled highway guidelines, September 2026",
+      "subject": "Access-controlled highway design",
+      "validation_use": "Only if corridor category and effective date apply; announcement is not the technical guideline",
+      "priority": "Conditional",
+      "source_title": "Official announcement of access controlled highway guidelines",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2313032&lang=1&reg=48",
+      "verification_status": "Official listing found; full text and applicability to verify",
+      "notes": "Obtain signed guideline from NHAI before implementing clauses."
+    },
+    {
+      "id": "REF-073",
+      "area": "Schedule D circular acquisition list",
+      "reference": "NHAI/Bharatmala/EC/DPR/2016/143430; 30-10-2019",
+      "subject": "Bharatmala highway development",
+      "validation_use": "Scheme and design policy",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-074",
+      "area": "Schedule D circular acquisition list",
+      "reference": "RW/NH-29023/02/2019-S&R(P&B); 01-01-2020",
+      "subject": "Median and metal crash barriers",
+      "validation_use": "Median type and barrier selection",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-075",
+      "area": "Schedule D circular acquisition list",
+      "reference": "11014/11/2016-HR-I; Policy 10.1.16/2017; 12-06-2017",
+      "subject": "Subject not stated in Schedule D",
+      "validation_use": "Obtain original and confirm relevance",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-076",
+      "area": "Schedule D circular acquisition list",
+      "reference": "RT-25035/07/2023-RS(Part), 221534; 24-12-2024",
+      "subject": "Highway signage",
+      "validation_use": "Signs and markings; compare with cited IRC baseline",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-077",
+      "area": "Schedule D circular acquisition list",
+      "reference": "NHAI Policy 12.40/2025; 20-09-2025",
+      "subject": "Sign legend formats",
+      "validation_use": "Direction signs, toll signs and kilometre stones",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-078",
+      "area": "Schedule D circular acquisition list",
+      "reference": "NHAI Policy 12.41/2025; 23-09-2025",
+      "subject": "Project and QR-code signs",
+      "validation_use": "Information boards and pavement signs",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-079",
+      "area": "Schedule D circular acquisition list",
+      "reference": "NHAI Policy 4.37/2025; 11-11-2025",
+      "subject": "Advertising and NHAI identity",
+      "validation_use": "Only applicable sign/logo requirements",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-080",
+      "area": "Schedule D circular acquisition list",
+      "reference": "RW/NH-33044/27/2024/S&R(P&B), 243038; 23-09-2024",
+      "subject": "Inert materials",
+      "validation_use": "Material eligibility and embankment specifications",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-081",
+      "area": "Schedule D circular acquisition list",
+      "reference": "RW/NH-34066/09/2017/S&R(B), 185417; 12-02-2021",
+      "subject": "Reinforcing steel",
+      "validation_use": "Material specifications",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-082",
+      "area": "Schedule D circular acquisition list",
+      "reference": "RW/NH-34066/09/2017/S&R(B), 185417; 22-01-2021",
+      "subject": "Stainless reinforcing steel",
+      "validation_use": "Marine exposure where applicable",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-083",
+      "area": "Schedule D circular acquisition list",
+      "reference": "RW/NH-34049/01/2020-S&R(P&B)pt., 207229; 20-09-2024",
+      "subject": "Alternative materials and technology",
+      "validation_use": "Approval and value engineering evidence",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-084",
+      "area": "Schedule D circular acquisition list",
+      "reference": "RW/NH-35083/02/2024-S&R, 238879; 26-11-2024",
+      "subject": "Waste plastic in BC",
+      "validation_use": "Applicable wearing course specifications",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-085",
+      "area": "Schedule D circular acquisition list",
+      "reference": "RW/NH-33044/2212020-S&R(P&B), 186381 [as printed]; 04-06-2024",
+      "subject": "Shoulder widths",
+      "validation_use": "Verify original file number; printed reference appears malformed",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-086",
+      "area": "Schedule D circular acquisition list",
+      "reference": "RW/NH-35072/05/2018-S&R(P&B), 165688; 19-04-2024",
+      "subject": "Bitumen grade selection",
+      "validation_use": "Climate and traffic compatibility",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-087",
+      "area": "Schedule D circular acquisition list",
+      "reference": "RW/NH-35072/05/2018-S&R(P&B), E165688; 23-08-2023",
+      "subject": "Bitumen supply and quality",
+      "validation_use": "Type, grade, sourcing and testing",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-088",
+      "area": "Schedule D circular acquisition list",
+      "reference": "RW/NH-36098/25/2022-S&R(P&B)I pt.; 16-03-2023",
+      "subject": "Construction zone safety",
+      "validation_use": "Traffic management and safety provisions",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-089",
+      "area": "Schedule D circular acquisition list",
+      "reference": "RW/NH-33044/10/2021-S&R(P&B), 171909; 15-03-2023",
+      "subject": "Reclaimed pavement materials",
+      "validation_use": "Reuse quantities and material suitability",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-090",
+      "area": "Schedule D circular acquisition list",
+      "reference": "RW/NH-36098/17/2022/S&R(B); 02-01-2023",
+      "subject": "Existing bridge barriers",
+      "validation_use": "Retained bridge safety provisions",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-091",
+      "area": "Schedule D circular acquisition list",
+      "reference": "RW/NH-33049/01/2020-S&R(B); 22-02-2022",
+      "subject": "UHPFRC",
+      "validation_use": "Only if adopted in bridge design",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-092",
+      "area": "Schedule D circular acquisition list",
+      "reference": "RW/NH-33044/33/2025-S&R(P&B), 254799; 03-11-2025",
+      "subject": "Service and slip road pavement",
+      "validation_use": "Design criteria and pavement type",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-093",
+      "area": "Schedule D circular acquisition list",
+      "reference": "RW/NH-34049/01/2020-S&R(B), 182692; 24-06-2025",
+      "subject": "Precast components",
+      "validation_use": "Scope and minimum use obligations",
+      "priority": "Project-cited",
+      "source_title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "source_url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf",
+      "verification_status": "Cited in local Schedule D; original circular not independently retrieved",
+      "notes": "Resolve issuing authority, amendments and applicability from signed original. Do not implement from this summary."
+    },
+    {
+      "id": "REF-094",
+      "area": "BIS supporting standards",
+      "reference": "IS 2720 relevant parts",
+      "subject": "Soil tests",
+      "validation_use": "CBR, gradation, compaction and other reported tests",
+      "priority": "Conditional",
+      "source_title": "BIS Know Your Standards",
+      "source_url": "https://standards.bis.gov.in/",
+      "verification_status": "Standard family identified; select relevant parts, current status and adopted edition in BIS portal",
+      "notes": "Engineering acquisition checklist; not a statement that every part is mandatory."
+    },
+    {
+      "id": "REF-095",
+      "area": "BIS supporting standards",
+      "reference": "IS 1892",
+      "subject": "Subsurface investigation",
+      "validation_use": "Investigation planning and logs",
+      "priority": "Conditional",
+      "source_title": "BIS Know Your Standards",
+      "source_url": "https://standards.bis.gov.in/",
+      "verification_status": "Standard family identified; select relevant parts, current status and adopted edition in BIS portal",
+      "notes": "Engineering acquisition checklist; not a statement that every part is mandatory."
+    },
+    {
+      "id": "REF-096",
+      "area": "BIS supporting standards",
+      "reference": "IS 1904",
+      "subject": "Foundation requirements",
+      "validation_use": "Foundation design inputs where referenced",
+      "priority": "Conditional",
+      "source_title": "BIS Know Your Standards",
+      "source_url": "https://standards.bis.gov.in/",
+      "verification_status": "Standard family identified; select relevant parts, current status and adopted edition in BIS portal",
+      "notes": "Engineering acquisition checklist; not a statement that every part is mandatory."
+    },
+    {
+      "id": "REF-097",
+      "area": "BIS supporting standards",
+      "reference": "IS 2911 relevant parts",
+      "subject": "Pile foundations",
+      "validation_use": "Pile design, construction and load testing where piles occur",
+      "priority": "Conditional",
+      "source_title": "BIS Know Your Standards",
+      "source_url": "https://standards.bis.gov.in/",
+      "verification_status": "Standard family identified; select relevant parts, current status and adopted edition in BIS portal",
+      "notes": "Engineering acquisition checklist; not a statement that every part is mandatory."
+    },
+    {
+      "id": "REF-098",
+      "area": "BIS supporting standards",
+      "reference": "IS 456",
+      "subject": "Concrete",
+      "validation_use": "Supporting concrete requirements where referenced by bridge/project standards",
+      "priority": "Conditional",
+      "source_title": "BIS Know Your Standards",
+      "source_url": "https://standards.bis.gov.in/",
+      "verification_status": "Standard family identified; select relevant parts, current status and adopted edition in BIS portal",
+      "notes": "Engineering acquisition checklist; not a statement that every part is mandatory."
+    },
+    {
+      "id": "REF-099",
+      "area": "BIS supporting standards",
+      "reference": "IS 1786",
+      "subject": "Reinforcing steel",
+      "validation_use": "Steel grade and material acceptance",
+      "priority": "Conditional",
+      "source_title": "BIS Know Your Standards",
+      "source_url": "https://standards.bis.gov.in/",
+      "verification_status": "Standard family identified; select relevant parts, current status and adopted edition in BIS portal",
+      "notes": "Engineering acquisition checklist; not a statement that every part is mandatory."
+    },
+    {
+      "id": "REF-100",
+      "area": "BIS supporting standards",
+      "reference": "IS 383",
+      "subject": "Concrete aggregates",
+      "validation_use": "Material specifications",
+      "priority": "Conditional",
+      "source_title": "BIS Know Your Standards",
+      "source_url": "https://standards.bis.gov.in/",
+      "verification_status": "Standard family identified; select relevant parts, current status and adopted edition in BIS portal",
+      "notes": "Engineering acquisition checklist; not a statement that every part is mandatory."
+    },
+    {
+      "id": "REF-101",
+      "area": "BIS supporting standards",
+      "reference": "IS 10262",
+      "subject": "Concrete mix proportioning",
+      "validation_use": "Mix design where applicable",
+      "priority": "Conditional",
+      "source_title": "BIS Know Your Standards",
+      "source_url": "https://standards.bis.gov.in/",
+      "verification_status": "Standard family identified; select relevant parts, current status and adopted edition in BIS portal",
+      "notes": "Engineering acquisition checklist; not a statement that every part is mandatory."
+    },
+    {
+      "id": "REF-102",
+      "area": "BIS supporting standards",
+      "reference": "IS 73",
+      "subject": "Paving bitumen",
+      "validation_use": "Bitumen grade and quality",
+      "priority": "Conditional",
+      "source_title": "BIS Know Your Standards",
+      "source_url": "https://standards.bis.gov.in/",
+      "verification_status": "Standard family identified; select relevant parts, current status and adopted edition in BIS portal",
+      "notes": "Engineering acquisition checklist; not a statement that every part is mandatory."
+    },
+    {
+      "id": "REF-103",
+      "area": "BIS supporting standards",
+      "reference": "IS 458",
+      "subject": "Concrete pipes",
+      "validation_use": "Pipe culvert material/product requirements",
+      "priority": "Conditional",
+      "source_title": "BIS Know Your Standards",
+      "source_url": "https://standards.bis.gov.in/",
+      "verification_status": "Standard family identified; select relevant parts, current status and adopted edition in BIS portal",
+      "notes": "Engineering acquisition checklist; not a statement that every part is mandatory."
+    },
+    {
+      "id": "REF-104",
+      "area": "BIS supporting standards",
+      "reference": "IS 800",
+      "subject": "Steel construction",
+      "validation_use": "Relevant steel components and gantries, subject to bridge codes",
+      "priority": "Conditional",
+      "source_title": "BIS Know Your Standards",
+      "source_url": "https://standards.bis.gov.in/",
+      "verification_status": "Standard family identified; select relevant parts, current status and adopted edition in BIS portal",
+      "notes": "Engineering acquisition checklist; not a statement that every part is mandatory."
+    }
+  ],
+  "project_inputs": [
+    [
+      "Schedules A/B/C/D and annexures",
+      "Present as separate PDFs",
+      "Compare site, works, facilities and standards; confirm every referenced annexure is actually attached."
+    ],
+    [
+      "Draft DPR main report",
+      "Present",
+      "Check approved revision and design chapters."
+    ],
+    [
+      "Plan and profile PDF",
+      "Present",
+      "Chainages, levels, gradients, crossings and structure locations."
+    ],
+    [
+      "Curve Reports workbook",
+      "Present",
+      "Horizontal and vertical curve inputs; sheet contents not audited in this task."
+    ],
+    [
+      "Alignment KMZ",
+      "Present",
+      "GIS overlay; obtain engineering coordinates, projection and chainage mapping too."
+    ],
+    [
+      "Typical cross sections and TCS schedule",
+      "Present",
+      "Chainage coverage, width components and transition locations."
+    ],
+    [
+      "Traffic and pavement reports",
+      "Present",
+      "Check traffic, design life and pavement calculation consistency."
+    ],
+    [
+      "Road furniture drawing",
+      "Present",
+      "Signs, markings and barriers."
+    ],
+    [
+      "Cost estimate workbook and PATSC presentation",
+      "Present",
+      "Quantity/rate basis and approved scope; workbook not audited."
+    ],
+    [
+      "Complete GAD set and drawing register",
+      "No standalone GAD-named file found",
+      "Schedule A Annex III mentions GADs. Verify embedded/referenced drawings, then obtain any missing structure sheets."
+    ],
+    [
+      "Bridge/culvert design basis, calculations and model outputs",
+      "Not found as separately named files",
+      "Needed for load, structural capacity and foundation checks."
+    ],
+    [
+      "Hydrology/hydraulics report and survey sections",
+      "Not found as separately named files",
+      "Catchments, design discharge, HFL/LWL, afflux, scour, freeboard and waterway."
+    ],
+    [
+      "Geotechnical report, borelogs and foundation recommendations",
+      "Not found as separately named files",
+      "SBC/pile capacity, founding strata, settlement, groundwater and stability."
+    ],
+    [
+      "Topographic survey, DTM, benchmarks and coordinate system",
+      "Not found as separately named files",
+      "Geometry, levels and earthwork verification."
+    ],
+    [
+      "Approved alignment report and alternatives evaluation",
+      "Not found as separately named files",
+      "Approval conditions and route decision record."
+    ],
+    [
+      "Executed/project-issued HAM concession agreement, bid due date and corrigenda",
+      "Not found as separately named files",
+      "Conflict resolution, applicable reference date and change-of-scope rules."
+    ],
+    [
+      "DPR consultancy TOR and review/approval records",
+      "Not found as separately named files",
+      "Completeness criteria, accepted departures and audit closure."
+    ],
+    [
+      "BOQ, quantity take-off sheets and rate analysis",
+      "Estimate workbook present; detailed coverage unverified",
+      "Reconcile drawings and schedules to item-wise quantities and rates."
+    ],
+    [
+      "Gujarat R&B SOR, applicable issue, leads/lifts and material rates",
+      "Not found as separately named files",
+      "Cost validation must use estimate base date and approved rates."
+    ],
+    [
+      "Land plans, utilities, forest/wildlife and other approvals",
+      "No complete separately named set found",
+      "Obtain relevant clearances and constraints; possible references inside main report not audited."
+    ],
+    [
+      "Drainage layouts, junction layouts and RE wall drawings/calculations",
+      "Completeness unverified",
+      "Obtain missing sheets and linked reports."
+    ],
+    [
+      "Railway approved GAD/TAD, SOD and CRS/zone approvals",
+      "Conditional",
+      "Only if railway crossing/ROB/RUB occurs; use relevant railway requirements, not IRC alone."
+    ],
+    [
+      "Safety audit report and compliance responses",
+      "Not found as separately named files",
+      "Record unresolved observations and approval conditions."
+    ]
+  ],
+  "validation_checklists": {
+    "Engineering alignment validation": [
+      "Reconcile design and existing chainages; record chainage equations, gaps, overlaps, revision and coordinate datum.",
+      "Map the adopted design speed by chainage. Schedule D Annex II lists 80 km/h departures; use approved scope before applying generic thresholds.",
+      "Check horizontal radius, transitions, superelevation and runoff, widening, gradients, vertical curves and required sight distance.",
+      "Reconcile ROW, TCS, lane/shoulder/median widths, service roads, junctions, drainage and barrier envelope."
+    ],
+    "GAD validation": [
+      "Match each structure ID and chainage to Schedule B, plan/profile, GAD register and estimate.",
+      "Compare span count, clear span versus centre-to-centre span, total length, skew convention, carriageway/deck widths and footpaths.",
+      "Compare FRL, soffit/invert/bed/founding levels, HFL, freeboard and vertical/horizontal clearances using a common datum.",
+      "Check hydraulic opening and scour against hydraulic report; foundation type and level against geotechnical evidence.",
+      "Treat load capacity, reinforcement, seismic adequacy and foundation safety as unverified until design calculations are supplied."
+    ],
+    "Technical schedule validation": [
+      "Schedule A: site, existing inventory, ROW and referenced alignment/GAD annexures.",
+      "Schedule B: required works, structures, cross sections, pavement, drains, junctions and service/slip roads.",
+      "Schedule C: project facilities, signs/markings/barriers, lighting, bus bays, tolling and other scheduled assets.",
+      "Schedule D: adopted manuals, specifications, circulars, speed departures and specialized items.",
+      "Reconcile counts and chainage intervals, units, dimensional definitions, LHS/RHS conventions, lengths, arithmetic, omissions and duplicate quantities.",
+      "Use the project agreement to resolve document priority. Log ambiguous/conflicting references for expert decision."
+    ]
+  },
+  "limitations": [
+    "MoRTH has published the 6th revision in October 2026. Circular 407.29 dated 29 October 2026 makes it effective from 01 January 2027 and directs inclusion in tenders received after that date. The sample explicitly cites the 5th revision; do not replace the adopted project baseline merely because a newer publication exists.",
+    "Schedule D page 1, paragraph 2(a), cites IRC:SP:73-2018 (two lanes), while Annex I on page 2 specifies IRC:SP:84-2019 (four lanes). This is an observed document inconsistency, not an authority decision on precedence.",
+    "Schedule D page 1, paragraph 2(c), refers to Ministry instructions issued before six months from the bid due date; Annex I also refers to amendments till date. Obtain the bid due date, final agreement and clarifications to establish the actual reference baseline.",
+    "Publication years in this register are verified bibliographic editions where found, not a guarantee that each remains the newest or applies contractually on 01 December 2026. Check actual amendments, withdrawals, suspensions and approved departures.",
+    "Schedule D pages 5-6 contain project departures; page 11 lists speed departures. Do not hard-code one standard speed or a generic manual value across the corridor.",
+    "An original circular, clause and applicability must be available before issuing a code-compliance finding. A catalogue or circular title proves identification only.",
+    "This task fetched a linked document list, not a full licensed standards library. Several official servers timed out; search-indexed official material verified the listed references where indicated. A few issued government circulars are linked as third-party hosted scans, explicitly labelled. No IRC/BIS full-text purchases or downloads were made.",
+    "Optional railway, tunnel, expressway, hill, steel and specialized systems require additional references only when present in project scope. This register is tailored to the supplied sample, not every possible highway asset."
+  ],
+  "sources": [
+    {
+      "key": "IRC",
+      "title": "IRC official catalogue and purchase portal",
+      "url": "https://irc.nic.in/index1.aspx?langid=1&lev=1&lid=14&lsid=13"
+    },
+    {
+      "key": "CAT",
+      "title": "IRC July 2025 catalogue",
+      "url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2009%20July%2C%20%202025%20%281%292aaca7ba-f12e-4931-8fd7-39dfb20199f6.pdf"
+    },
+    {
+      "key": "CAT24",
+      "title": "IRC January 2024 catalogue",
+      "url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Jan%20202492926e69-ea2d-4443-a94f-55e367f4feed.pdf"
+    },
+    {
+      "key": "CATSP",
+      "title": "IRC July 2025 special publications",
+      "url": "https://www.irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2014July%2C%20%2020259a359f7c-4b55-4c72-90c6-5672c6bdebac.pdf"
+    },
+    {
+      "key": "CATJAN",
+      "title": "IRC January 2025 catalogue",
+      "url": "https://www.irc.nic.in/WriteReadData/LINKS/Catalogue%20January%20202512a28b67-ecd2-4263-a2d7-11a5cbfa6c86.pdf"
+    },
+    {
+      "key": "NEW23",
+      "title": "IRC new publications announcement",
+      "url": "https://irc.nic.in/admnis/admin/showimg.aspx?ID=1092"
+    },
+    {
+      "key": "NEW22",
+      "title": "IRC December 2022 announcement",
+      "url": "https://irc.nic.in/admnis/admin/showimg.aspx?ID=856"
+    },
+    {
+      "key": "NEW24",
+      "title": "IRC recent publications",
+      "url": "https://irc.nic.in/index1.aspx?langid=1&lev=2&lid=152&lsid=154"
+    },
+    {
+      "key": "AMEND",
+      "title": "IRC amendment and errata list",
+      "url": "https://irc.nic.in/WriteReadData/LINKS/Amendment%20List%20from%202018%281%298ec92462-0313-458a-ac5d-2bf5eda0e617.pdf"
+    },
+    {
+      "key": "MORTH",
+      "title": "MoRTH circular compendium",
+      "url": "https://morth.gov.in/comprehensive_compendium_circulars"
+    },
+    {
+      "key": "DPR",
+      "title": "MoRTH DPR consultancy RFP and staged checklist",
+      "url": "https://www.morth.gov.in/sites/default/files/comprehensive_compendium_circular/58-Uploaded-Circulated-09022024.pdf"
+    },
+    {
+      "key": "COMPLETE",
+      "title": "MoRTH complete DPR checklist, 01 June 2017",
+      "url": "https://morth.nic.in/sites/default/files/Guidelines_on_sharing_of_complete_DPR_along.pdf"
+    },
+    {
+      "key": "ALIGN",
+      "title": "MoRTH alignment SOP, 20 September 2024",
+      "url": "https://morth.gov.in/sites/default/files/circulars_document/SoP%20and%20checklist%20for%20the%20alignemnt%20approval%20proposal.pdf"
+    },
+    {
+      "key": "SOP",
+      "title": "NHAI Datalake DPR deliverable SOP",
+      "url": "https://datalakem.nhai.gov.in/MoRTH/Content/misc/TrainingHtml/DPR/SOP_of_DPR_Deliverable.pdf"
+    },
+    {
+      "key": "RS",
+      "title": "MoRTH reinforced soil wall SOP, 16 March 2026",
+      "url": "https://morth.gov.in/backend/documents/uploaded/1773662560_hVnVa9ZFC9.pdf"
+    },
+    {
+      "key": "BIS",
+      "title": "BIS Know Your Standards",
+      "url": "https://standards.bis.gov.in/"
+    },
+    {
+      "key": "BRIDGE",
+      "title": "MoRTH standard bridge drawing design references",
+      "url": "https://morth.nic.in/sites/default/files/1910-Circular-No.-1910.6%20.pdf"
+    },
+    {
+      "key": "PAVEMENT",
+      "title": "MoRTH Pocket Book for Highway Engineers 2019",
+      "url": "https://hppwd.hp.gov.in/sites/default/files/circular-documents/MORTH_%20Pocket%20Book%20for%20Highway%20Engineers-2019.pdf"
+    },
+    {
+      "key": "RAIL",
+      "title": "Railway Board ROB/RUB DPR format, 01 July 2026",
+      "url": "https://rb.indianrailways.gov.in/uploads/directorate/B%26S/2026/1_%20Standard%20format%20of%20DPR%20Dt%2001_07_2026.pdf"
+    },
+    {
+      "key": "HS",
+      "title": "Official announcement of access controlled highway guidelines",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2313032&lang=1&reg=48"
+    },
+    {
+      "key": "REV6",
+      "title": "MoRTH circular 407.29, 29 October 2026",
+      "url": "https://morth.gov.in/backend/documents/uploaded/1793339141_E1UMLQpnDw.pdf"
+    },
+    {
+      "key": "GAD26",
+      "title": "NHAI issued GAD SOP scan, hosted by HOAI",
+      "url": "https://hoai.in/wp-content/uploads/2026/09/NHAI-Policy-Circular-No.7.3.6-Dt.07.09.2026-Standard-Operating-Procedure.pdf"
+    },
+    {
+      "key": "PROOF26",
+      "title": "NHAI issued proof-checking circular scan, hosted by HOAI",
+      "url": "https://hoai.in/wp-content/uploads/2026/10/NHAI-Policy-Circular-No.18.140-Dt.10.10.2026-Independent-Proof-Checking-of-Design.pdf"
+    },
+    {
+      "key": "RFP26",
+      "title": "NHAI DPR RFP amendment scan, hosted by HOAI",
+      "url": "https://hoai.in/wp-content/uploads/2026/09/11.112.pdf"
+    },
+    {
+      "key": "ALIGNOM",
+      "title": "MoRTH issued alignment approval OM, hosted by HOAI",
+      "url": "https://www.hoai.in/wp-content/uploads/2024/12/Circular-for-alignment-approval-2.pdf"
+    },
+    {
+      "key": "SCHEDULED",
+      "title": "Local Schedule D: project cited references; circular originals still to obtain",
+      "url": "file:///D:/Current_Codes/NHAI-Dpr-Validation/Technical%20Schedules%20%28PDF%20Files%29-20261008T112429Z-1-001/Technical%20Schedules%20%28PDF%20Files%29/Schedule%20D%20%28NH-753B%29.pdf"
+    }
+  ]
+}

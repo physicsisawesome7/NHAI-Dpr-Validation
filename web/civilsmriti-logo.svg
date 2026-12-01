@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="Aagento logo">
+  <defs>
+    <linearGradient id="aagentoMain" x1="16" y1="68" x2="112" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1934C8"/>
+      <stop offset="32%" stop-color="#2E54EA"/>
+      <stop offset="64%" stop-color="#58D4FC"/>
+      <stop offset="100%" stop-color="#4FE093"/>
+    </linearGradient>
+    <radialGradient id="cyanHighlight" cx="82" cy="56" r="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9EF8FF" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#58D4FC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="foldLeftGrad" x1="59" y1="70" x2="18" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17527A" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#1E4B9E" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#2040C6" stop-opacity="0.30"/>
+    </linearGradient>
+    <linearGradient id="foldRightGrad" x1="69" y1="70" x2="110" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19577E" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#2C869C" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#4ED794" stop-opacity="0.28"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main Aagento "A" body with centered 4-point sparkle star cutout -->
+  <path fill="url(#aagentoMain)" d="
+    M 64.0 14.2
+    C 58.6 14.2 55.2 16.6 51.4 22.8
+    L 12.2 93.6
+    C 7.4 102.2 7.5 107.6 11.4 110.5
+    C 16.0 113.9 23.6 114.6 31.8 112.6
+    C 47.0 108.8 62.3 92.2 62.3 76.6
+    C 62.3 66.8 56.2 61.6 45.3 59.8
+    C 57.2 58.0 62.2 51.8 64.0 42.4
+    C 65.8 51.8 70.8 58.0 81.8 59.8
+    C 71.2 61.6 65.6 66.8 65.6 76.6
+    C 65.6 92.2 81.0 108.8 96.2 112.6
+    C 104.4 114.6 112.0 113.9 116.6 110.5
+    C 120.5 107.6 120.6 102.2 115.8 93.6
+    L 76.6 22.8
+    C 72.8 16.6 69.4 14.2 64.0 14.2
+    Z
+  "/>
+
+  <!-- Seamless radial cyan glow matching full silhouette (no center seam) -->
+  <path fill="url(#cyanHighlight)" d="
+    M 64.0 14.2
+    C 58.6 14.2 55.2 16.6 51.4 22.8
+    L 12.2 93.6
+    C 7.4 102.2 7.5 107.6 11.4 110.5
+    C 16.0 113.9 23.6 114.6 31.8 112.6
+    C 47.0 108.8 62.3 92.2 62.3 76.6
+    C 62.3 66.8 56.2 61.6 45.3 59.8
+    C 57.2 58.0 62.2 51.8 64.0 42.4
+    C 65.8 51.8 70.8 58.0 81.8 59.8
+    C 71.2 61.6 65.6 66.8 65.6 76.6
+    C 65.6 92.2 81.0 108.8 96.2 112.6
+    C 104.4 114.6 112.0 113.9 116.6 110.5
+    C 120.5 107.6 120.6 102.2 115.8 93.6
+    L 76.6 22.8
+    C 72.8 16.6 69.4 14.2 64.0 14.2
+    Z
+  "/>
+
+  <!-- Left lower folded teardrop petal curving tangentially to exact outer boundary -->
+  <path fill="url(#foldLeftGrad)" d="
+    M 60.4 68.1
+    C 49.4 82.8 30.8 94.0 9.4 98.7
+    C 7.3 104.1 8.1 108.1 11.4 110.5
+    C 16.0 113.9 23.6 114.6 31.8 112.6
+    C 47.0 108.8 62.3 92.2 62.3 76.6
+    C 62.3 73.1 61.6 70.2 60.4 68.1
+    Z
+  "/>
+
+  <!-- Right lower folded teardrop petal curving tangentially to exact outer boundary -->
+  <path fill="url(#foldRightGrad)" d="
+    M 67.6 68.1
+    C 78.6 82.8 97.2 94.0 118.6 98.7
+    C 120.7 104.1 119.9 108.1 116.6 110.5
+    C 112.0 113.9 104.4 114.6 96.2 112.6
+    C 81.0 108.8 65.6 92.2 65.6 76.6
+    C 65.6 73.1 66.4 70.2 67.6 68.1
+    Z
+  "/>
+</svg>

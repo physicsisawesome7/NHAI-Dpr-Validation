@@ -1,0 +1,834 @@
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from io import BytesIO
+import json
+import os
+from pathlib import Path
+import re
+import time
+from typing import Any
+
+from dotenv import load_dotenv
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+import httpx
+import openpyxl
+from openpyxl.styles import Font, PatternFill
+
+from src.dpr_ingest.ingest import ingest_file
+from src.dpr_ingest.project_store import ProjectWorkspace, slugify_project_id
+from src.dpr_ingest.qdrant_store import ProjectQdrantStore
+from src.dpr_validate.checks import _match_sub_estimate_key
+from src.dpr_validate.normalizers import NormalizedProjectData
+from src.dpr_validate.run_consistency import run_consistency
+
+load_dotenv(".env")
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+WEB_DIR = ROOT_DIR / "web"
+PROJECTS_DIR = ROOT_DIR / "data" / "projects"
+DEFAULT_PROJECT = "NH-753B"
+
+app = FastAPI(title="NHAI DPR Validation UI", version="1.1.0")
+app.mount("/static", StaticFiles(directory=str(WEB_DIR)), name="static")
+
+_VALIDATION_HISTORY: dict[str, list[dict[str, Any]]] = defaultdict(list)
+
+
+def _list_projects() -> list[str]:
+    if not PROJECTS_DIR.exists():
+        return []
+    return sorted(p.name for p in PROJECTS_DIR.iterdir() if p.is_dir())
+
+
+def _active_project(project_id: str | None = None) -> str:
+    if project_id:
+        cleaned = slugify_project_id(project_id)
+        if (PROJECTS_DIR / cleaned).exists():
+            return cleaned
+    projs = _list_projects()
+    return DEFAULT_PROJECT if DEFAULT_PROJECT in projs else (projs[0] if projs else DEFAULT_PROJECT)
+
+
+def _fmt_ch(m: int | None) -> str:
+    if m is None:
+        return "?"
+    km, rem = divmod(m, 1000)
+    return f"{km}+{rem:03d}"
+
+
+def _load_manifest_books(project_id: str) -> list[dict[str, Any]]:
+    ws = ProjectWorkspace(project_id, base_dir=PROJECTS_DIR)
+    manifest = ws.load_manifest()
+    books: list[dict[str, Any]] = []
+    for doc_name, entry in manifest.files.items():
+        slug = re.sub(r"[^A-Za-z0-9._-]+", "_", Path(doc_name).stem)
+        ext_path = Path(entry.extracted_json)
+        if not ext_path.is_absolute():
+            ext_path = ROOT_DIR / ext_path
+        pages = 0
+        drawings = 0
+        if ext_path.exists():
+            try:
+                raw = json.loads(ext_path.read_text(encoding="utf-8"))
+                pages = raw.get("total_pages_or_sheets", 0)
+                drawings = sum(1 for c in raw.get("chunks", []) if c.get("chunk_type") == "drawing_summary")
+            except Exception:
+                pass
+        books.append(
+            {
+                "book_slug": slug,
+                "book_title": doc_name,
+                "collection_name": f"hwy_{project_id}",
+                "source_group": "uploaded",
+                "status": "indexed",
+                "indexed_pages": pages,
+                "indexed_drawings": drawings,
+                "formulas_count": 0,
+                "tables_count": entry.table_count,
+                "chunks_count": entry.chunk_count,
+                "source_pdf_path": entry.source_file,
+                "doc_type": entry.doc_type,
+            }
+        )
+    return books
+
+
+def _qdrant_count(project_id: str) -> int:
+    ws = ProjectWorkspace(project_id, base_dir=PROJECTS_DIR)
+    store = ProjectQdrantStore(ws)
+    try:
+        return store.count()
+    finally:
+        store.close()
+
+
+def _build_dynamic_reconciliation(
+    norm: NormalizedProjectData, obs: list[dict[str, Any]]
+) -> tuple[list[dict[str, Any]], list[dict[str, str]], dict[str, Any]]:
+    rec_rows: list[dict[str, Any]] = []
+
+    # 1. Dynamic cost rows across Cost Estimate vs PATSC PPT
+    cost_by_key: dict[str, dict[str, float]] = defaultdict(dict)
+    label_by_key: dict[str, str] = {}
+    for cl in norm.cost_lines:
+        key = _match_sub_estimate_key(cl.description)
+        if not key or cl.amount_cr is None:
+            continue
+        src = "excel" if cl.source.doc_name.lower().endswith((".xlsx", ".xlsm")) else (
+            "ppt" if cl.source.doc_name.lower().endswith(".pptx") else "schedule"
+        )
+        cost_by_key[key][src] = round(cl.amount_cr, 2)
+        if key not in label_by_key:
+            label_by_key[key] = cl.description.split(":")[-1].strip() or key
+
+    for key in ["main_carriageway", "major_bridges", "minor_bridges", "grade_sep", "culverts", "re_wall", "drain", "total_civil"]:
+        vals = cost_by_key.get(key)
+        if not vals:
+            continue
+        ex = vals.get("excel")
+        pp = vals.get("ppt")
+        if ex is not None and pp is not None:
+            status = "MATCH" if abs(ex - pp) <= 0.05 else "MISMATCH"
+        else:
+            status = "SINGLE_SOURCE"
+        rec_rows.append(
+            {
+                "label": label_by_key.get(key, key),
+                "unit": "Rs Cr",
+                "schedule": vals.get("schedule"),
+                "curve_tcs": None,
+                "excel": ex,
+                "ppt": pp,
+                "status": status,
+            }
+        )
+
+    # 2. Dynamic TCS summary rows
+    tcs_by_label: dict[str, dict[str, float]] = defaultdict(dict)
+    for t in norm.tcs_summaries:
+        if t.declared_length_m is None:
+            continue
+        src = "excel" if t.source.doc_name.lower().endswith((".xlsx", ".xlsm")) else "curve_tcs"
+        tcs_by_label[t.label][src] = t.declared_length_m
+    for lbl, vals in sorted(tcs_by_label.items()):
+        ex = vals.get("excel")
+        ct = vals.get("curve_tcs")
+        status = "MATCH" if (ex is not None and ct is not None and abs(ex - ct) <= 1.0) else ("MISMATCH" if (ex is not None and ct is not None) else "SINGLE_SOURCE")
+        rec_rows.append(
+            {
+                "label": f"{lbl} Length",
+                "unit": "m",
+                "schedule": None,
+                "curve_tcs": ct,
+                "excel": ex,
+                "ppt": None,
+                "status": status,
+            }
+        )
+
+    # 3. Dynamic Structure Count comparison across sources
+    str_by_doc: dict[str, Counter[str]] = defaultdict(Counter)
+    for st in norm.structures:
+        str_by_doc[st.source.doc_name][st.category] += 1
+    if len(str_by_doc) >= 2:
+        all_cats = sorted({c for cnt in str_by_doc.values() for c in cnt})
+        for cat in all_cats:
+            ex_val = next((cnt[cat] for dn, cnt in str_by_doc.items() if dn.lower().endswith((".xlsx", ".xlsm"))), None)
+            pp_val = next((cnt[cat] for dn, cnt in str_by_doc.items() if dn.lower().endswith(".pptx")), None)
+            sc_val = next((cnt[cat] for dn, cnt in str_by_doc.items() if dn.lower().endswith(".pdf")), None)
+            present = [v for v in (ex_val, pp_val, sc_val) if v is not None]
+            status = "MATCH" if len(set(present)) <= 1 and len(present) >= 2 else ("MISMATCH" if len(present) >= 2 else "SINGLE_SOURCE")
+            rec_rows.append(
+                {
+                    "label": f"Structure Count — {cat}",
+                    "unit": "Nos",
+                    "schedule": sc_val,
+                    "curve_tcs": None,
+                    "excel": ex_val,
+                    "ppt": pp_val,
+                    "status": status,
+                }
+            )
+
+    # 4. Dynamic Speed Deviation sum check
+    speed_devs = [iv for iv in norm.intervals if iv.kind == "speed_deviation"]
+    for tot in norm.declared_totals:
+        if tot["kind"] == "schedule_d_speed_dev_total_m" and speed_devs:
+            calc = round(sum(iv.declared_length_m or 0.0 for iv in speed_devs), 1)
+            printed = float(tot["value"])
+            rec_rows.append(
+                {
+                    "label": "Schedule-D Speed Deviations",
+                    "unit": "m",
+                    "schedule": f"{printed:.0f} (printed)",
+                    "curve_tcs": f"{calc:.0f} ({len(speed_devs)} rows)",
+                    "excel": None,
+                    "ppt": None,
+                    "status": "MATCH" if abs(calc - printed) <= 0.5 else "MISMATCH",
+                }
+            )
+
+    # Dynamic Engineering Parameters
+    design_chs = [st.design_chainage_m for st in norm.structures if st.design_chainage_m is not None]
+    existing_ivs = [iv for iv in norm.intervals if iv.kind == "highway_section" and iv.from_m is not None and iv.to_m is not None]
+    params: list[dict[str, str]] = [
+        {"name": "Documents Audited", "values": str(len(norm.docs))},
+        {"name": "Normalized Structures", "values": str(len(norm.structures))},
+    ]
+    if design_chs:
+        params.append({"name": "Structure Chainage Span", "values": f"{_fmt_ch(min(design_chs))} to {_fmt_ch(max(design_chs))}"})
+    if existing_ivs:
+        params.append(
+            {
+                "name": "Existing Highway Span",
+                "values": f"{_fmt_ch(min(iv.from_m for iv in existing_ivs))} to {_fmt_ch(max(iv.to_m for iv in existing_ivs))}",
+            }
+        )
+
+    excel_docs = [d for dn, d in norm.docs.items() if dn.lower().endswith((".xlsx", ".xlsm"))]
+    excel_audit = {
+        "sheets_count": sum(d.get("total_pages_or_sheets", 0) for d in excel_docs),
+        "row_count": sum(len(t.get("rows", [])) for d in excel_docs for t in d.get("tables", [])),
+        "formula_errors": [o["title"] for o in obs if str(o.get("obs_id", "")).startswith("S6-ERR")],
+    }
+    return rec_rows, params, excel_audit
+
+
+def _consistency_to_validation_report(project_id: str) -> dict[str, Any]:
+    proj_dir = PROJECTS_DIR / project_id
+    rep_path = proj_dir / "consistency_report.json"
+    if not rep_path.exists():
+        run_consistency(project_id, base_dir=PROJECTS_DIR, use_ai=False)
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    obs = rep.get("observations", [])
+    sev_counts = rep.get("severity_counts", {})
+    crit = sev_counts.get("Critical", 0)
+    maj = sev_counts.get("Major", 0)
+    minor = sev_counts.get("Minor", 0)
+    advisory = sev_counts.get("Advisory", 0)
+    total = len(obs)
+    score = max(15, 100 - crit * 2 - maj) if total else 100
+    verdict = "FAIL" if crit > 0 else ("CONDITIONAL" if maj > 0 else "PASS")
+
+    findings = []
+    for o in obs:
+        ev_a = o.get("evidence_a") or {}
+        ev_b = o.get("evidence_b") or {}
+        findings.append(
+            {
+                "obs_id": o.get("obs_id", ""),
+                "suite": o.get("suite", ""),
+                "criterion": o.get("title", ""),
+                "standard_ref": o.get("suite", ""),
+                "status": "FAIL" if o.get("severity") == "Critical" else ("ADVISORY" if o.get("severity") == "Advisory" else "PARTIAL"),
+                "severity": o.get("severity", "Major"),
+                "description": o.get("description", ""),
+                "evidence_a": ev_a,
+                "evidence_b": ev_b if ev_b else None,
+                "delta": o.get("delta", ""),
+                "document_evidence": f"{ev_a.get('doc_name', '')} ({ev_a.get('page_or_sheet', '')}): {ev_a.get('raw_value', '')}",
+                "standard_requirement": o.get("description", ""),
+                "recommendation": o.get("suggested_action", ""),
+                "review_status": o.get("review_status", "PENDING_OFFICER_REVIEW"),
+                "officer_note": o.get("officer_note", ""),
+                "citations": [],
+            }
+        )
+
+    norm = NormalizedProjectData(proj_dir)
+    rec_rows, dyn_params, excel_audit = _build_dynamic_reconciliation(norm, obs)
+    books = _load_manifest_books(project_id)
+    critical_gaps = [o["title"] for o in obs if o.get("severity") == "Critical"][:6]
+
+    return {
+        "report_id": f"val-{project_id}-{int(time.time())}",
+        "project_id": project_id,
+        "domain": "highways",
+        "domain_name": "Highways & Bridges (NHAI)",
+        "authority": "NHAI / IRC / MoRTH",
+        "collection_prefix": f"hwy_{project_id}",
+        "doc_type": "nhai_technical_schedules",
+        "doc_type_label": f"NHAI DPR Consistency & Schedule Audit ({project_id})",
+        "doc_subsection": "schedule_a",
+        "doc_subsection_label": f"{len(rep.get('documents_checked', []))} Project Documents",
+        "document_title": f"{project_id} — Cross-Document & Schedule Consistency Report",
+        "overall_verdict": verdict,
+        "compliance_score": score,
+        "corpus_status": "ready" if books else "empty",
+        "corpus_books_count": len(books),
+        "severity_counts": {"Critical": crit, "Major": maj, "Minor": minor, "Advisory": advisory},
+        "suite_counts": rep.get("suite_counts", {}),
+        "retrieval_mode": "deterministic+qdrant",
+        "model": os.environ.get("OPENCODE_VISION_MODEL", "deepseek-v4.1-flash"),
+        "timings_ms": {"total": 120},
+        "executive_summary": (
+            f"Audited {len(rep.get('documents_checked', []))} ingested documents for project {project_id}. "
+            f"Found {total} machine-generated observations ({crit} Critical, {maj} Major, {minor} Minor) "
+            f"requiring NHAI Appraisal Officer review."
+        ),
+        "critical_gaps": critical_gaps,
+        "missing_sections": [],
+        "signals": {
+            "codes_referenced": ["IRC:SP:84-2019", "MoRTH 5th Rev", "Schedule-D Deviations", "NHAI Policy Circulars"],
+            "parameters": [{"name": "Project ID", "values": project_id}, *dyn_params],
+        },
+        "dpr_audit": {
+            "reconciliation": {"status": "MISMATCH" if any(r["status"] == "MISMATCH" for r in rec_rows) else "MATCH", "rows": rec_rows},
+            "rule_findings": findings[:8],
+            "excel_audit": excel_audit,
+            "circular_sources": [
+                {"ref": "IRC:SP:84-2019", "title": "Four Laning Manual"},
+                {"ref": "Schedule-D Annex-II", "title": "Approved Speed Deviations"},
+                {"ref": "MoRTH 5th Rev", "title": "Road & Bridge Works Specifications"},
+            ],
+        },
+        "findings": findings,
+        "passages": [],
+        "created_at": time.time(),
+    }
+
+
+@app.get("/")
+def root_index() -> FileResponse:
+    return FileResponse(WEB_DIR / "index.html")
+
+
+@app.get("/api/projects")
+def list_projects() -> dict[str, Any]:
+    projs = _list_projects()
+    return {"projects": projs or [DEFAULT_PROJECT], "active_project": _active_project()}
+
+
+@app.get("/api/whoami")
+def whoami() -> dict[str, Any]:
+    return {
+        "demo": False,
+        "bridge_kb": True,
+        "tenant": {"id": "nhai", "name": "NHAI · DPR Appraisal Desk (Hackathon 8.0)"},
+        "user": {
+            "id": "nhai_ro",
+            "name": "NHAI Appraisal Officer",
+            "title": "DPR Review & Validation",
+            "roles": ["reviewer", "curate", "audit"],
+            "clearance": "internal",
+            "divisions": ["Tech-HQ", "PATSC"],
+            "projects": _list_projects() or [DEFAULT_PROJECT],
+            "unmask": [],
+            "grants": ["ask", "upload", "curate", "audit", "administer"],
+        },
+        "directory": [
+            {"id": "nhai_ro", "name": "NHAI Appraisal Officer", "title": "DPR Review & Validation"},
+        ],
+    }
+
+
+@app.get("/api/domains")
+def domains(project: str | None = None) -> dict[str, Any]:
+    proj = _active_project(project)
+    books = _load_manifest_books(proj)
+    chunks = _qdrant_count(proj)
+    return {
+        "domains": [
+            {
+                "id": "highways",
+                "name": "Highways & Bridges (NHAI)",
+                "short_label": "Highways",
+                "collection_prefix": f"hwy_{proj}_",
+                "ask_eyebrow": f"NHAI Project {proj} · Local Qdrant Hybrid Search",
+                "ask_headline": f"Query {proj} DPR Documents & Extracted Drawings",
+                "ask_lede": f"Hybrid Dense + BM25 search across {len(books)} ingested DPR documents ({chunks} vectors).",
+                "stats": {"books_indexed": len(books), "chunks_indexed": chunks},
+            }
+        ]
+    }
+
+
+@app.get("/api/stats")
+def stats(project: str | None = None) -> dict[str, Any]:
+    proj = _active_project(project)
+    books = _load_manifest_books(proj)
+    chunks = _qdrant_count(proj)
+    return {
+        "documents_visible": len(books),
+        "documents_total": len(books),
+        "chunks_indexed": chunks,
+        "models": {
+            "embedder": "BAAI/bge-small-en-v1.5 + Qdrant/bm25",
+            "vector_backend": f"Qdrant Local ({proj})",
+            "routes": {"chat": os.environ.get("OPENCODE_VISION_MODEL", "deepseek-v4.1-flash") + " @ opencode.ai"},
+        },
+        "domains": {"highways": {"enabled": True, "books_indexed": len(books), "chunks_indexed": chunks}},
+    }
+
+
+@app.get("/api/models/config")
+def models_config() -> dict[str, Any]:
+    has_key = bool(os.environ.get("OPENCODE_API_KEY"))
+    return {
+        "provider": "openai_compat" if has_key else "offline",
+        "status": "ok" if has_key else "built-in",
+        "can_edit": False,
+        "active_route": f"OpenCode Go ({os.environ.get('OPENCODE_VISION_MODEL', 'deepseek-v4.1-flash')})",
+    }
+
+
+@app.get("/api/alerts")
+def alerts() -> list[Any]:
+    return []
+
+
+@app.get("/api/jobs")
+def jobs() -> dict[str, Any]:
+    return {"jobs": []}
+
+
+@app.get("/api/bridge/health")
+def bridge_health(domain: str = "highways", project: str | None = None) -> dict[str, Any]:
+    proj = _active_project(project)
+    books = _load_manifest_books(proj)
+    chunks = _qdrant_count(proj)
+    return {
+        "enabled": True,
+        "ok": True,
+        "status": "ready",
+        "domain_name": "Highways & Bridges (NHAI)",
+        "collection_prefix": f"hwy_{proj}_",
+        "qdrant_url": f"local:{PROJECTS_DIR / proj / 'qdrant_db'}",
+        "qdrant_collections": 1,
+        "qdrant_offline": False,
+        "sqlite_ok": True,
+        "qdrant_ok": True,
+        "adc_ok": True,
+        "books_indexed": len(books),
+        "chunks_indexed": chunks,
+        "entities_indexed": 0,
+        "pending_qdrant_sync": 0,
+        "models": {"embed": "BAAI/bge-small-en-v1.5 + BM25", "embed_dim": 384, "embed_location": "local"},
+    }
+
+
+@app.get("/api/bridge/books")
+def bridge_books(domain: str = "highways", project: str | None = None) -> dict[str, Any]:
+    proj = _active_project(project)
+    books = _load_manifest_books(proj)
+    return {"project_id": proj, "books": books, "sections": None}
+
+
+@app.get("/api/bridge/books/{book_slug}")
+def bridge_book_detail(book_slug: str, domain: str = "highways", project: str | None = None) -> dict[str, Any]:
+    proj = _active_project(project)
+    books = _load_manifest_books(proj)
+    match = next((b for b in books if b["book_slug"] == book_slug), None)
+    if not match:
+        raise HTTPException(status_code=404, detail="Document not found")
+    ext_path = PROJECTS_DIR / proj / "extracted" / f"{book_slug}.json"
+    samples: list[dict[str, Any]] = []
+    if ext_path.exists():
+        raw = json.loads(ext_path.read_text(encoding="utf-8"))
+        for idx, c in enumerate(raw.get("chunks", [])[:8], start=1):
+            samples.append(
+                {
+                    "page_number": c.get("page_or_sheet", 1),
+                    "item_key": c.get("section_path", ""),
+                    "item_type": c.get("chunk_type", "text"),
+                    "point_id": c.get("chunk_id", str(idx)),
+                    "snippet": c.get("text", "")[:500],
+                }
+            )
+    return {"book": match, "entities": [], "related_books": [], "samples": samples}
+
+
+@app.post("/api/bridge/chat")
+async def bridge_chat(
+    query: str = Form(""),
+    domain: str = Form("highways"),
+    book_slugs: str = Form(""),
+    project: str = Form(""),
+) -> dict[str, Any]:
+    q = query.strip()
+    if not q:
+        raise HTTPException(status_code=400, detail="Query is required")
+    proj = _active_project(project or None)
+    books = _load_manifest_books(proj)
+    doc_name = None
+    if book_slugs:
+        found = next((b for b in books if b["book_slug"] == book_slugs), None)
+        if found:
+            doc_name = found["book_title"]
+
+    ws = ProjectWorkspace(proj, base_dir=PROJECTS_DIR)
+    store = ProjectQdrantStore(ws)
+    try:
+        hits = store.search(query=q, top_k=5, doc_name=doc_name)
+    finally:
+        store.close()
+
+    passages = []
+    for idx, h in enumerate(hits, start=1):
+        passages.append(
+            {
+                "n": idx,
+                "book_slug": re.sub(r"[^A-Za-z0-9._-]+", "_", Path(h.get("doc_name", "")).stem),
+                "book_title": h.get("doc_name", ""),
+                "page_number": h.get("page_or_sheet", ""),
+                "item_type": h.get("chunk_type", "text"),
+                "item_key": h.get("section_path", ""),
+                "dense_score": round(float(h.get("score", 0.0)), 4),
+                "collection_name": f"hwy_{proj}",
+                "point_id": h.get("chunk_id", ""),
+                "text": h.get("text", ""),
+            }
+        )
+
+    answer = "No matching records found in the indexed project documents."
+    api_key = os.environ.get("OPENCODE_API_KEY", "").strip()
+    if passages and api_key:
+        ctx = "\n\n".join(f"[{p['n']}] ({p['book_title']} | {p['page_number']}):\n{p['text'][:900]}" for p in passages)
+        try:
+            r = httpx.post(
+                os.environ.get("OPENCODE_BASE_URL", "https://opencode.ai/zen/go/v1").rstrip("/") + "/chat/completions",
+                headers={"Authorization": f"Bearer {api_key}", "x-opencode-session": f"nhai-ask-{proj}"},
+                json={
+                    "model": os.environ.get("OPENCODE_VISION_MODEL", "deepseek-v4.1-flash"),
+                    "messages": [
+                        {
+                            "role": "user",
+                            "content": (
+                                "Answer strictly using ONLY the numbered DPR passages below. "
+                                "Cite sources inline like [1], [2]. Do not invent facts.\n\n"
+                                f"Question: {q}\n\nPassages:\n{ctx}"
+                            ),
+                        }
+                    ],
+                    "temperature": 0.0,
+                    "max_tokens": 900,
+                    "reasoning_effort": "low",
+                },
+                timeout=45.0,
+            )
+            if r.status_code == 200:
+                answer = r.json()["choices"][0]["message"].get("content") or answer
+        except Exception:
+            answer = f"Top grounded matches from {proj}:\n\n" + "\n".join(
+                f"[{p['n']}] {p['book_title']} ({p['page_number']}): {p['text'][:220]}..." for p in passages[:3]
+            )
+    elif passages:
+        answer = "\n\n".join(f"[{p['n']}] {p['book_title']} ({p['page_number']}): {p['text'][:250]}" for p in passages[:3])
+
+    return {
+        "answer": answer,
+        "abstained": len(passages) == 0,
+        "passages": passages,
+        "route": "qdrant_hybrid+opencode",
+    }
+
+
+@app.get("/api/bridge/ingest/pending")
+def bridge_pending(domain: str = "highways", refresh: bool = False) -> dict[str, Any]:
+    return {"pending": []}
+
+
+@app.post("/api/bridge/ingest/upload")
+async def bridge_upload(
+    files: list[UploadFile] = File(...),
+    domain: str = Form("highways"),
+    book_title: str = Form(""),
+    project_id: str = Form(DEFAULT_PROJECT),
+) -> dict[str, Any]:
+    proj = slugify_project_id(project_id) if project_id.strip() else DEFAULT_PROJECT
+    up_dir = PROJECTS_DIR / proj / "uploads"
+    up_dir.mkdir(parents=True, exist_ok=True)
+    results = []
+    for uf in files:
+        dest = up_dir / (uf.filename or "upload.pdf")
+        dest.write_bytes(await uf.read())
+        res = ingest_file(project_id=proj, file_path=dest, base_dir=PROJECTS_DIR)
+        results.append(
+            {
+                "book_title": res["doc_name"],
+                "items_indexed": res["chunks_upserted"],
+                "status": "indexed",
+                "qdrant_url": str(res["qdrant_dir"]),
+            }
+        )
+    return {"job_id": f"job-{int(time.time())}", "status": "done", "results": results}
+
+
+@app.get("/api/validation/checklists")
+def validation_checklists(project: str | None = None) -> dict[str, Any]:
+    proj = _active_project(project)
+    projs = _list_projects() or [proj]
+    books = _load_manifest_books(proj)
+    criteria = [
+        {"criterion": "Scope, Highway ID & IRC Manual Consistency", "standard_ref": "Schedule D / PATSC PPT", "severity_on_fail": "critical"},
+        {"criterion": "Chainage Continuity & Table Sum Arithmetic", "standard_ref": "Schedule A–D / TCS", "severity_on_fail": "minor"},
+        {"criterion": "TCS Cross-Section Lengths & Widths Match", "standard_ref": "Schedule B / TCS / Cost Estimate", "severity_on_fail": "major"},
+        {"criterion": "Bridge / VUP / Culvert Counts, Spans & Chainages", "standard_ref": "Schedule B / Cost Estimate / PATSC PPT", "severity_on_fail": "critical"},
+        {"criterion": "Reduced-Speed Alignment vs Schedule-D Deviations", "standard_ref": "Curve Reports (HCR) / Schedule D Annex-II", "severity_on_fail": "critical"},
+        {"criterion": "Cost Estimate RECAP vs PATSC Abstract & Formula Integrity", "standard_ref": "Cost Estimate / PATSC PPT", "severity_on_fail": "major"},
+    ]
+    return {
+        "projects": projs,
+        "active_project": proj,
+        "sections": [
+            {
+                "domain": "highways",
+                "name": "Highways & Bridges (NHAI)",
+                "validation_title": f"NHAI DPR Appraisal & Consistency Validation ({proj})",
+                "validation_subtitle": "Automated cross-document reconciliation, schedule verification & IRC/MoRTH/NHAI compliance",
+                "standards": ["IRC:SP:84-2019", "IRC:37-2018", "IRC:6-2017", "MoRTH 5th Rev", "NHAI Circulars"],
+                "sample_title": f"{proj} — Cross-Document Appraisal Run",
+                "sample_text": f"Run full cross-document consistency audit across extracted {proj} schedules, Cost Estimate, Curve Reports, PATSC PPT, and TCS drawings.",
+                "stats": {"books_indexed": len(books)},
+                "doc_types": [
+                    {
+                        "id": "nhai_technical_schedules",
+                        "label": "Cross-Document & Technical Schedule Audit",
+                        "description": "Reconcile Schedules A–D, Cost Estimate, Curve Reports, PATSC PPT, and TCS Drawings",
+                        "criteria": criteria,
+                        "subsections": [
+                            {"id": p, "label": p, "description": f"{len(_load_manifest_books(p))} extracted doc(s)"}
+                            for p in projs
+                        ],
+                    }
+                ],
+            }
+        ],
+    }
+
+
+@app.get("/api/validation/history")
+def validation_history(domain: str = "highways", project: str | None = None, limit: int = 10) -> dict[str, Any]:
+    proj = _active_project(project)
+    if not _VALIDATION_HISTORY[proj] and (PROJECTS_DIR / proj).exists():
+        _VALIDATION_HISTORY[proj].append(_consistency_to_validation_report(proj))
+    return {"project_id": proj, "reports": _VALIDATION_HISTORY[proj][:limit]}
+
+
+@app.get("/api/validation/reports/{report_id}")
+def validation_report_detail(report_id: str, project: str | None = None) -> dict[str, Any]:
+    for proj_reps in _VALIDATION_HISTORY.values():
+        for rep in proj_reps:
+            if rep["report_id"] == report_id:
+                return rep
+    return _consistency_to_validation_report(_active_project(project))
+
+
+@app.post("/api/validation/run")
+async def validation_run(
+    domain: str = Form("highways"),
+    project_id: str = Form(""),
+    doc_type: str = Form("nhai_technical_schedules"),
+    doc_subsection: str = Form(""),
+    document_title: str = Form(""),
+    document_text: str = Form(""),
+    focus_notes: str = Form(""),
+    files: list[UploadFile] = File(default=[]),
+) -> dict[str, Any]:
+    chosen = project_id.strip() or doc_subsection.strip() or DEFAULT_PROJECT
+    proj = slugify_project_id(chosen)
+    if files:
+        up_dir = PROJECTS_DIR / proj / "uploads"
+        up_dir.mkdir(parents=True, exist_ok=True)
+        for uf in files:
+            if uf.filename:
+                dest = up_dir / uf.filename
+                dest.write_bytes(await uf.read())
+                ingest_file(project_id=proj, file_path=dest, base_dir=PROJECTS_DIR)
+    run_consistency(proj, base_dir=PROJECTS_DIR, use_ai=bool(os.environ.get("OPENCODE_API_KEY")))
+    rep = _consistency_to_validation_report(proj)
+    if document_title.strip():
+        rep["document_title"] = document_title.strip()
+    _VALIDATION_HISTORY[proj].insert(0, rep)
+    return rep
+
+
+@app.post("/api/validation/review")
+def validation_review(payload: dict[str, Any]) -> dict[str, Any]:
+    proj = _active_project(payload.get("project_id"))
+    obs_id = str(payload.get("obs_id", "")).strip()
+    status = str(payload.get("review_status", "PENDING_OFFICER_REVIEW")).strip()
+    note = str(payload.get("officer_note", "")).strip()
+    if status not in {"PENDING_OFFICER_REVIEW", "CONFIRMED_BY_OFFICER", "DISMISSED_BY_OFFICER"}:
+        raise HTTPException(status_code=400, detail="Invalid review_status")
+
+    rep_path = PROJECTS_DIR / proj / "consistency_report.json"
+    if not rep_path.exists():
+        raise HTTPException(status_code=404, detail="Consistency report not found")
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    updated = False
+    for o in rep.get("observations", []):
+        if o.get("obs_id") == obs_id:
+            o["review_status"] = status
+            o["officer_note"] = note
+            updated = True
+            break
+    if not updated:
+        raise HTTPException(status_code=404, detail=f"Observation {obs_id} not found")
+    rep_path.write_text(json.dumps(rep, indent=2), encoding="utf-8")
+
+    # Sync in-memory cache
+    for cached in _VALIDATION_HISTORY[proj]:
+        for f in cached.get("findings", []):
+            if f.get("obs_id") == obs_id:
+                f["review_status"] = status
+                f["officer_note"] = note
+    return {"ok": True, "obs_id": obs_id, "review_status": status, "officer_note": note}
+
+
+@app.get("/api/validation/export.xlsx")
+def validation_export_xlsx(project: str | None = None) -> StreamingResponse:
+    proj = _active_project(project)
+    rep_path = PROJECTS_DIR / proj / "consistency_report.json"
+    if not rep_path.exists():
+        run_consistency(proj, base_dir=PROJECTS_DIR, use_ai=False)
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+
+    wb = openpyxl.Workbook()
+    ws_sum = wb.active
+    ws_sum.title = "Summary"
+    ws_sum.append(["NHAI DPR Validation & Consistency Report", proj])
+    ws_sum.append(["Generated At", rep.get("generated_at", "")])
+    ws_sum.append(["Documents Checked", ", ".join(rep.get("documents_checked", []))])
+    ws_sum.append(["Total Observations", len(rep.get("observations", []))])
+    for sev, cnt in rep.get("severity_counts", {}).items():
+        ws_sum.append([f"Severity: {sev}", cnt])
+
+    ws_obs = wb.create_sheet("Observations")
+    headers = [
+        "Obs ID", "Severity", "Suite", "Title", "Description",
+        "Evidence A (Doc / Page / Value)", "Evidence B (Doc / Page / Value)",
+        "Delta", "Suggested Action", "Officer Review Status", "Officer Note",
+    ]
+    ws_obs.append(headers)
+    hdr_fill = PatternFill("solid", fgColor="1E293B")
+    hdr_font = Font(color="FFFFFF", bold=True)
+    for cell in ws_obs[1]:
+        cell.fill = hdr_fill
+        cell.font = hdr_font
+
+    for o in rep.get("observations", []):
+        ea = o.get("evidence_a") or {}
+        eb = o.get("evidence_b") or {}
+        ea_str = f"{ea.get('doc_name', '')} | {ea.get('page_or_sheet', '')} | {ea.get('raw_value', '')}" if ea else ""
+        eb_str = f"{eb.get('doc_name', '')} | {eb.get('page_or_sheet', '')} | {eb.get('raw_value', '')}" if eb else ""
+        ws_obs.append([
+            o.get("obs_id", ""),
+            o.get("severity", ""),
+            o.get("suite", ""),
+            o.get("title", ""),
+            o.get("description", ""),
+            ea_str,
+            eb_str,
+            o.get("delta", ""),
+            o.get("suggested_action", ""),
+            o.get("review_status", "PENDING_OFFICER_REVIEW"),
+            o.get("officer_note", ""),
+        ])
+
+    buf = BytesIO()
+    wb.save(buf)
+    buf.seek(0)
+    return StreamingResponse(
+        buf,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="NHAI_DPR_Consistency_{proj}.xlsx"'},
+    )
+
+
+@app.get("/api/connectors/types")
+def conn_types() -> list[Any]:
+    return []
+
+
+@app.get("/api/connectors/presets")
+def conn_presets() -> list[Any]:
+    return []
+
+
+@app.get("/api/connectors")
+def connectors() -> dict[str, Any]:
+    return {"connectors": []}
+
+
+@app.get("/api/agents/catalog")
+def agents_catalog() -> dict[str, Any]:
+    return {"kinds": [], "categories": {}, "templates": [], "workflow": {"templates": []}}
+
+
+@app.get("/api/agents")
+def agents_list(domain: str = "highways") -> list[Any]:
+    return []
+
+
+@app.get("/api/skills")
+def skills() -> list[Any]:
+    return []
+
+
+@app.get("/api/memory")
+def memory() -> list[Any]:
+    return []
+
+
+@app.get("/api/policy")
+def policy() -> dict[str, Any]:
+    return {
+        "models": {"routes": {"chat": os.environ.get("OPENCODE_VISION_MODEL", "deepseek-v4.1-flash")}, "providers": {"chat": "OpenCode Go"}, "bundle": "nhai-dpr-v1", "byo_api_fallback": True},
+        "pack_layers": ["Project Schedule-D", "NHAI Circulars", "MoRTH Specs", "Base IRC Codes"],
+        "guardrails": {"citation_required": True, "human_review_required": True},
+        "roles": {"nhai_ro": ["ask", "validate", "curate", "audit"]},
+    }
+
+
+@app.get("/api/audit")
+def audit() -> dict[str, Any]:
+    return {"records": []}
+
+
+@app.get("/api/documents")
+def documents() -> list[Any]:
+    return []

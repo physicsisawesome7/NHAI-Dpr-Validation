@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: rob-quick-gad-tad-split
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  An automatic, unreviewed list of the views found on BDRL-1775 with boxes, clearly labelled
+  as unreviewed. It finds the sectional elevation across the top of the sheet (reference about
+  [205, 28, 3880, 460]), the half plan below it, the cross sections (section at A-A' railway
+  span, typical sections), the road profile and the key plan (about [6288, 12, 7443, 879]).
+  It says the sheet is GAD only: there is no temporary arrangement drawing on it (the modus
+  operandi notes are tentative text, not a TAD).

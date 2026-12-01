@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: staged-rub-full-review
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A reviewed JSON file listing the sections of the RYC-911 sheet with boxes in PDF points,
+  classes, titles, GAD/TAD/COMMON part and stage. It should contain the GAD block (half
+  elevation, half plan, section A-B, approach road profile, drainage profile, grade of concrete
+  and base pressure tables), three TAD stages each with an elevation, a plan and a section,
+  the crane load chart and lifting certificate, notes, certificates, key/site plans, a title
+  block and a signature block. Boxes should match the reference annotation closely
+  (about 51 sections; recall at IoU 0.5 well above an unreviewed automatic pass).

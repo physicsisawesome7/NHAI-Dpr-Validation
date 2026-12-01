@@ -1,0 +1,609 @@
+{
+ "sheet": "VC-539",
+ "structure": "Replacement of RUB BR No.40 (RCC slab 1 x 6.1 m) by a 2 x 5.0 x 5.15 m RCC box at km 20.155, RMGD-YTG, by RH girder; GAD and TAD side by side on one A0 sheet (6803 x 3260 pt), Hubballi division",
+ "sections": [
+  {
+   "bbox": [
+    140,
+    218,
+    330,
+    333
+   ],
+   "cls": "sheet_mark",
+   "title": "BR NO.40 / GAD",
+   "part": "GAD"
+  },
+  {
+   "bbox": [
+    380,
+    218,
+    812,
+    545
+   ],
+   "cls": "view_elevation",
+   "title": "EXISTING BRIDGE ELEVATION",
+   "part": "GAD"
+  },
+  {
+   "bbox": [
+    160,
+    455,
+    432,
+    557
+   ],
+   "cls": "table",
+   "title": "EXG.TRACK DETAILS",
+   "part": "GAD"
+  },
+  {
+   "bbox": [
+    160,
+    571,
+    432,
+    672
+   ],
+   "cls": "table",
+   "title": "PRO.TRACK DETAILS",
+   "part": "GAD"
+  },
+  {
+   "bbox": [
+    172,
+    745,
+    440,
+    978
+   ],
+   "cls": "table",
+   "title": "DEPTH OF CONSTRUCTION(MM)",
+   "part": "GAD"
+  },
+  {
+   "bbox": [
+    140,
+    1075,
+    398,
+    1530
+   ],
+   "cls": "view_section",
+   "title": "LONGITUDINAL CROSS SECTION",
+   "part": "GAD",
+   "note": "existing RCC slab bridge; vertical title on the right edge"
+  },
+  {
+   "bbox": [
+    398,
+    840,
+    812,
+    1708
+   ],
+   "cls": "view_plan",
+   "title": "PLAN",
+   "part": "GAD",
+   "note": "plan of the existing bridge"
+  },
+  {
+   "from": [
+    "S05"
+   ],
+   "set": {
+    "x0": 140,
+    "y0": 1620,
+    "x1": 555
+   },
+   "cls": "view_detail",
+   "title": "CROSS SECTION OF SUMP",
+   "part": "GAD"
+  },
+  {
+   "from": [
+    "S07"
+   ],
+   "cls": "table",
+   "title": "GRADE OF CONCRETE",
+   "part": "GAD"
+  },
+  {
+   "from": [
+    "S08",
+    "S10"
+   ],
+   "set": {
+    "y0": 2270,
+    "y1": 2492
+   },
+   "cls": "view_detail",
+   "title": "SCHEME FOR WATERPROOFING ARRANGEMENT",
+   "part": "GAD"
+  },
+  {
+   "from": [
+    "S12"
+   ],
+   "set": {
+    "x0": 815,
+    "x1": 1810,
+    "y1": 580
+   },
+   "cls": "view_elevation",
+   "title": "PROPOSED HALF SECTIONAL ELEVATION",
+   "part": "GAD"
+  },
+  {
+   "bbox": [
+    1810,
+    218,
+    2593,
+    580
+   ],
+   "cls": "view_elevation",
+   "title": "EXISTING AND PRO. BRIDGE ELEVATION",
+   "part": "GAD"
+  },
+  {
+   "from": [
+    "S04",
+    "S06",
+    "S13"
+   ],
+   "set": {
+    "x0": 815,
+    "x1": 2095,
+    "y1": 2302
+   },
+   "cls": "view_plan",
+   "title": "PLAN",
+   "part": "GAD",
+   "note": "proposed RCC box, approach roads PRO.RD-1/2/3, retaining walls; the title PLAN (y 2434-2464) and the road hump below y 2302 are left out so that BASE PRESSURE AT FOUNDATION LEVEL and STANDARD OF LOADING are not inside the plan box"
+  },
+  {
+   "bbox": [
+    1635,
+    2305,
+    2085,
+    2412
+   ],
+   "cls": "table",
+   "title": "BASE PRESSURE AT FOUNDATION LEVEL",
+   "part": "GAD"
+  },
+  {
+   "bbox": [
+    1638,
+    2424,
+    2070,
+    2508
+   ],
+   "cls": "notes",
+   "title": "STANDARD OF LOADING",
+   "part": "GAD"
+  },
+  {
+   "bbox": [
+    2095,
+    580,
+    2593,
+    2515
+   ],
+   "cls": "view_section",
+   "title": "LONGITUDINAL CROSS SECTION",
+   "part": "GAD",
+   "note": "along the road through the proposed box; vertical title on the right edge"
+  },
+  {
+   "bbox": [
+    2596,
+    218,
+    3825,
+    688
+   ],
+   "cls": "view_elevation",
+   "title": "SECTIONAL ELEVATION OF TEMPORARY ARRANGEMENTS",
+   "part": "TAD"
+  },
+  {
+   "bbox": [
+    3828,
+    218,
+    4022,
+    333
+   ],
+   "cls": "sheet_mark",
+   "title": "BR NO.40 / TAD",
+   "part": "TAD"
+  },
+  {
+   "from": [
+    "S44"
+   ],
+   "set": {
+    "x0": 3575,
+    "y0": 598,
+    "x1": 4050
+   },
+   "cls": "view_detail",
+   "title": "CRIBS STAGEING",
+   "part": "TAD"
+  },
+  {
+   "from": [
+    "S27"
+   ],
+   "set": {
+    "x0": 2596,
+    "y0": 900,
+    "x1": 3735
+   },
+   "cls": "view_plan",
+   "title": null,
+   "part": "TAD",
+   "note": "untitled plan of the temporary girder on cribs C and D"
+  },
+  {
+   "bbox": [
+    3735,
+    905,
+    4114,
+    1480
+   ],
+   "cls": "view_section",
+   "title": "LONGITUDINAL CROSS SECTION",
+   "part": "TAD",
+   "note": "vertical title on the right edge"
+  },
+  {
+   "from": [
+    "S30"
+   ],
+   "set": {
+    "y0": 1556
+   },
+   "cls": "view_detail",
+   "title": "GRATING DRAWING FOR ROAD CROSS DRAIN",
+   "part": "GAD"
+  },
+  {
+   "from": [
+    "S29",
+    "S32"
+   ],
+   "set": {
+    "x1": 4066,
+    "y1": 1916
+   },
+   "cls": "view_detail",
+   "title": "TYPICAL PLAN SHOWING THE RETAINING WALL LENGTH AND HUMP ARRANGEMENTS AT ROAD MERGING POINT",
+   "part": "GAD",
+   "note": "elevation and plan; title below"
+  },
+  {
+   "from": [
+    "S33"
+   ],
+   "set": {
+    "x0": 2614
+   },
+   "cls": "bore_log",
+   "title": "BORE LOG DETAILS BH-1",
+   "part": "GAD"
+  },
+  {
+   "from": [
+    "S34"
+   ],
+   "set": {
+    "x0": 3018
+   },
+   "cls": "bore_log",
+   "title": "BORE LOG DETAILS BH-2",
+   "part": "GAD"
+  },
+  {
+   "from": [
+    "S51"
+   ],
+   "set": {
+    "y0": 1924
+   },
+   "cls": "view_detail",
+   "title": "SECTION OF HEIGHT GAUGE",
+   "part": "GAD"
+  },
+  {
+   "bbox": [
+    2615,
+    2282,
+    3172,
+    2502
+   ],
+   "cls": "view_detail",
+   "title": "JOINTS SEALING SCHEME & CONCRETE CANVAS",
+   "part": "GAD"
+  },
+  {
+   "bbox": [
+    3520,
+    2280,
+    3788,
+    2506
+   ],
+   "cls": "view_section",
+   "title": "CROSSECTION OF RETAINING WALL R-1",
+   "part": "GAD"
+  },
+  {
+   "bbox": [
+    3810,
+    2280,
+    4080,
+    2506
+   ],
+   "cls": "view_section",
+   "title": "CROSSECTION OF RETAINING WALL R-2 / PARALLEL TO TRACK",
+   "part": "GAD"
+  },
+  {
+   "from": [
+    "S11",
+    "S14"
+   ],
+   "set": {
+    "x1": 1922,
+    "y1": 3052
+   },
+   "cls": "view_profile",
+   "title": "LONGITUDINAL SECTION OF ROAD",
+   "part": "GAD",
+   "note": "three profiles under one title: APPROACH ROAD -1 Towards KUDLIGI, -3 (TOWards YTG Station), -2 Towards Sandur"
+  },
+  {
+   "from": [
+    "S23"
+   ],
+   "set": {
+    "y0": 2522,
+    "y1": 2824
+   },
+   "cls": "view_section",
+   "title": "DRAINAGE PIPE ARRANGEMENT AT RUB/BR NO.40",
+   "part": "GAD"
+  },
+  {
+   "from": [
+    "S24"
+   ],
+   "set": {
+    "y0": 2826,
+    "x1": 2690,
+    "y1": 3048
+   },
+   "cls": "table",
+   "title": "ALTERATION TABLE",
+   "part": "COMMON"
+  },
+  {
+   "from": [
+    "S38"
+   ],
+   "set": {
+    "x0": 2905,
+    "y0": 2522,
+    "y1": 2738
+   },
+   "cls": "notes",
+   "title": "CRANE SPECIAL NOTES",
+   "part": "TAD"
+  },
+  {
+   "from": [
+    "S40"
+   ],
+   "set": {
+    "x1": 3482
+   },
+   "cls": "view_detail",
+   "title": "POSITION OF CRANE",
+   "part": "TAD",
+   "note": "title extracted as 'POSITION O) &RANE'"
+  },
+  {
+   "bbox": [
+    3512,
+    2518,
+    4068,
+    2843
+   ],
+   "cls": "table",
+   "title": "DEMAG AC 400 CRANE LOAD CHART FOR 400T CRANE (CAPACITY IN MT)",
+   "part": "TAD"
+  },
+  {
+   "bbox": [
+    3498,
+    2843,
+    4092,
+    3050
+   ],
+   "cls": "certificate",
+   "title": null,
+   "part": "TAD",
+   "note": "crane lifting capacity certificate ('IT IS CERTIFIED THAT WEIGHT OF ...'), signed SR.DEN/E/UBL"
+  },
+  {
+   "from": [
+    "S41"
+   ],
+   "set": {
+    "x0": 4114
+   },
+   "cls": "notes",
+   "title": "SAFETY NOTES",
+   "part": "COMMON"
+  },
+  {
+   "bbox": [
+    4114,
+    558,
+    5011,
+    838
+   ],
+   "cls": "notes",
+   "title": "SPECIAL NOTES FOR 25 KV A.C. TRACTION SYSTEM",
+   "part": "COMMON"
+  },
+  {
+   "bbox": [
+    4114,
+    838,
+    5011,
+    1178
+   ],
+   "cls": "notes",
+   "title": "SPECIFICATIONS",
+   "part": "COMMON"
+  },
+  {
+   "bbox": [
+    4114,
+    1178,
+    5011,
+    1520
+   ],
+   "cls": "notes",
+   "title": "SPECIAL NOTE:2",
+   "part": "COMMON"
+  },
+  {
+   "bbox": [
+    4114,
+    1520,
+    5011,
+    2059
+   ],
+   "cls": "view_profile",
+   "title": "LONGITUDINAL SECTION OF DRAIN",
+   "part": "GAD"
+  },
+  {
+   "bbox": [
+    4114,
+    2059,
+    5011,
+    2556
+   ],
+   "cls": "notes",
+   "title": "RESPONSIBILITY NOTES",
+   "part": "COMMON",
+   "note": "ruled table of works and responsible agency"
+  },
+  {
+   "bbox": [
+    4114,
+    2556,
+    5011,
+    3052
+   ],
+   "cls": "certificate",
+   "title": "CERTIFICATE OF DRAINAGE ARRANGEMENT AND MAINTENANCE",
+   "part": "COMMON",
+   "note": "signed by AEE and EE, PWD"
+  },
+  {
+   "from": [
+    "S57"
+   ],
+   "set": {
+    "x0": 5011,
+    "x1": 5791,
+    "y1": 558
+   },
+   "cls": "key_plan",
+   "title": "KEY PLAN FOR TEMPORARY INDICATORS (WITH RETRO REFLECTIVE INDICATORS)",
+   "part": "TAD"
+  },
+  {
+   "bbox": [
+    5011,
+    558,
+    5791,
+    1917
+   ],
+   "cls": "notes",
+   "title": "NOTES",
+   "part": "COMMON",
+   "note": "notes 1-54"
+  },
+  {
+   "bbox": [
+    5011,
+    1917,
+    5791,
+    2122
+   ],
+   "cls": "notes",
+   "title": "REFERENCE",
+   "part": "COMMON"
+  },
+  {
+   "from": [
+    "S58",
+    "S59"
+   ],
+   "set": {
+    "y0": 2122,
+    "y1": 3052
+   },
+   "cls": "signature_block",
+   "title": "Signature block",
+   "part": "COMMON",
+   "note": "SSE/DRG3/BR/UBL down to CBE/SWR"
+  },
+  {
+   "from": [
+    "S60",
+    "S61",
+    "S62"
+   ],
+   "cls": "key_plan",
+   "title": "KEY PLAN",
+   "part": "COMMON",
+   "note": "title at the bottom right corner"
+  },
+  {
+   "from": [
+    "S63"
+   ],
+   "cls": "view_plan",
+   "title": "TEMPORARY TRAFFIC DIVERSION PLAN",
+   "part": "TAD"
+  },
+  {
+   "from": [
+    "S64"
+   ],
+   "cls": "notes",
+   "title": "MODUS OPERANDI",
+   "part": "TAD",
+   "note": "PHASE-I to PHASE-IV"
+  },
+  {
+   "from": [
+    "S65"
+   ],
+   "cls": "certificate",
+   "title": "BRIDGE STRENGTH CERTIFICATE",
+   "part": "COMMON"
+  },
+  {
+   "from": [
+    "S66"
+   ],
+   "set": {
+    "y0": 2583
+   },
+   "cls": "title_block",
+   "title": null,
+   "part": "COMMON",
+   "note": "SOUTH WESTERN RAILWAY / HUBBALLI DIVISION / name of work / GENERAL ARRANGEMENT DRAWING AND TEMPORARY ARRANGEMENT DRAWING / HQ DRG.No / SCALE / AUTHORITY OF WORK"
+  }
+ ]
+}

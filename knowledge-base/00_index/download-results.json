@@ -1,0 +1,1232 @@
+{
+  "059": {
+    "id": "059",
+    "status": "downloaded",
+    "source_url": "https://morth.gov.in/backend/documents/uploaded/1793339141_E1UMLQpnDw.pdf",
+    "resolved_url": "https://morth.gov.in/backend/documents/uploaded/1793339141_E1UMLQpnDw.pdf",
+    "pages": 2,
+    "path": "06_specifications_and_rates/MoRTH-407.29-Sixth-Revision-Transition-2026-10-29.pdf",
+    "bytes": 661697,
+    "sha256": "c015e0666c45d555009ff2cb74a4c9c81d126e40a9f0cb4db5b36e3c411c6b90"
+  },
+  "061": {
+    "id": "061",
+    "status": "downloaded",
+    "source_url": "https://morth.gov.in/backend/old_files/Uploaded-Circulated-09022024.pdf",
+    "resolved_url": "https://morth.gov.in/backend/old_files/Uploaded-Circulated-09022024.pdf",
+    "pages": 396,
+    "path": "01_dpr_checklists_and_agreement/MoRTH-DPR-Consultancy-RFP-and-Appendix-VII-2024.pdf",
+    "bytes": 8880931,
+    "sha256": "810a24c4e8f7f28a2ba99ac48433e1e699244c9c9438ed9efe352933f8861abe"
+  },
+  "062": {
+    "id": "062",
+    "status": "downloaded",
+    "source_url": "https://hoai.in/wp-content/uploads/2026/09/11.112.pdf",
+    "resolved_url": "https://hoai.in/wp-content/uploads/2026/09/11.112.pdf",
+    "pages": 28,
+    "path": "01_dpr_checklists_and_agreement/NHAI-11.112-DPR-RFP-Amendments-2026-09-19.pdf",
+    "bytes": 2810339,
+    "sha256": "71dc0797ae48265c259a460cab6b2139b9426cd40f1e1549492e67b29439cd25"
+  },
+  "063": {
+    "id": "063",
+    "status": "downloaded",
+    "source_url": "https://morth.gov.in/backend/old_files/Guidelines_on_sharing_of_complete_DPR_along.pdf",
+    "resolved_url": "https://morth.gov.in/backend/old_files/Guidelines_on_sharing_of_complete_DPR_along.pdf",
+    "pages": 4,
+    "path": "01_dpr_checklists_and_agreement/MoRTH-Complete-DPR-Sharing-Checklist-2017-06-01.pdf",
+    "bytes": 197162,
+    "sha256": "af694d732a635cc674e6c5ef5adc6769ac70df33ae0374778c118ef0fdd34fd4"
+  },
+  "064": {
+    "id": "064",
+    "status": "downloaded",
+    "source_url": "https://datalakem.nhai.gov.in/MoRTH/Content/misc/TrainingHtml/DPR/SOP_of_DPR_Deliverable.pdf",
+    "resolved_url": "https://datalakem.nhai.gov.in/MoRTH/Content/misc/TrainingHtml/DPR/SOP_of_DPR_Deliverable.pdf",
+    "pages": 14,
+    "path": "01_dpr_checklists_and_agreement/Datalake-DPR-Deliverables-SOP.pdf",
+    "bytes": 1401013,
+    "sha256": "1e463d607089baa5c387369f2e9d518e134dad11cabb18ac84d71f477b50b1b4"
+  },
+  "065": {
+    "id": "065",
+    "status": "downloaded",
+    "source_url": "https://irc.nic.in/WriteReadData/LINKS/Amendment%20List%20from%202018%281%298ec92462-0313-458a-ac5d-2bf5eda0e617.pdf",
+    "resolved_url": "https://irc.nic.in/WriteReadData/LINKS/Amendment%20List%20from%202018%281%298ec92462-0313-458a-ac5d-2bf5eda0e617.pdf",
+    "pages": 8,
+    "path": "07_irc_and_bis/IRC-Amendment-and-Errata-Index.pdf",
+    "bytes": 211809,
+    "sha256": "485f57808e398980039bec64fb0bcbd968b4560ff4d2141572d15cd53e316d0a"
+  },
+  "066": {
+    "id": "066",
+    "status": "downloaded",
+    "source_url": "https://www.hoai.in/wp-content/uploads/2024/12/SoP-and-checklist-for-the-alignemnt-approval-proposal.pdf",
+    "resolved_url": "https://www.hoai.in/wp-content/uploads/2024/12/SoP-and-checklist-for-the-alignemnt-approval-proposal.pdf",
+    "pages": 7,
+    "path": "02_alignment/MoRTH-Greenfield-Alignment-Approval-Checklist-2024-09-20.pdf",
+    "bytes": 3198718,
+    "sha256": "f66fe2cd0c09b138d8de0140da9c5b7c9a2502037901dbb07b8a732e487d58e4"
+  },
+  "067": {
+    "id": "067",
+    "status": "downloaded",
+    "source_url": "https://www.hoai.in/wp-content/uploads/2024/12/Circular-for-alignment-approval-2.pdf",
+    "resolved_url": "https://www.hoai.in/wp-content/uploads/2024/12/Circular-for-alignment-approval-2.pdf",
+    "pages": 3,
+    "path": "02_alignment/MoRTH-Route-Alignment-Approval-OM-2024-09-20.pdf",
+    "bytes": 1419473,
+    "sha256": "3cb8c9d20986c3ef80eb83c29f79d976a40c9a46861e189d17d14ac79b9d23c4"
+  },
+  "068": {
+    "id": "068",
+    "status": "downloaded",
+    "source_url": "https://hoai.in/wp-content/uploads/2026/09/NHAI-Policy-Circular-No.7.3.6-Dt.07.09.2026-Standard-Operating-Procedure.pdf",
+    "resolved_url": "https://hoai.in/wp-content/uploads/2026/09/NHAI-Policy-Circular-No.7.3.6-Dt.07.09.2026-Standard-Operating-Procedure.pdf",
+    "pages": 21,
+    "path": "03_gad_and_structures/NHAI-7.3.6-Railway-GAD-SOP-2026-09-07.pdf",
+    "bytes": 3589958,
+    "sha256": "ec4ce6aa23729a88d23a56103dde05247766c623f17793d41d7d5e9758983d96"
+  },
+  "069": {
+    "id": "069",
+    "status": "downloaded",
+    "source_url": "https://hoai.in/wp-content/uploads/2026/10/NHAI-Policy-Circular-No.18.140-Dt.10.10.2026-Independent-Proof-Checking-of-Design.pdf",
+    "resolved_url": "https://hoai.in/wp-content/uploads/2026/10/NHAI-Policy-Circular-No.18.140-Dt.10.10.2026-Independent-Proof-Checking-of-Design.pdf",
+    "pages": 19,
+    "path": "03_gad_and_structures/NHAI-18.140-Independent-Proof-Checking-2026-10-10.pdf",
+    "bytes": 1115089,
+    "sha256": "8f0387f2468d0f2c06e5afab14252af28eef45557adbee2cf25b98e089040c11"
+  },
+  "070": {
+    "id": "070",
+    "status": "downloaded",
+    "source_url": "https://morth.gov.in/backend/documents/uploaded/1773662560_hVnVa9ZFC9.pdf",
+    "resolved_url": "https://morth.gov.in/backend/documents/uploaded/1773662560_hVnVa9ZFC9.pdf",
+    "pages": 68,
+    "path": "03_gad_and_structures/MoRTH-RS-Wall-SOP-and-Technical-Appendix-2026-03-16.pdf",
+    "bytes": 7017560,
+    "sha256": "5fa0382262f282bea53175439d786844693a2f416b12a49620b88587a546e8c2"
+  },
+  "071": {
+    "id": "071",
+    "status": "downloaded",
+    "source_url": "https://rb.indianrailways.gov.in/uploads/directorate/B%26S/2026/1_%20Standard%20format%20of%20DPR%20Dt%2001_07_2026.pdf",
+    "resolved_url": "https://rb.indianrailways.gov.in/uploads/directorate/B%26S/2026/1_%20Standard%20format%20of%20DPR%20Dt%2001_07_2026.pdf",
+    "pages": 12,
+    "path": "03_gad_and_structures/Railway-Board-ROB-RUB-DPR-Format-2026-07-01.pdf",
+    "bytes": 967955,
+    "sha256": "01aa1c2df95618be5222cccdc3da10ab4c1cede3d9b84ea5a0553c2de0503036"
+  },
+  "074": {
+    "id": "074",
+    "status": "download_failed",
+    "source_url": "https://mis.pwduk.in/dms/lists-2?catid=121&id=3675%3A29683-2023&task=download.send",
+    "errors": [
+      "https://mis.pwduk.in/dms/lists-2?catid=121&id=3675%3A29683-2023&task=download.send: curl: (22) The requested URL returned error: 403",
+      "https://pwduk.in/dms/lists-2?catid=121&id=3675%3A29683-2023&task=download.send: curl: (22) The requested URL returned error: 403"
+    ]
+  },
+  "072": {
+    "id": "072",
+    "status": "downloaded",
+    "source_url": "https://hoai.in/wp-content/uploads/2026/09/10.2.51.pdf",
+    "resolved_url": "https://hoai.in/wp-content/uploads/2026/09/10.2.51.pdf",
+    "pages": 18,
+    "path": "02_alignment/NHAI-10.2.51-High-Speed-NH-Design-2026-09-20.pdf",
+    "bytes": 1339609,
+    "sha256": "477652c9acd10b3331a68198313d0f24d3c7934da2b54df3ed3730373d0e9565"
+  },
+  "076": {
+    "id": "076",
+    "status": "downloaded",
+    "source_url": "https://hoai.in/wp-content/uploads/2025/01/MoRTH-Circular-Amendment-to-Guidelines-for-provision-on-Expressway-and-National-Highways.pdf",
+    "resolved_url": "https://hoai.in/wp-content/uploads/2025/01/MoRTH-Circular-Amendment-to-Guidelines-for-provision-on-Expressway-and-National-Highways.pdf",
+    "pages": 42,
+    "path": "05_road_safety_and_facilities/MoRTH-Highway-Signage-Amendment-2024-12-24.pdf",
+    "bytes": 6151634,
+    "sha256": "6b9eedae408b4bca45989b8c967a170ba4d3f11f4b7424d1f40171422f55a8db"
+  },
+  "080": {
+    "id": "080",
+    "status": "downloaded",
+    "source_url": "https://www.hoai.in/wp-content/uploads/2024/12/CIRCULAR-Policy-Guidelines-on-use-of-Inert-Material-in-construction-of-National-Highways.pdf",
+    "resolved_url": "https://www.hoai.in/wp-content/uploads/2024/12/CIRCULAR-Policy-Guidelines-on-use-of-Inert-Material-in-construction-of-National-Highways.pdf",
+    "pages": 7,
+    "path": "04_pavement_drainage_and_materials/MoRTH-Inert-Material-2024-09-23.pdf",
+    "bytes": 2507852,
+    "sha256": "39f792f16e06e3f3f3a0b9738561dbcec4221be1254fa1bc3bd60a8520e6517b"
+  },
+  "081": {
+    "id": "081",
+    "status": "downloaded",
+    "source_url": "https://www.hoai.in/wp-content/uploads/2023/09/Reinforcing-Steel-Clause-Circular-dated-12.02.2021-1.pdf",
+    "resolved_url": "https://www.hoai.in/wp-content/uploads/2023/09/Reinforcing-Steel-Clause-Circular-dated-12.02.2021-1.pdf",
+    "pages": 3,
+    "path": "03_gad_and_structures/MoRTH-Reinforcing-Steel-2021-02-12.pdf",
+    "bytes": 2096836,
+    "sha256": "eb803e317ef7e465afe39dcf7027558e40939bf30b3d46b4333e05f4bfe45583"
+  },
+  "082": {
+    "id": "082",
+    "status": "downloaded",
+    "source_url": "https://www.hoai.in/wp-content/uploads/2023/09/Use-of-Stainless-Steel-in-Bridges-on-NH-22-01-2021-1.pdf",
+    "resolved_url": "https://www.hoai.in/wp-content/uploads/2023/09/Use-of-Stainless-Steel-in-Bridges-on-NH-22-01-2021-1.pdf",
+    "pages": 2,
+    "path": "03_gad_and_structures/MoRTH-Stainless-Reinforcing-Steel-2021-01-22.pdf",
+    "bytes": 1065189,
+    "sha256": "b062b08f7f3834ce9eff98f7c07f31220bed0106b2067ffe8a7808dbc227aaf0"
+  },
+  "083": {
+    "id": "083",
+    "status": "downloaded",
+    "source_url": "https://www.hoai.in/wp-content/uploads/2024/12/Use-of-New-Alternative-Material-and-Technology-in-Construction-and-Maintenance-of-National-Highways-Projects-and-adoption-of-Value-Engineering-Practices-therein.pdf",
+    "resolved_url": "https://www.hoai.in/wp-content/uploads/2024/12/Use-of-New-Alternative-Material-and-Technology-in-Construction-and-Maintenance-of-National-Highways-Projects-and-adoption-of-Value-Engineering-Practices-therein.pdf",
+    "pages": 5,
+    "path": "04_pavement_drainage_and_materials/MoRTH-Alternative-Materials-2024-09-20.pdf",
+    "bytes": 2007236,
+    "sha256": "3803b797864784bbc93b85c365c789de346202114e3b4010730f1e4e02f9e583"
+  },
+  "084": {
+    "id": "084",
+    "status": "downloaded",
+    "source_url": "https://sbmurban.org/storage/app/media/pdf/NH-Waste-Plastic-Circular_26112024.pdf",
+    "resolved_url": "https://sbmurban.org/storage/app/media/pdf/NH-Waste-Plastic-Circular_26112024.pdf",
+    "pages": 3,
+    "path": "04_pavement_drainage_and_materials/MoRTH-Waste-Plastic-2024-11-26.pdf",
+    "bytes": 803788,
+    "sha256": "71d3b365ad80c91ebef8634ba882944ebed226f691970c17bfbd11cb3d99fe34"
+  },
+  "085": {
+    "id": "085",
+    "status": "downloaded",
+    "source_url": "https://www.hoai.in/wp-content/uploads/2024/06/NH-Circular-Width-of-Shoulder-for-NH_0001.pdf",
+    "resolved_url": "https://www.hoai.in/wp-content/uploads/2024/06/NH-Circular-Width-of-Shoulder-for-NH_0001.pdf",
+    "pages": 3,
+    "path": "02_alignment/MoRTH-Shoulder-Widths-2024-06-04.pdf",
+    "bytes": 1294604,
+    "sha256": "c853e62008aa7cbaccecb0c590a32a83818d401df4fe48479c6b26d36adf2801"
+  },
+  "085B": {
+    "id": "085B",
+    "status": "downloaded",
+    "source_url": "https://hoai.in/wp-content/uploads/2026/09/NHAI-Policy-Circular-No.11.105-Dt.11.08.2026-Endorsement-and-Implementation.pdf",
+    "resolved_url": "https://hoai.in/wp-content/uploads/2026/09/NHAI-Policy-Circular-No.11.105-Dt.11.08.2026-Endorsement-and-Implementation.pdf",
+    "pages": 5,
+    "path": "02_alignment/NHAI-11.105-Shoulder-Widths-Endorsement-2026-08-11.pdf",
+    "bytes": 2033503,
+    "sha256": "a37d78347bbbfeb50c5d3c26998c2aa18d15a2d394568100b711e120ed6749c8"
+  },
+  "086": {
+    "id": "086",
+    "status": "downloaded",
+    "source_url": "https://www.hoai.in/wp-content/uploads/2024/04/Bitumen-Circular_19042024.pdf",
+    "resolved_url": "https://www.hoai.in/wp-content/uploads/2024/04/Bitumen-Circular_19042024.pdf",
+    "pages": 3,
+    "path": "04_pavement_drainage_and_materials/MoRTH-Bitumen-Grade-2024-04-19.pdf",
+    "bytes": 1115726,
+    "sha256": "ac07d7e3d5dd8beb921ecfd95bd9cc03bc3b841cb38afac570b41b090b05fc96"
+  },
+  "088": {
+    "id": "088",
+    "status": "download_failed",
+    "source_url": "https://morth.gov.in/backend/old_files/Safety%20Circular_to%20be%20issued_16032023.pdf",
+    "errors": [
+      "https://morth.gov.in/backend/old_files/Safety%20Circular_to%20be%20issued_16032023.pdf: curl: (22) The requested URL returned error: 404",
+      "https://pwduk.in/dms/lists-2?catid=121&id=3837%3A40010-2023&task=download.send: curl: (22) The requested URL returned error: 403"
+    ]
+  },
+  "089": {
+    "id": "089",
+    "status": "downloaded",
+    "source_url": "https://hoai.in/wp-content/uploads/2026/08/NHAI-Policy-Circular-No.11.104-Dt.10.08.2026-Endorsement-and-Implementation.pdf",
+    "resolved_url": "https://hoai.in/wp-content/uploads/2026/08/NHAI-Policy-Circular-No.11.104-Dt.10.08.2026-Endorsement-and-Implementation.pdf",
+    "pages": 4,
+    "path": "04_pavement_drainage_and_materials/MoRTH-Reclaimed-Pavement-Materials-2023-Circular-with-NHAI-Endorsement.pdf",
+    "bytes": 1579924,
+    "sha256": "80ed5a89897be7669e8fdbb2c4347dbfd86ad96257d4f3ae9e9f25abf13beb39"
+  },
+  "090": {
+    "id": "090",
+    "status": "download_failed",
+    "source_url": "https://morth.nic.in/sites/default/files/circulars_document/PROVISIONS%20OF%20CRASH_0001%281%29.pdf",
+    "errors": [
+      "https://morth.nic.in/sites/default/files/circulars_document/PROVISIONS%20OF%20CRASH_0001%281%29.pdf: curl: (1) Protocol \"http\" is disabled (in redirect)"
+    ]
+  },
+  "091": {
+    "id": "091",
+    "status": "download_failed",
+    "source_url": "https://morth.nic.in/sites/default/files/circulars_document/Circular%20dated%2022%2002%202022%20Use%20of%20UHPFRC%20in%20Design%20%26%20Construction_0001%281%29.pdf",
+    "errors": [
+      "https://morth.nic.in/sites/default/files/circulars_document/Circular%20dated%2022%2002%202022%20Use%20of%20UHPFRC%20in%20Design%20%26%20Construction_0001%281%29.pdf: curl: (1) Protocol \"http\" is disabled (in redirect)"
+    ]
+  },
+  "092": {
+    "id": "092",
+    "status": "downloaded",
+    "source_url": "https://morth.gov.in/backend/old_files/Circular%20121.12.55.pdf",
+    "resolved_url": "https://morth.gov.in/backend/old_files/Circular%20121.12.55.pdf",
+    "pages": 3,
+    "path": "04_pavement_drainage_and_materials/MoRTH-Service-and-Slip-Road-Pavements-2025-11-03.pdf",
+    "bytes": 1091390,
+    "sha256": "b9290c9247579086995b80fc2f1ba00514bf0bc7cff59c895970a77148c0b757"
+  },
+  "META-001": {
+    "id": "META-001",
+    "status": "downloaded",
+    "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2009%20July%2C%20%202025%20%281%292aaca7ba-f12e-4931-8fd7-39dfb20199f6.pdf",
+    "resolved_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20Updated%2009%20July%2C%20%202025%20%281%292aaca7ba-f12e-4931-8fd7-39dfb20199f6.pdf",
+    "pages": 10,
+    "path": "07_irc_and_bis/IRC-Publications-Catalogue-July-2025.pdf",
+    "bytes": 363786,
+    "sha256": "cee366275060b5f4e8f2874c1e7a8912fb92fe9e3bdcb9a5674250551606cfb9"
+  },
+  "META-002": {
+    "id": "META-002",
+    "status": "downloaded",
+    "source_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20January%20202512a28b67-ecd2-4263-a2d7-11a5cbfa6c86.pdf",
+    "resolved_url": "https://irc.nic.in/WriteReadData/LINKS/Catalogue%20January%20202512a28b67-ecd2-4263-a2d7-11a5cbfa6c86.pdf",
+    "pages": 9,
+    "path": "07_irc_and_bis/IRC-Publications-Catalogue-January-2025.pdf",
+    "bytes": 256003,
+    "sha256": "8556e1826f70393ea3e71bcfa36eef19e0f2d8d4647caaefa7288d5831a51f1e"
+  },
+  "META-003": {
+    "id": "META-003",
+    "status": "downloaded",
+    "source_url": "https://morth.gov.in/backend/old_files/1910-Circular-No.-1910.6%20.pdf",
+    "resolved_url": "https://morth.gov.in/backend/old_files/1910-Circular-No.-1910.6%20.pdf",
+    "pages": 20,
+    "path": "03_gad_and_structures/MoRTH-Standard-Bridge-Drawing-Reference.pdf",
+    "bytes": 7234908,
+    "sha256": "7c1073dfbb3d1b837896b84facf87a4aed1f70f71bf3612d40e8b6bdbab568ae"
+  },
+  "META-004": {
+    "id": "META-004",
+    "status": "download_failed",
+    "source_url": "https://hppwd.hp.gov.in/sites/default/files/circular-documents/MORTH_%20Pocket%20Book%20for%20Highway%20Engineers-2019.pdf",
+    "errors": [
+      "https://hppwd.hp.gov.in/sites/default/files/circular-documents/MORTH_%20Pocket%20Book%20for%20Highway%20Engineers-2019.pdf: curl: (28) Operation timed out after 88001 milliseconds with 1257271 out of 3848831 bytes received"
+    ]
+  },
+  "093B": {
+    "id": "093B",
+    "status": "downloaded",
+    "source_url": "https://morth.gov.in/backend/documents/uploaded/1773823027_cFXqo7jOCL.pdf",
+    "resolved_url": "https://morth.gov.in/backend/documents/uploaded/1773823027_cFXqo7jOCL.pdf",
+    "pages": 15,
+    "path": "03_gad_and_structures/MoRTH-Precast-Concrete-Quality-Assurance-Plan-2026-03-18.pdf",
+    "bytes": 802094,
+    "sha256": "5f41219f0c097c4448082d51a53016e36a4fdceac529899af1ba5511a058ec1c"
+  },
+  "META-005": {
+    "id": "META-005",
+    "status": "downloaded",
+    "source_url": "https://hoai.in/wp-content/uploads/2026/10/NHAI-Policy-Circular-No.11.114-Dt.27.09.2026-Revised-Model-Concession-Agreement.pdf",
+    "resolved_url": "https://hoai.in/wp-content/uploads/2026/10/NHAI-Policy-Circular-No.11.114-Dt.27.09.2026-Revised-Model-Concession-Agreement.pdf",
+    "pages": 417,
+    "path": "01_dpr_checklists_and_agreement/NHAI-11.114-Revised-Model-HAM-Concession-Agreement-2026-09-27.pdf",
+    "bytes": 3881887,
+    "sha256": "fbdcbd09b6bb5afd9ecf7029a2aa530f3a6870beb32d9369bde3ae1b03fd35c4"
+  },
+  "META-006": {
+    "id": "META-006",
+    "status": "downloaded",
+    "source_url": "https://irc.nic.in/WriteReadData/LINKS/Notification%20for%20Amendments9f493f07-376d-4607-ad52-8f302e5af0dd.pdf",
+    "resolved_url": "https://irc.nic.in/WriteReadData/LINKS/Notification%20for%20Amendments9f493f07-376d-4607-ad52-8f302e5af0dd.pdf",
+    "pages": 8,
+    "path": "07_irc_and_bis/IRC-Selected-Actual-Amendment-Notifications.pdf",
+    "bytes": 393334,
+    "sha256": "72ab6597874e9e90893466293639c62ab2c4fe1fe4fb284bab66acd9f5f5c3d3"
+  },
+  "META-007": {
+    "id": "META-007",
+    "status": "download_failed",
+    "source_url": "https://morth.gov.in/backend/old_files/CCC-130.247-%20DPR%20RFP.pdf",
+    "errors": [
+      "https://morth.gov.in/backend/old_files/CCC-130.247-%20DPR%20RFP.pdf: curl: (22) The requested URL returned error: 404"
+    ]
+  },
+  "META-008": {
+    "id": "META-008",
+    "status": "downloaded",
+    "source_url": "https://www.bis.gov.in/wp-content/uploads/2022/08/20220524_KYSP_Writeup-2-compressed.pdf",
+    "resolved_url": "https://www.bis.gov.in/wp-content/uploads/2022/08/20220524_KYSP_Writeup-2-compressed.pdf",
+    "pages": 3,
+    "path": "07_irc_and_bis/BIS-How-to-Download-Indian-Standards.pdf",
+    "bytes": 147562,
+    "sha256": "f6c02eff59975b2463eb6a0f818446e137d554b7fbf58ca9906cc469ac963c3a"
+  },
+  "001": {
+    "id": "001",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.084.2019.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.084.2019.pdf",
+    "pages": 232,
+    "path": "07_irc_and_bis/IRC/IRC-SP-84-2019.pdf",
+    "bytes": 5733358,
+    "sha256": "b956b92bfc87ce40d7c2ce5c5ef85bf6beea61b9c32dee556cb92bd0e4e4f210"
+  },
+  "002": {
+    "id": "002",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.132.2022.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.132.2022.pdf",
+    "pages": 166,
+    "path": "07_irc_and_bis/IRC/IRC-SP-19-2020.pdf",
+    "bytes": 15609792,
+    "sha256": "350b4721304848b3a2ae12883f37f1d8bbdfcee6b629f48f187e6f3dd503640c"
+  },
+  "003": {
+    "id": "003",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.131.2022.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.131.2022.pdf",
+    "pages": 138,
+    "path": "07_irc_and_bis/IRC/IRC-73-2023.pdf",
+    "bytes": 13054338,
+    "sha256": "81b48205c4de608da0cbc878ce6f9ab22fce9faa7384d8d9a69259767e70bb9c"
+  },
+  "004": {
+    "id": "004",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.038.1988.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.038.1988.pdf",
+    "pages": 417,
+    "path": "07_irc_and_bis/IRC/IRC-38-1988.pdf",
+    "bytes": 43585033,
+    "sha256": "aee5fed9ee6ff6342a2ca2ba096acecd43e8c52d45923cb410ad8b57a23577aa"
+  },
+  "006": {
+    "id": "006",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.066.1976.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.066.1976.pdf",
+    "pages": 20,
+    "path": "07_irc_and_bis/IRC/IRC-66-1976.pdf",
+    "bytes": 984234,
+    "sha256": "920f8943bd8f5cff08a00f161d2b62a7aeb2ff0a10bb2729a25f00b53f0b39f0"
+  },
+  "007": {
+    "id": "007",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.041.1994.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.041.1994.pdf",
+    "pages": 148,
+    "path": "07_irc_and_bis/IRC/IRC-SP-41-1994.pdf",
+    "bytes": 6896353,
+    "sha256": "1a2fba429c885e752ed0aed1c2888ea0d6cabe8ac2234971cb3f9045d7b0417e"
+  },
+  "008": {
+    "id": "008",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.065.2017.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.065.2017.pdf",
+    "pages": 48,
+    "path": "07_irc_and_bis/IRC/IRC-65-2017.pdf",
+    "bytes": 1239286,
+    "sha256": "0cc78c765ca708694ce7ae60e6cf2ec9769a1a3c31d43d5cac3990b19b810390"
+  },
+  "009": {
+    "id": "009",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.086.2018.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.086.2018.pdf",
+    "pages": 52,
+    "path": "07_irc_and_bis/IRC/IRC-86-2018.pdf",
+    "bytes": 853873,
+    "sha256": "533c1396d1f0ba6d43dc59ffaccec0c228e6483a24d43eca2d0c8b5a0361f0d0"
+  },
+  "010": {
+    "id": "010",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.052.2019.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.052.2019.pdf",
+    "pages": 68,
+    "path": "07_irc_and_bis/IRC/IRC-52-2019.pdf",
+    "bytes": 2462327,
+    "sha256": "6bc11bf90aad4d059d735ce1af31e020a452e1aca4509349ff054220cdf2b7aa"
+  },
+  "011": {
+    "id": "011",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.136.2023.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.136.2023.pdf",
+    "pages": 352,
+    "path": "07_irc_and_bis/IRC/IRC-SP-48-2023.pdf",
+    "bytes": 33903024,
+    "sha256": "52fc59c02ae47c031c3a0ffafea74a965d778d5e5ad699eef5faeea09e2dbb91"
+  },
+  "012": {
+    "id": "012",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.078.1.2024.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.078.1.2024.pdf",
+    "pages": 50,
+    "path": "07_irc_and_bis/IRC/IRC-102-2022.pdf",
+    "bytes": 4619119,
+    "sha256": "03b8a2a49b7a5057f045351ebb5c1666ab14feee2a9c57e3b91163746b36fb67"
+  },
+  "013": {
+    "id": "013",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.073.2018.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.073.2018.pdf",
+    "pages": 227,
+    "path": "07_irc_and_bis/IRC/IRC-SP-73-2018.pdf",
+    "bytes": 6901117,
+    "sha256": "04f8d99126a0c389a947df3fdd3f73c94536255d5751430dfd9cb2bc37f7ec2a"
+  },
+  "014": {
+    "id": "014",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.087.2019.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.087.2019.pdf",
+    "pages": 220,
+    "path": "07_irc_and_bis/IRC/IRC-SP-87-2019.pdf",
+    "bytes": 8311572,
+    "sha256": "934570bc8a38816191f4ffabd263c217869d5b387f82b157f5023eed87533826"
+  },
+  "015": {
+    "id": "015",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.144.2024.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.144.2024.pdf",
+    "pages": 236,
+    "path": "07_irc_and_bis/IRC/IRC-SP-99-2023.pdf",
+    "bytes": 21094832,
+    "sha256": "59ef152ab731cd6074d81060a88a1e8eaf0ff4fed1ff374218ecb9243144e806"
+  },
+  "016": {
+    "id": "016",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.103.2022.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.103.2022.pdf",
+    "pages": 62,
+    "path": "07_irc_and_bis/IRC/IRC-5-2024.pdf",
+    "bytes": 6190804,
+    "sha256": "47b68fb26c9d9e65e03b72950c1880580d2173132bd91e802e52f7ae4f9c7e67"
+  },
+  "017": {
+    "id": "017",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.006.2017.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.006.2017.pdf",
+    "pages": 122,
+    "path": "07_irc_and_bis/IRC/IRC-6-2017.pdf",
+    "bytes": 2744698,
+    "sha256": "b9088d98b65a4299227e2d1c62e8047a273d8bd558f1530b10e177fccc7a48e6"
+  },
+  "018": {
+    "id": "018",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.112.2020.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.112.2020.pdf",
+    "pages": 256,
+    "path": "07_irc_and_bis/IRC/IRC-112-2020.pdf",
+    "bytes": 4599370,
+    "sha256": "4e6ebaab0cceffcae243aca081e6bc8482efce463c25ee4793f163d2138c2da5"
+  },
+  "021": {
+    "id": "021",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.085.2023.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.085.2023.pdf",
+    "pages": 116,
+    "path": "07_irc_and_bis/IRC/IRC-SP-13-2022.pdf",
+    "bytes": 8685846,
+    "sha256": "2a4e8cfb2c081bbd960712509e5e4de18a39db2411ad4bc9cfaf2988b775b2df"
+  },
+  "022": {
+    "id": "022",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.054.2018.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.054.2018.pdf",
+    "pages": 44,
+    "path": "07_irc_and_bis/IRC/IRC-SP-54-2018.pdf",
+    "bytes": 893317,
+    "sha256": "3cb6d34e2edc555f11e7724015d95c287d602ee8dd6364b4dc51cfb74aa28743"
+  },
+  "023": {
+    "id": "023",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.142.2024.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.142.2024.pdf",
+    "pages": 86,
+    "path": "07_irc_and_bis/IRC/IRC-SP-90-2023.pdf",
+    "bytes": 9044877,
+    "sha256": "2fb80cb15c21d5a0674f45bff1f8b9ef160d1f53f4693795689de3a83dece0a2"
+  },
+  "024": {
+    "id": "024",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.114.2018.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.114.2018.pdf",
+    "pages": 146,
+    "path": "07_irc_and_bis/IRC/IRC-SP-114-2018.pdf",
+    "bytes": 4466760,
+    "sha256": "76ee4a1faa4712174019d0352239655ee4a1e7c546dc8265279d9d2058a98608"
+  },
+  "027": {
+    "id": "027",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.122.2017.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.122.2017.pdf",
+    "pages": 32,
+    "path": "07_irc_and_bis/IRC/IRC-122-2017.pdf",
+    "bytes": 1105823,
+    "sha256": "f1685aa545b4096a1db9233d04adbf9cd4e97191d0475bcbd0dde91af1022e9a"
+  },
+  "029": {
+    "id": "029",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.102.2014.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.102.2014.pdf",
+    "pages": 80,
+    "path": "07_irc_and_bis/IRC/IRC-SP-102-2014.pdf",
+    "bytes": 5571524,
+    "sha256": "73abccd1c73a51be060d654258d40497916fcdac26045624e6a0ce6d9407799f"
+  },
+  "030": {
+    "id": "030",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.115.2018.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.115.2018.pdf",
+    "pages": 40,
+    "path": "07_irc_and_bis/IRC/IRC-SP-115-2018.pdf",
+    "bytes": 2343923,
+    "sha256": "b9768201d8d51b43c873754dddc449e540627ae95f5ffb87b84ff7ffd2dd556e"
+  },
+  "031": {
+    "id": "031",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.013.2022.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.013.2022.pdf",
+    "pages": 142,
+    "path": "07_irc_and_bis/IRC/IRC-SP-104-2024.pdf",
+    "bytes": 11947898,
+    "sha256": "0f3c2c5a8cc777ba47553f0f1ef1c52b325af4ee0906d480859a3e6bfd36b501"
+  },
+  "032": {
+    "id": "032",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.134.2022.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.134.2022.pdf",
+    "pages": 200,
+    "path": "07_irc_and_bis/IRC/IRC-SP-35-2024.pdf",
+    "bytes": 22069898,
+    "sha256": "aefb10a19db35b6b259c3492e34cea052d2a48771ddcf2dabdddd47bc405a65a"
+  },
+  "033": {
+    "id": "033",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.040.2019.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.040.2019.pdf",
+    "pages": 128,
+    "path": "07_irc_and_bis/IRC/IRC-SP-40-2019.pdf",
+    "bytes": 2629422,
+    "sha256": "3982c5cf2e854b4d77f864840946f32ae5b83ef6fcfffb93c241dfe4ab4ef80c"
+  },
+  "034": {
+    "id": "034",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.042.2014.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.042.2014.pdf",
+    "pages": 148,
+    "path": "07_irc_and_bis/IRC/IRC-SP-42-2014.pdf",
+    "bytes": 14581832,
+    "sha256": "278b4ec040f21ada0f8024d6ba444b64d19b13179727d63d663a77b6ed38de4d"
+  },
+  "035": {
+    "id": "035",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.050.2013.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.050.2013.pdf",
+    "pages": 124,
+    "path": "07_irc_and_bis/IRC/IRC-SP-50-2013.pdf",
+    "bytes": 14108924,
+    "sha256": "9a8930f39c0eb6014aff85323ff9ca81e998c4ed327df01f1c3d6dc536b33289"
+  },
+  "037": {
+    "id": "037",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.058.2015.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.058.2015.pdf",
+    "pages": 104,
+    "path": "07_irc_and_bis/IRC/IRC-58-2015.pdf",
+    "bytes": 3340135,
+    "sha256": "49ff8a7f37ea3a792f1c3baa5fc7d3ef56d419aad43def2b9f02fd2f3ddc3286"
+  },
+  "038": {
+    "id": "038",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.128.2020.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.128.2020.pdf",
+    "pages": 80,
+    "path": "07_irc_and_bis/IRC/IRC-SP-140-2024.pdf",
+    "bytes": 8694788,
+    "sha256": "c766431276d8068696ea3ddba0d578e0521ad366d2ab88bf093729711c41a137"
+  },
+  "039": {
+    "id": "039",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.139.2024.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.139.2024.pdf",
+    "pages": 30,
+    "path": "07_irc_and_bis/IRC/IRC-9-2022.pdf",
+    "bytes": 3516206,
+    "sha256": "d2bcc81623e4ef22ac060b4a6eb22c694dbd14ab4f58efdc354596c879920e13"
+  },
+  "041": {
+    "id": "041",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.064.1990.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.064.1990.pdf",
+    "pages": 22,
+    "path": "07_irc_and_bis/IRC/IRC-64-1990.pdf",
+    "bytes": 908113,
+    "sha256": "d04094f9394f040b023f60a3236a183023ff681f0100e5e5b7f18495c0183afd"
+  },
+  "042": {
+    "id": "042",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.115.2014.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.115.2014.pdf",
+    "pages": 44,
+    "path": "07_irc_and_bis/IRC/IRC-115-2014.pdf",
+    "bytes": 2777287,
+    "sha256": "484a77ac7dcf72bc44b69fabbf52d2afee7a023f3110dd9a636f7a10db9260b4"
+  },
+  "043": {
+    "id": "043",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.081.1997.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.081.1997.pdf",
+    "pages": 36,
+    "path": "07_irc_and_bis/IRC/IRC-81-1997.pdf",
+    "bytes": 1936129,
+    "sha256": "d947ddea8d50159f07c16d76131ed726c627c0d3d263a03c4fb5245300acfbe3"
+  },
+  "045": {
+    "id": "045",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.075.2015.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.075.2015.pdf",
+    "pages": 137,
+    "path": "07_irc_and_bis/IRC/IRC-75-2015.pdf",
+    "bytes": 2503338,
+    "sha256": "ccb729dfdfa8178f3312f9d4fa1925d5bf351ec66d1d994eafe4732aca8d4ef2"
+  },
+  "046": {
+    "id": "046",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.097.2013.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.097.2013.pdf",
+    "pages": 56,
+    "path": "07_irc_and_bis/IRC/IRC-SP-97-2013.pdf",
+    "bytes": 4551015,
+    "sha256": "f19a9c56b3117e7be2f88b41cee09509d2a0b12518a6db2037808ba48f573fa3"
+  },
+  "047": {
+    "id": "047",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.027.2009.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.027.2009.pdf",
+    "pages": 22,
+    "path": "07_irc_and_bis/IRC/IRC-27-2009.pdf",
+    "bytes": 6278575,
+    "sha256": "bec6728521dd867f40aa8d97aa2dc68fcb874cc675280e07b5f61d9ccc7b90c7"
+  },
+  "048": {
+    "id": "048",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.130.2020.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.130.2020.pdf",
+    "pages": 192,
+    "path": "07_irc_and_bis/IRC/IRC-67-2022.pdf",
+    "bytes": 15256133,
+    "sha256": "73f25fcf4a7ae2e76befd06f27038e3d9982de23b4549a92eedeb51ede01125a"
+  },
+  "049": {
+    "id": "049",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.035.2015.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.035.2015.pdf",
+    "pages": 156,
+    "path": "07_irc_and_bis/IRC/IRC-35-2015.pdf",
+    "bytes": 7666292,
+    "sha256": "c92e2e0bda30e9461f34d47b4211d980f4b23b16f9cb65068f099520379a01d0"
+  },
+  "050": {
+    "id": "050",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.119.2015.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.119.2015.pdf",
+    "pages": 37,
+    "path": "07_irc_and_bis/IRC/IRC-119-2015.pdf",
+    "bytes": 1651433,
+    "sha256": "92df2d86ef6d36d28807860caca70eab0844e11fd7d70fc30621925b5190241a"
+  },
+  "051": {
+    "id": "051",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.079.2019.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.079.2019.pdf",
+    "pages": 24,
+    "path": "07_irc_and_bis/IRC/IRC-79-2019.pdf",
+    "bytes": 1215737,
+    "sha256": "4905f0f9310b0eb878945a4c36ba09271bedce1f71072235078de1787685d316"
+  },
+  "052": {
+    "id": "052",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.078.2.2020.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.078.2.2020.pdf",
+    "pages": 76,
+    "path": "07_irc_and_bis/IRC/IRC-103-2022.pdf",
+    "bytes": 8326174,
+    "sha256": "664f8b09141a2d00bfd1489b797ecff06357f618b4c41cc6281b35edeee52843"
+  },
+  "053": {
+    "id": "053",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.137.2022.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.137.2022.pdf",
+    "pages": 28,
+    "path": "07_irc_and_bis/IRC/IRC-80-2022.pdf",
+    "bytes": 3376096,
+    "sha256": "ea240f0195e12887509917413032443b40264f882aae73a16e14972c56c0c864"
+  },
+  "054": {
+    "id": "054",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.099.2018.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.099.2018.pdf",
+    "pages": 84,
+    "path": "07_irc_and_bis/IRC/IRC-99-2018.pdf",
+    "bytes": 2964738,
+    "sha256": "44c15c3aad68b3aa12c1ca84b04568812c575dad2184e3bbbb34dc0932e4623f"
+  },
+  "055": {
+    "id": "055",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.055.2014.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.055.2014.pdf",
+    "pages": 136,
+    "path": "07_irc_and_bis/IRC/IRC-SP-55-2014.pdf",
+    "bytes": 12386261,
+    "sha256": "8e05dc9db4ed3457af621b665f4df9cb775e3fc4c858791621fc03ccd22a881e"
+  },
+  "056": {
+    "id": "056",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.088.2019.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.088.2019.pdf",
+    "pages": 128,
+    "path": "07_irc_and_bis/IRC/IRC-SP-88-2019.pdf",
+    "bytes": 933943,
+    "sha256": "48ba7d69a1f53649124c0b90f5750e5ca38faa30486784669de5a513073bb688"
+  },
+  "057": {
+    "id": "057",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/mort.250.2013.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/mort.250.2013.pdf",
+    "pages": 903,
+    "path": "06_specifications_and_rates/MoRTH-Specifications-for-Road-and-Bridge-Works-5th-2013.pdf",
+    "bytes": 4243960,
+    "sha256": "7bc024a285250e171285f86870c0a04505f1e115a1c84b4a88892a6ffdc892e3"
+  },
+  "060": {
+    "id": "060",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/mort.sdb.01.2019.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/mort.sdb.01.2019.pdf",
+    "pages": 818,
+    "path": "06_specifications_and_rates/MoRTH-Standard-Data-Book-Vol1-2019.pdf",
+    "bytes": 41267873,
+    "sha256": "7f8cbfd388b05bb4fe18f264f85f47fb2b7d59041abd196323045ba7f2bc8a3c"
+  },
+  "005": {
+    "id": "005",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.023.1993.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.023.1993.pdf",
+    "pages": 62,
+    "path": "07_irc_and_bis/IRC/IRC-SP-23-1983-1993-reprint.pdf",
+    "bytes": 2909909,
+    "sha256": "d3216cd9ca08361d82eb80b7156b59233ff468697dcfd3cc0a4a90b92510b36a"
+  },
+  "025": {
+    "id": "025",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.083-2.2018.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.083-2.2018.pdf",
+    "pages": 52,
+    "path": "07_irc_and_bis/IRC/IRC-83-Part-II-Elastomeric-Bearings-2018.pdf",
+    "bytes": 1390892,
+    "sha256": "bff705a5a55e7e9d46fbdb7f31703ad4e5656b96ebebb3d33c1e2110dda904c3"
+  },
+  "025B": {
+    "id": "025B",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.083-1.2015.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.083-1.2015.pdf",
+    "pages": 37,
+    "path": "07_irc_and_bis/IRC/IRC-83-Part-I-Roller-and-Rocker-Bearings-2015.pdf",
+    "bytes": 930994,
+    "sha256": "dfb11786753051791c04e6a2fe36880f2a16a2c658b2b4b7f72df2060450904a"
+  },
+  "025C": {
+    "id": "025C",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.083-3.2018.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.083-3.2018.pdf",
+    "pages": 79,
+    "path": "07_irc_and_bis/IRC/IRC-83-Part-III-POT-PIN-and-Metallic-Bearings-2018.pdf",
+    "bytes": 2381436,
+    "sha256": "73b8b785c563e8bb59414b75b8ed04b6efafa5b3c7a312aead5b52dab2d48289"
+  },
+  "026": {
+    "id": "026",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.069.2011.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.069.2011.pdf",
+    "pages": 56,
+    "path": "07_irc_and_bis/IRC/IRC-SP-69-2011.pdf",
+    "bytes": 1508037,
+    "sha256": "74f4f37c94d09d2d5963687d051e8453aabdcc0d81b8f628d7180027502bd7a8"
+  },
+  "028": {
+    "id": "028",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.022.2014.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.022.2014.pdf",
+    "pages": 93,
+    "path": "07_irc_and_bis/IRC/IRC-22-2015.pdf",
+    "bytes": 1741324,
+    "sha256": "c235825ae5ac31b1d75b95c7618cb21e981845352891be9c2a5c04a2abcaeaf8"
+  },
+  "036": {
+    "id": "036",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.037.2019.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.037.2019.pdf",
+    "pages": 96,
+    "path": "07_irc_and_bis/IRC/IRC-37-2018.pdf",
+    "bytes": 3488747,
+    "sha256": "f14e3ce2be8cefc639ac1277e337b1786cf88bf9e93f564624aa9f6b6520877e"
+  },
+  "040": {
+    "id": "040",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.108.2014.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.108.2014.pdf",
+    "pages": 37,
+    "path": "07_irc_and_bis/IRC/IRC-108-2015.pdf",
+    "bytes": 747848,
+    "sha256": "82f9719a766aff55addf76e73f26ddca4eb2f376faec056aa42d2df08c4fe1dd"
+  },
+  "044": {
+    "id": "044",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.059.2018.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.059.2018.pdf",
+    "pages": 108,
+    "path": "07_irc_and_bis/IRC/IRC-SP-59-2019.pdf",
+    "bytes": 2766221,
+    "sha256": "e8b88970dc0a0f840cdf77258dc4164e2c36693805acb8702928e2dd2f6bcece"
+  },
+  "094": {
+    "id": "094",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/S03/is.2720.16.1987.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/S03/is.2720.16.1987.pdf",
+    "pages": 20,
+    "path": "07_irc_and_bis/BIS/IS-2720-Part-16-Laboratory-CBR-1987.pdf",
+    "bytes": 1758763,
+    "sha256": "743fc71252af8003813082a33937927b2295b8e974b6529318b830f8dfd225c8"
+  },
+  "094B": {
+    "id": "094B",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/S03/is.2720.4.1985.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/S03/is.2720.4.1985.pdf",
+    "pages": 43,
+    "path": "07_irc_and_bis/BIS/IS-2720-Part-4-Grain-Size-Analysis-1985.pdf",
+    "bytes": 2835496,
+    "sha256": "a8f3e4422a141d07d4a55e68d09d3c31dac2d2684b0d8cc8bd1b0e15608c7b66"
+  },
+  "094C": {
+    "id": "094C",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/S03/is.2720.5.1985.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/S03/is.2720.5.1985.pdf",
+    "pages": 20,
+    "path": "07_irc_and_bis/BIS/IS-2720-Part-5-Liquid-and-Plastic-Limits-1985.pdf",
+    "bytes": 1829482,
+    "sha256": "eec058834541c682070d95947eecc53b604029743acbf6a34aea45e1373d8cfe"
+  },
+  "094D": {
+    "id": "094D",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/S03/is.2720.8.1983.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/S03/is.2720.8.1983.pdf",
+    "pages": 14,
+    "path": "07_irc_and_bis/BIS/IS-2720-Part-8-Heavy-Compaction-1983.pdf",
+    "bytes": 1388360,
+    "sha256": "7f6d81415cba9cd5ac3ab05758c4fe67cae5f7834136adf7fbaf1a88e987d2a4"
+  },
+  "097": {
+    "id": "097",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/S03/is.2911.1.2.2010.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/S03/is.2911.1.2.2010.pdf",
+    "pages": 29,
+    "path": "07_irc_and_bis/BIS/IS-2911-Part-1-Section-2-Bored-Cast-in-Situ-Piles-2010.pdf",
+    "bytes": 990916,
+    "sha256": "58d3265346362b5ced18f7e609da938d0a1b76bc098be3adaf799f4c9956be8e"
+  },
+  "097B": {
+    "id": "097B",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/S03/is.2911.1.1.2010.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/S03/is.2911.1.1.2010.pdf",
+    "pages": 26,
+    "path": "07_irc_and_bis/BIS/IS-2911-Part-1-Section-1-Driven-Cast-in-Situ-Piles-2010.pdf",
+    "bytes": 962941,
+    "sha256": "870e7b7c7a01cf420168bb059bc2debe86c70929ea17f25fa60c0d7a76be9999"
+  },
+  "097C": {
+    "id": "097C",
+    "status": "downloaded",
+    "source_url": "https://www.civilapps.in/files/Codes/CD%20Works/IS-2911%20-Part-4-%20-%202013%20-%20Load%20Test%20on%20Piles.pdf",
+    "resolved_url": "https://www.civilapps.in/files/Codes/CD%20Works/IS-2911%20-Part-4-%20-%202013%20-%20Load%20Test%20on%20Piles.pdf",
+    "pages": 13,
+    "path": "07_irc_and_bis/BIS/IS-2911-Part-4-Pile-Load-Tests-2013.pdf",
+    "bytes": 188942,
+    "sha256": "cbdfe578d3de97c377ddf2cfe37a39c4fac050ff2d644a6e505f7b71376be9ad"
+  },
+  "098": {
+    "id": "098",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/S03/is.456.2000.pdf",
+    "pages": 114,
+    "path": "07_irc_and_bis/BIS/IS-456-Plain-and-Reinforced-Concrete-2000.pdf",
+    "bytes": 7445902,
+    "sha256": "13d8a479c84f76d7c08b5df550b6bcfb87131785e306f42bc2faae1d91537b6b"
+  },
+  "099": {
+    "id": "099",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/S03/is.1786.2008.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/S03/is.1786.2008.pdf",
+    "pages": 22,
+    "path": "07_irc_and_bis/BIS/IS-1786-Reinforcing-Steel-2008.pdf",
+    "bytes": 1940113,
+    "sha256": "c1c863d739f7c3058a6784e3b03dfb76e1d41303b52168901de6fd16d79c7b55"
+  },
+  "104": {
+    "id": "104",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/S03/is.800.2007.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/S03/is.800.2007.pdf",
+    "pages": 158,
+    "path": "07_irc_and_bis/BIS/IS-800-General-Construction-in-Steel-2007.pdf",
+    "bytes": 11379693,
+    "sha256": "dbafc6ae4479e8e98d96e7f2c7a0e404c4458374b8bab288f43c054cae0aef47"
+  },
+  "019": {
+    "id": "019",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.135.2023.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.135.2023.pdf",
+    "pages": 122,
+    "path": "07_irc_and_bis/IRC/IRC-78-Part-I-2024.pdf",
+    "bytes": 11588445,
+    "sha256": "7f4444b4016f39f260b8bb17770dca5a7440013e6b7578de2b8c09776bfce271"
+  },
+  "020": {
+    "id": "020",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.136.2023.pdf",
+    "resolved_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.136.2023.pdf",
+    "pages": 148,
+    "path": "07_irc_and_bis/IRC/IRC-78-Part-II-2020.pdf",
+    "bytes": 12745551,
+    "sha256": "cf92908903c7246264ca100998f63a8124b732155a77d73565da98c49c5edb24"
+  },
+  "META-009": {
+    "id": "META-009",
+    "status": "downloaded",
+    "source_url": "https://irc.nic.in/WriteReadData/LINKS/List%20of%20IRC%20Publications%20as%20on%2030.10.261350f283-5133-4604-a28c-071ac2cb710d.pdf",
+    "resolved_url": "https://irc.nic.in/WriteReadData/LINKS/List%20of%20IRC%20Publications%20as%20on%2030.10.261350f283-5133-4604-a28c-071ac2cb710d.pdf",
+    "pages": 13,
+    "path": "07_irc_and_bis/IRC-Publications-Catalogue-October-2026.pdf",
+    "bytes": 419979,
+    "sha256": "9aef018fe2db5ce37987bf4b77644229edb9325812570879e14a6fabd53ff580"
+  },
+  "AMEND-001": {
+    "id": "AMEND-001",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/Errata.2017-2025.zip",
+    "archive_member": "Errata.2017-2025/irc.gov.in.081.1997.errata.pdf",
+    "pages": 2,
+    "path": "07_irc_and_bis/Amendments_and_errata/IRC-81-1997-Archived-Amendment-Pages.pdf",
+    "bytes": 394920,
+    "sha256": "25009aa8d3dffb3b59f26438d7c85280e8d7f743ae0618ec7708f62c37dcb7f6"
+  },
+  "AMEND-002": {
+    "id": "AMEND-002",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/Errata.2017-2025.zip",
+    "archive_member": "Errata.2017-2025/irc.gov.in.078.1.2024.errata.pdf",
+    "pages": 1,
+    "path": "07_irc_and_bis/Amendments_and_errata/IRC-78-Part-I-2024-Archived-Amendment-Pages.pdf",
+    "bytes": 158433,
+    "sha256": "63efd0c33836362877aa1a49e054edfe4f943a74dc46458dcd638e70cdd4b1f6"
+  },
+  "AMEND-003": {
+    "id": "AMEND-003",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/Errata.2017-2025.zip",
+    "archive_member": "Errata.2017-2025/irc.gov.in.006.2017.errata.1.pdf",
+    "pages": 3,
+    "path": "07_irc_and_bis/Amendments_and_errata/IRC-6-2017-Collection-1-Archived-Amendment-Pages.pdf",
+    "bytes": 282753,
+    "sha256": "b34419e5c796f9cf2a7c6200ef246ab414da8c42e755d0824ee34a0547da40a3"
+  },
+  "AMEND-004": {
+    "id": "AMEND-004",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/Errata.2017-2025.zip",
+    "archive_member": "Errata.2017-2025/irc.gov.in.006.2017.errata.2.pdf",
+    "pages": 1,
+    "path": "07_irc_and_bis/Amendments_and_errata/IRC-6-2017-Collection-2-Archived-Amendment-Pages.pdf",
+    "bytes": 167744,
+    "sha256": "cf506c5908b0615aac04d521377d0a07d9149c3affbfa7b2db015b5113c78f5a"
+  },
+  "AMEND-005": {
+    "id": "AMEND-005",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/Errata.2017-2025.zip",
+    "archive_member": "Errata.2017-2025/irc.gov.in.083.3.2018.errata.pdf",
+    "pages": 1,
+    "path": "07_irc_and_bis/Amendments_and_errata/IRC-83-Part-III-2018-Archived-Amendment-Pages.pdf",
+    "bytes": 363535,
+    "sha256": "b47a2066835a856b6be9429d680c49bb60ac8f70e22a4deaa84b29ce740700b6"
+  },
+  "AMEND-006": {
+    "id": "AMEND-006",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/Errata.2017-2025.zip",
+    "archive_member": "Errata.2017-2025/irc.gov.in.sp.073.2018.errata.pdf",
+    "pages": 1,
+    "path": "07_irc_and_bis/Amendments_and_errata/IRC-SP-73-2018-Archived-Amendment-Pages.pdf",
+    "bytes": 402957,
+    "sha256": "e111bd9e9ceb2aa093bc99a142b43bcc04b8fe909834e40c383d75b76ee5884a"
+  },
+  "AMEND-007": {
+    "id": "AMEND-007",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/Errata.2017-2025.zip",
+    "archive_member": "Errata.2017-2025/irc.gov.in.sp.059.2019.errata.pdf",
+    "pages": 3,
+    "path": "07_irc_and_bis/Amendments_and_errata/IRC-SP-59-2019-Archived-Amendment-Pages.pdf",
+    "bytes": 484209,
+    "sha256": "d9517172443a2789ad6d0ae2253dbfbca4adb3dbd0c3cf8ee47925f8135c578b"
+  },
+  "AMEND-008": {
+    "id": "AMEND-008",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/Errata.2017-2025.zip",
+    "archive_member": "Errata.2017-2025/irc.gov.in.sp.114.2018.errata.1.pdf",
+    "pages": 3,
+    "path": "07_irc_and_bis/Amendments_and_errata/IRC-SP-114-2018-Collection-1-Archived-Amendment-Pages.pdf",
+    "bytes": 272226,
+    "sha256": "0f0a3f2b2892cc36d7e6a08379371c71ab2fa537f5c63a82c6859b9725415f64"
+  },
+  "AMEND-009": {
+    "id": "AMEND-009",
+    "status": "downloaded",
+    "source_url": "https://law.resource.org/pub/in/bis/irc/Errata.2017-2025.zip",
+    "archive_member": "Errata.2017-2025/irc.gov.in.sp.114.2018.errata.2.pdf",
+    "pages": 4,
+    "path": "07_irc_and_bis/Amendments_and_errata/IRC-SP-114-2018-Collection-2-Archived-Amendment-Pages.pdf",
+    "bytes": 261963,
+    "sha256": "124999f91c850c4f63340f0373de4126eb4aeb49096c8391676b2d02797b9cfd"
+  },
+  "100": {
+    "id": "100",
+    "status": "downloaded",
+    "source_url": "https://www.rmcmaindia.org/adminpanel/admin/server/upload/1762422905_IS%20383-2016.pdf",
+    "resolved_url": "https://www.rmcmaindia.org/adminpanel/admin/server/upload/1762422905_IS%20383-2016.pdf",
+    "pages": 21,
+    "path": "07_irc_and_bis/BIS/IS-383-Coarse-and-Fine-Aggregate-2016.pdf",
+    "bytes": 4212082,
+    "sha256": "e85fcf3fe14abfaab4d6a7c763ae2eefdfcefeb4d63e714f7c80786e5189df76"
+  },
+  "101": {
+    "id": "101",
+    "status": "downloaded",
+    "source_url": "https://www.civilapps.in/files/Codes/Concrete/IS-10262-2019-Concrete%20Mix%20Design.pdf",
+    "resolved_url": "https://www.civilapps.in/files/Codes/Concrete/IS-10262-2019-Concrete%20Mix%20Design.pdf",
+    "pages": 44,
+    "path": "07_irc_and_bis/BIS/IS-10262-Concrete-Mix-Proportioning-2019.pdf",
+    "bytes": 750352,
+    "sha256": "9a96ce2a4268b9f550a8d7b5868f85b59a6faa83c635735c71738bbb6b47eb93"
+  },
+  "102": {
+    "id": "102",
+    "status": "downloaded",
+    "source_url": "https://archive.org/download/gov.in.is.73.2013/is.73.2013.pdf",
+    "resolved_url": "https://dn790003.ca.archive.org/0/items/gov.in.is.73.2013/is.73.2013.pdf",
+    "pages": 6,
+    "path": "07_irc_and_bis/BIS/IS-73-Paving-Bitumen-2013.pdf",
+    "bytes": 73918,
+    "sha256": "17276dcc72ed8c2395a4c60038265188eafb4f0cc0106aaa23f2889d5e9f9267"
+  },
+  "102B": {
+    "id": "102B",
+    "status": "downloaded",
+    "source_url": "https://archive.org/download/gov.in.is.73.2013/zIS73Amd.1%3A2019.pdf",
+    "resolved_url": "https://ia800808.us.archive.org/31/items/gov.in.is.73.2013/zIS73Amd.1%3A2019.pdf",
+    "pages": 1,
+    "path": "07_irc_and_bis/Amendments_and_errata/IS-73-2013-Amendment-1-2019.pdf",
+    "bytes": 122280,
+    "sha256": "f6e537569baa10b77c6f0d3b5fff9072cbcf312cb897e73baa6f37888d1c45ba"
+  },
+  "102C": {
+    "id": "102C",
+    "status": "downloaded",
+    "source_url": "https://archive.org/download/gov.in.is.73.2013/zIS73Amd.2%3A2023.pdf",
+    "resolved_url": "https://ia800808.us.archive.org/31/items/gov.in.is.73.2013/zIS73Amd.2%3A2023.pdf",
+    "pages": 1,
+    "path": "07_irc_and_bis/Amendments_and_errata/IS-73-2013-Amendment-2-2023.pdf",
+    "bytes": 221671,
+    "sha256": "3ea77f6edf990133bee81f770eadeb13d0b8b509aed056697def009086b4e6ae"
+  },
+  "103B": {
+    "id": "103B",
+    "status": "downloaded",
+    "source_url": "https://www.bis.gov.in/wp-content/uploads/2021/04/PM_IS_458-April_2021.pdf",
+    "resolved_url": "https://www.bis.gov.in/wp-content/uploads/2021/04/PM_IS_458-April_2021.pdf",
+    "pages": 10,
+    "path": "07_irc_and_bis/BIS/BIS-Product-Manual-IS-458-Precast-Pipes-2021.pdf",
+    "bytes": 314207,
+    "sha256": "0c881e833716860a4ec2fbaae895102a8957d386a8ac5a926a2cb8357d4829f3"
+  },
+  "093C": {
+    "id": "093C",
+    "status": "downloaded",
+    "source_url": "https://hoai.in/wp-content/uploads/2026/09/NHAI-Policy-Circular-No.13.28-Dt.17.08.2026-Benefits-of-Use-of-Industrialized.pdf",
+    "resolved_url": "https://hoai.in/wp-content/uploads/2026/09/NHAI-Policy-Circular-No.13.28-Dt.17.08.2026-Benefits-of-Use-of-Industrialized.pdf",
+    "pages": 10,
+    "path": "03_gad_and_structures/NHAI-13.28-Precast-Concrete-Policy-2026-08-17.pdf",
+    "bytes": 4138129,
+    "sha256": "a82b9596725a2df0b0d8708ce956aa6dd83acd73554e217ed6c2baf46ca7e145"
+  }
+}

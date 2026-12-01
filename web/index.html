@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CivilSmriti by Aagento Systems</title>
+<link rel="icon" type="image/svg+xml" href="/static/civilsmriti-logo.svg?v=20261123f">
+<link rel="icon" type="image/png" href="/static/favicon.png?v=20261123f">
+<link rel="stylesheet" href="/static/app.css?v=20261123g">
+</head>
+<body>
+<div class="shell" id="appShell">
+  <aside class="side" id="sidebar" aria-label="Sidebar">
+    <div class="side-scroll">
+      <div class="brand">
+        <picture>
+          <source srcset="/static/civilsmriti-logo.svg?v=20261123f" type="image/svg+xml">
+          <img class="brand-logo" src="/static/civilsmriti-logo.png?v=20261123f" width="32" height="32" alt="Aagento logo">
+        </picture>
+        <div class="brand-text">
+          <div class="wordmark">CivilSmriti</div>
+          <div class="by">by Aagento Systems</div>
+        </div>
+        <button type="button" class="side-toggle" id="sideToggleBtn" aria-expanded="true" aria-controls="sidebar" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+        </button>
+      </div>
+      <div class="domain-switch" id="domainSwitch" role="group" aria-label="Engineering domain">
+        <button type="button" class="dom-col active" data-domain="highways" aria-pressed="true" title="NHAI Highways">
+          <span class="dom-abbr" aria-hidden="true">H</span>
+          <span class="dom-name">NHAI Highways</span>
+          <span class="dom-meta mono" id="domCountHighways">IRC · MoRTH · NHAI</span>
+        </button>
+      </div>
+      <nav id="nav" aria-label="Primary">
+        <a data-view="validation" class="active" title="Validation"><span class="ic" aria-hidden="true">✔</span><span class="nav-lbl">Validation</span></a>
+        <a data-view="ask" title="Ask"><span class="ic" aria-hidden="true">◎</span><span class="nav-lbl">Ask</span></a>
+        <a data-view="library" title="Library"><span class="ic" aria-hidden="true">▤</span><span class="nav-lbl">Library</span></a>
+        <a data-view="ingest" title="Ingest"><span class="ic" aria-hidden="true">⇪</span><span class="nav-lbl">Ingest</span><span class="badge" id="jobCount"></span></a>
+        <a data-view="govern" title="Govern"><span class="ic" aria-hidden="true">⛨</span><span class="nav-lbl">Govern</span></a>
+      </nav>
+      <div class="side-foot" id="sideFoot"></div>
+    </div>
+    <div class="side-resizer" id="sideResizer" role="separator" aria-orientation="vertical" aria-controls="sidebar" aria-label="Resize sidebar" aria-valuemin="180" aria-valuemax="380" aria-valuenow="232" tabindex="0" title="Drag to resize sidebar (double-click to reset)"></div>
+  </aside>
+  <main>
+    <header class="top">
+      <div class="tenant-wrap">
+        <div class="tenant" id="tenantName">…</div>
+        <span class="domain-badge mono" id="topDomainBadge" data-domain="highways">Highways · NHAI / IRC / MoRTH</span>
+      </div>
+      <div class="top-controls">
+        <div class="model-pick">
+          <label for="modelSel" class="eyebrow">Model</label>
+          <select id="modelSel" aria-label="Model provider">
+            <option value="vertex_adc">Google Vertex AI (gcloud ADC)</option>
+            <option value="openai_compat">OpenAI-compatible API</option>
+            <option value="offline">Built-in offline (extractive-v1)</option>
+          </select>
+          <span id="modelStatusPill" class="pill neutral">…</span>
+          <button type="button" class="btn ghost sm" id="modelCfgBtn">Configure</button>
+        </div>
+        <div class="who">
+          <label for="userSel" class="eyebrow">Viewing as</label>
+          <select id="userSel"></select>
+          <div class="chips" id="userChips"></div>
+        </div>
+      </div>
+    </header>
+    <section id="view"></section>
+  </main>
+</div>
+<dialog id="modelDialog" class="modal" closedby="any" aria-labelledby="modelDlgTitle">
+  <div class="row" style="margin-bottom:10px">
+    <h2 id="modelDlgTitle" style="margin:0">Model provider &amp; API</h2>
+    <span class="spacer"></span>
+    <button type="button" class="btn ghost sm" id="modelDlgClose" aria-label="Close">Close</button>
+  </div>
+  <p class="muted" style="margin:0 0 14px">Choose Google Vertex AI via local gcloud ADC, an OpenAI-compatible endpoint (such as NVIDIA NIM), or built-in offline extractive answers. API keys are encrypted at rest and never returned to the browser.</p>
+  <form id="modelForm" novalidate>
+    <fieldset class="fg">
+      <legend>Provider</legend>
+      <div class="radio-group" role="radiogroup" aria-label="Model provider">
+        <label class="radio-card"><input type="radio" name="provider" value="vertex_adc" autofocus> <span><b>Google Vertex AI (gcloud ADC)</b><span class="fhelp">Uses local gcloud Application Default Credentials (no API key needed).</span></span></label>
+        <label class="radio-card"><input type="radio" name="provider" value="openai_compat"> <span><b>OpenAI-compatible API</b><span class="fhelp">Enter Base URL, Model ID, and API key (e.g. NVIDIA NIM, OpenAI, OpenRouter).</span></span></label>
+        <label class="radio-card"><input type="radio" name="provider" value="offline"> <span><b>Built-in offline (extractive-v1)</b><span class="fhelp">Zero external model calls; verified extractive quotes and code-computed tables.</span></span></label>
+      </div>
+    </fieldset>
+    <fieldset class="fg" id="vertexFields">
+      <legend>Google Vertex AI (gcloud ADC)</legend>
+      <div class="formgrid">
+        <label for="vProject">GCP Project ID<input type="text" id="vProject" name="v_project" autocorrect="off" autocapitalize="none" spellcheck="false" required></label>
+        <label for="vLocation">Location<input type="text" id="vLocation" name="v_location" autocorrect="off" autocapitalize="none" spellcheck="false" required></label>
+        <label for="vModel" class="full">Model ID<input type="text" id="vModel" name="v_model" autocorrect="off" autocapitalize="none" spellcheck="false" required></label>
+        <label for="vEffort">Reasoning effort<select id="vEffort" name="v_effort"><option value="low">low (fast)</option><option value="medium">medium</option><option value="high">high</option><option value="">default</option></select></label>
+        <label for="vTokens">Max tokens<input type="number" id="vTokens" name="v_tokens" min="128" max="16384" step="64" value="2048"></label>
+      </div>
+    </fieldset>
+    <fieldset class="fg" id="openaiFields">
+      <legend>OpenAI-compatible API</legend>
+      <div class="row" style="margin-bottom:8px">
+        <span class="fhelp">Preset:</span>
+        <button type="button" class="btn ghost sm" id="nimPresetBtn">Use NVIDIA NIM (integrate.api.nvidia.com/v1)</button>
+      </div>
+      <div class="formgrid">
+        <label for="oBaseUrl" class="full">Base URL<input type="url" id="oBaseUrl" name="o_base_url" placeholder="https://integrate.api.nvidia.com/v1" autocorrect="off" autocapitalize="none" spellcheck="false" required></label>
+        <label for="oModel" class="full">Model ID<input type="text" id="oModel" name="o_model" placeholder="meta/llama-3.3-70b-instruct" autocorrect="off" autocapitalize="none" spellcheck="false" required></label>
+        <div class="full field">
+          <label for="oApiKey">API Key <span id="oKeyHint" class="mono muted"></span></label>
+          <div class="key-row">
+            <input type="password" id="oApiKey" name="o_api_key" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="nvapi-… or sk-…">
+            <button type="button" class="btn ghost sm" id="oKeyToggle" aria-pressed="false" aria-label="Show API key">Show</button>
+          </div>
+          <label class="inline-check"><input type="checkbox" id="oClearKey" name="o_clear_key"> Clear saved API key</label>
+        </div>
+        <label for="oTokens">Max tokens<input type="number" id="oTokens" name="o_tokens" min="128" max="32768" step="64" value="1024"></label>
+        <label for="oTemp">Temperature<input type="number" id="oTemp" name="o_temp" min="0" max="2" step="0.05" value="0.1"></label>
+      </div>
+    </fieldset>
+    <div id="modelDlgStatus" class="banner" role="status" aria-live="polite" hidden></div>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="btn ghost" id="modelTestBtn">Test connection</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" id="modelCancelBtn">Cancel</button>
+      <button type="submit" class="btn accent" id="modelSaveBtn">Save &amp; activate</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="bridgeImageModal" class="modal modal-wide" closedby="any" aria-labelledby="bridgeImgTitle">
+  <div class="row" style="margin-bottom:8px">
+    <h2 id="bridgeImgTitle" style="margin:0">Source Media Preview</h2>
+    <span class="spacer"></span>
+    <button type="button" class="btn ghost sm" id="bridgeImgClose" autofocus>Close</button>
+  </div>
+  <p id="bridgeImgCaption" class="mono muted" style="margin:0 0 10px"></p>
+  <div class="br-modal-img-wrap">
+    <img id="bridgeImgEl" src="" alt="Full resolution indexed PDF page or extracted engineering drawing">
+  </div>
+</dialog>
+<div id="drawer" class="drawer" hidden><div class="drawer-body" id="drawerBody"></div></div>
+<div id="toast" class="toast" hidden></div>
+<script src="/static/ingest.js?v=20261123f"></script>
+<script src="/static/workflows.js?v=20261123b"></script>
+<script src="/static/integrations.js?v=20261123b"></script>
+<script src="/static/agents.js?v=20261123b"></script>
+<script src="/static/bridge.js?v=20261201a"></script>
+<script src="/static/validation.js?v=20261201b"></script>
+<script src="/static/app.js?v=20261201a"></script>
+</body>
+</html>

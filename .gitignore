@@ -1,0 +1,18 @@
+.env
+.venv/
+.venv314/
+__pycache__/
+*.pyc
+data/
+tmp/
+
+# DPR project document bundles & uploaded binary inputs (stored locally, not in Git)
+PATSC Documents-*/
+Plan & Profile & Alignment Data-*/
+Reports-*/
+Technical Schedules (PDF Files)-*/
+Typical Cross Sections-*/
+
+# Knowledge Base bulky PDFs & duplicated project evidence (keep lightweight 00_index manifests only)
+knowledge-base/**/*.pdf
+knowledge-base/08_nh753b_project_evidence/

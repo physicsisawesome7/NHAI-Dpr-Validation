@@ -891,6 +891,25 @@ def validation_export_xlsx(project: str | None = None) -> StreamingResponse:
             o.get("officer_note", ""),
         ])
 
+    ws_comp = wb.create_sheet("Completeness Matrix")
+    comp_headers = [
+        "Deliverable ID", "Mandatory DPR Deliverable", "Status",
+        "Matched Submission(s)", "Standard / Circular Reference", "Notes",
+    ]
+    ws_comp.append(comp_headers)
+    for cell in ws_comp[1]:
+        cell.fill = hdr_fill
+        cell.font = hdr_font
+    for item in rep.get("completeness_matrix", []):
+        ws_comp.append([
+            item.get("id", ""),
+            item.get("deliverable", ""),
+            item.get("status", ""),
+            ", ".join(item.get("matched_docs", [])),
+            item.get("standard_ref", ""),
+            item.get("note", ""),
+        ])
+
     buf = BytesIO()
     wb.save(buf)
     buf.seek(0)

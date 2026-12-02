@@ -167,6 +167,31 @@ def check_suite_2_chainage_and_math(norm: NormalizedProjectData) -> list[Consist
                     )
                 )
 
+    # 2D. KMZ alignment span vs declared DPR design length (delta > 150 m)
+    ref_len = next((t for t in norm.declared_totals if t.get("kind") == "lane_config_total_m"), None)
+    if ref_len and norm.kmz_alignments:
+        ref_m = float(ref_len["value"])
+        for k_idx, ka in enumerate(norm.kmz_alignments, start=1):
+            kmz_m = float(ka["length_m"])
+            diff = kmz_m - ref_m
+            if abs(diff) > 150.0:
+                obs.append(
+                    ConsistencyObservation(
+                        obs_id=f"S2-KMZ-{k_idx:02d}",
+                        suite="Suite 2: Chainage Math & Continuity",
+                        severity="Major" if abs(diff) > 500.0 else "Minor",
+                        title="KMZ alignment length diverges from Cost Estimate design length",
+                        description=(
+                            f"KMZ alignment marker span in {ka['doc_name']} is {kmz_m / 1000:.3f} km "
+                            f"({kmz_m:.0f} m), vs. declared design length {ref_m / 1000:.3f} km ({ref_m:.0f} m)."
+                        ),
+                        evidence_a=ka["source"],
+                        evidence_b=ref_len["source"],
+                        delta=f"{diff:+.0f} m",
+                        suggested_action="Reconcile KMZ centerline endpoints with final Schedule-B/TCS design chainage limits.",
+                    )
+                )
+
     return obs
 
 
@@ -395,6 +420,57 @@ def check_suite_4_structures(norm: NormalizedProjectData) -> list[ConsistencyObs
     if not (excel_doc and ppt_doc) and not (sched_b_doc and excel_doc):
         doc_names = sorted(by_doc.keys())
         obs.extend(_compare_structure_pair("S4", doc_names[0], by_doc[doc_names[0]], doc_names[1], by_doc[doc_names[1]]))
+
+    # Schedule C Project Facilities vs Cost Estimate (Bus Bays, Bus Shelters, Truck Lay-byes)
+    fac_by_doc: dict[str, dict[str, Any]] = defaultdict(dict)
+    for fac in norm.facilities:
+        fac_by_doc[fac["doc_name"]][fac["kind"]] = fac
+    sched_c_doc = next((d for d in fac_by_doc if "schedule c" in d.lower()), None)
+    ce_fac_doc = next((d for d in fac_by_doc if d != sched_c_doc and d.lower().endswith((".xlsx", ".xlsm"))), None)
+    if sched_c_doc and ce_fac_doc:
+        labels = {
+            "bus_bay": "Bus Bay / Bus Lay-Bye locations",
+            "bus_shelter": "Bus Shelter count",
+            "truck_lay_bye": "Truck Lay-Bye count",
+        }
+        for kind, label in labels.items():
+            fa = fac_by_doc[sched_c_doc].get(kind)
+            fb = fac_by_doc[ce_fac_doc].get(kind)
+            if fa and fb and fa["count"] != fb["count"]:
+                obs.append(
+                    ConsistencyObservation(
+                        obs_id=f"S4-FAC-{kind.upper()}",
+                        suite="Suite 4: Structure Reconciliation",
+                        severity="Major",
+                        title=f"Schedule C vs Cost Estimate {label} mismatch ({fa['count']} vs {fb['count']})",
+                        description=(
+                            f"{sched_c_doc} specifies {fa['count']} {label}, "
+                            f"whereas {ce_fac_doc} provisions {fb['count']}."
+                        ),
+                        evidence_a=fa["source"],
+                        evidence_b=fb["source"],
+                        delta=f"{fb['count'] - fa['count']:+d}",
+                        suggested_action=f"Align Schedule C facility count with Cost Estimate BOQ quantities for {label}.",
+                    )
+                )
+            elif fa and not fb and kind == "truck_lay_bye":
+                obs.append(
+                    ConsistencyObservation(
+                        obs_id=f"S4-FAC-{kind.upper()}",
+                        suite="Suite 4: Structure Reconciliation",
+                        severity="Major",
+                        title=f"Schedule C {label} ({fa['count']}) has no matching civil BOQ line in Cost Estimate Bus/Lay-Bye sheet",
+                        description=(
+                            f"{sched_c_doc} specifies {fa['count']} Truck Lay-Bye locations, "
+                            f"but no corresponding civil lay-bye quantity row was found in {ce_fac_doc} Abs-Bus Bay."
+                        ),
+                        evidence_a=fa["source"],
+                        evidence_b=SourceRef(doc_name=ce_fac_doc, page_or_sheet="Abs-Bus Bay", raw_value="Truck Lay-Bye count = 0"),
+                        delta=f"-{fa['count']}",
+                        suggested_action="Verify whether Truck Lay-Bye civil pavement works are costed in Main Carriageway or omitted from Cost Estimate.",
+                    )
+                )
+
     return obs
 
 
@@ -567,12 +643,10 @@ def check_suite_6_cost_and_errors(norm: NormalizedProjectData) -> list[Consisten
                 )
             )
 
-    # 6D. Excel BOQ Row Arithmetic (Qty x Rate = Amount) & Duplicate Items inside Abs-* sheets
+    # 6D. BOQ Row Arithmetic (Qty x Rate = Amount) & Duplicate Items across Excel & structured BOQ tables
     arith_idx = 0
     dup_idx = 0
     for doc_name, data in sorted(norm.docs.items()):
-        if not doc_name.lower().endswith((".xlsx", ".xlsm")):
-            continue
         for tbl in data.get("tables", []):
             sheet = str(tbl.get("page_or_sheet") or "")
             headers = tbl.get("headers", [])

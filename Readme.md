@@ -8,7 +8,7 @@ An evidence-first, hybrid deterministic + Dual-KB AI platform built for the **Na
 
 - [x] **Concept Note** — [docs/CONCEPT_NOTE.md](docs/CONCEPT_NOTE.md) (Problem context, methodology, tech stack, and NHAI PATSC/RO/AE operational fit)
 - [x] **Working Prototype / PoC** — FastAPI + Web Appraisal Desk (`web/`, `src/api/server.py`) live on `http://127.0.0.1:8000`
-- [x] **Sample Discrepancy Outputs** — [docs/SAMPLE_DISCREPANCY_OUTPUTS.md](docs/SAMPLE_DISCREPANCY_OUTPUTS.md) & formatted register [docs/NHAI_DPR_Consistency_project-one.xlsx](docs/NHAI_DPR_Consistency_project-one.xlsx) (`93` verified findings + `17`-item completeness gate on `project-one`)
+- [x] **Sample Discrepancy Outputs** — [docs/SAMPLE_DISCREPANCY_OUTPUTS.md](docs/SAMPLE_DISCREPANCY_OUTPUTS.md) & formatted 3-sheet register [docs/NHAI_DPR_Consistency_project-one.xlsx](docs/NHAI_DPR_Consistency_project-one.xlsx) (`95` verified findings + `17`-item completeness gate on `project-one`)
 - [x] **Technical Architecture & Evaluation Documentation** — [docs/TECHNICAL_ARCHITECTURE.md](docs/TECHNICAL_ARCHITECTURE.md) (Architecture, Suites 1–8 logic, `project-one` timings/metrics, honest limitations, roadmap)
 - [x] **Source Code** — Clean modular codebase (`src/`, `web/`, `gad-section-extractor/`), with confidential raw NHAI sample binaries excluded via `.gitignore`
 

@@ -1,7 +1,7 @@
 # NHAI Hackathon 8.0 — Sample Discrepancy Outputs (`project-one`: NH-753B)
 
-> **Exported Workbook:** [`NHAI_DPR_Consistency_project-one.xlsx`](file:///d:/Current_Codes/NHAI-Dpr-Validation/docs/NHAI_DPR_Consistency_project-one.xlsx) (`Summary` + `94`-row `Observations` register generated directly by `GET /api/validation/export.xlsx?project=project-one`).  
-> **Run Timestamp:** `2026-12-02T05:25:28+00:00` | **Corpus Checked:** `15` DPR documents (`1,511` chunks, `502` tables) + `nh753b_reference_docling_v1` (`80,947` standards points).
+> **Exported Workbook:** [`NHAI_DPR_Consistency_project-one.xlsx`](file:///d:/Current_Codes/NHAI-Dpr-Validation/docs/NHAI_DPR_Consistency_project-one.xlsx) (`Summary` + `96`-row `Observations` + `18`-row `Completeness Matrix` generated directly by `GET /api/validation/export.xlsx?project=project-one`).  
+> **Run Timestamp:** `2026-12-02` | **Corpus Checked:** `15` DPR documents (`1,511` chunks, `502` tables) + `nh753b_reference_docling_v1` (`80,947` standards points).
 
 ---
 
@@ -9,11 +9,11 @@
 
 | Metric | Observed Result |
 | :--- | :--- |
-| **Total Observations Flagged** | **`93`** (`Critical: 34`, `Major: 35`, `Minor: 22`, `Advisory: 2`) |
+| **Total Observations Flagged** | **`95`** (`Critical: 34`, `Major: 37`, `Minor: 22`, `Advisory: 2`) |
 | **Suite 1: Scope & Code Consistency** | `4` findings (`4 Critical`) |
-| **Suite 2: Chainage Math & Continuity** | `1` finding (`1 Minor`) |
+| **Suite 2: Chainage Math & Continuity** | `1` finding (`1 Minor`; `KMZ` marker span `56,228 m` verified within `2 m` of `56,230 m` design length) |
 | **Suite 3: TCS Reconciliation** | `0` mismatches (`19` TCS lengths matched cleanly at `56,230.0 m`) |
-| **Suite 4: Structure Reconciliation** | `56` findings (across `Cost Estimate`, `PATSC PPT`, `Schedule B`, `Schedule C`, `Plan & Profile`) |
+| **Suite 4: Structure Reconciliation** | `58` findings (across `Cost Estimate`, `PATSC PPT`, `Schedule B`, `Schedule C` facilities, `Plan & Profile`) |
 | **Suite 5: Alignment vs. Schedule-D Deviations** | `16` findings (`Curve Reports` `<100 km/h` segments outside Schedule-D Annexure-II) |
 | **Suite 6: Cost & Excel Integrity** | `6` findings (broken formula sheets; RECAP `790.0796 Cr` & `Qty × Rate = Amount` verified clean) |
 | **Suite 7: IRC / MoRTH / NHAI Standards Compliance** | `6` findings (Shoulder, Median, PROW, Curve Radius, BC Crust Thickness, MoRTH 5th Rev) |
@@ -47,7 +47,7 @@
 
 ---
 
-### Suite 4 — Structure Inventory & Span Reconciliation (`56` Findings; Representative Sample)
+### Suite 4 — Structure Inventory & Span Reconciliation (`58` Findings; Representative Sample)
 
 | Finding ID | Severity | Title | Evidence A | Evidence B | Delta | Suggested Action |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -56,6 +56,8 @@
 | `S4-SPN-02` | `Critical` | Span / length mismatch for MNB at Ch. `119+192` | `Cost Estimate - Road works (R4) (15.09.2026).xlsx`, Sheet `Bridge`, Row `2`: `Minor Bridge @ 119192 (2 x 6.5)` | `PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx`, Slide `19`, Row `2`: `MNB @ 119+192 (2 x 7.00)` | `+1.00 m` | Update span arrangement and associated BOQ/slab area so Cost Estimate matches Schedule B & PATSC PPT. |
 | `S4-SHF-03` | `Minor` | Structure chainage shift (`5 m`) for MNB | `Cost Estimate - Road works (R4) (15.09.2026).xlsx`, Sheet `Bridge`, Row `9`: `Minor Bridge @ 134215 (3 x 10)` | `PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx`, Slide `19`, Row `12`: `MNB @ 134+210 (3 x 10.00)` | `-5 m` | Standardize exact design chainage across Cost Estimate, Schedule B, and PPT. |
 | `S4-SB-*` | `Major` | Structure chainage shift (`10 m`) for LVUP | `Schedule B (NH-753B).pdf`, Page `12`, Row `2`: `126+080 \| 1 x 12 \| 4.0` | `Cost Estimate - Road works (R4) (15.09.2026).xlsx`, Sheet `Grade Separator`, Row `11`: `LVUP @ 126070 (1x12)` | `-10 m` | Align LVUP chainage across Schedule B and Cost Estimate (`126+080` vs `126+070`; similarly `140+310` vs `140+300`). |
+| `S4-FAC-BUS_SHELTER` | `Major` | Schedule C vs Cost Estimate Bus Shelter count mismatch (`21 vs 20`) | `Schedule C (NH-753B).pdf`, Page `17`: `Schedule C Section 6.1 Bus Shelters = 21` | `Cost Estimate - Road works (R4) (15.09.2026).xlsx`, Sheet `Abs-Bus Bay`, Row `3`: `2 20 0 Providing Bus Shelter with Marking` | `-1` | Align Schedule C facility count with Cost Estimate BOQ quantities for Bus Shelter count. |
+| `S4-FAC-TRUCK_LAY_BYE` | `Major` | Schedule C Truck Lay-Bye count (`2`) missing in Cost Estimate `Abs-Bus Bay` | `Schedule C (NH-753B).pdf`, Page `17`: `Schedule C Section 5 Truck Lay-Byes = 2` | `Cost Estimate - Road works (R4) (15.09.2026).xlsx`, Sheet `Abs-Bus Bay`: `Truck Lay-Bye count = 0` | `-2` | Verify whether Truck Lay-Bye civil pavement works are costed in Main Carriageway or omitted from Cost Estimate. |
 
 ---
 

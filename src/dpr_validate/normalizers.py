@@ -112,6 +112,8 @@ class NormalizedProjectData:
         self.declared_totals: list[dict[str, Any]] = []
         self.underpass_clearances: list[dict[str, Any]] = []
         self.pavement_crusts: list[dict[str, Any]] = []
+        self.facilities: list[dict[str, Any]] = []
+        self.kmz_alignments: list[dict[str, Any]] = []
         self._load_all()
 
     def _load_all(self) -> None:
@@ -133,10 +135,16 @@ class NormalizedProjectData:
                 self._normalize_schedule_a(data)
             elif doc_type == "schedule_b" or "schedule b" in doc_name.lower():
                 self._normalize_schedule_b(data)
+            elif doc_type == "schedule_c" or "schedule c" in doc_name.lower():
+                self._normalize_schedule_c(data)
             elif doc_type == "tcs_drawing" or "tcs" in doc_name.lower():
                 self._normalize_tcs_drawing(data)
             elif "plan & profile" in doc_name.lower() or "plan and profile" in doc_name.lower():
                 self._normalize_plan_profile(data)
+            elif doc_name.lower().endswith((".kmz", ".kml")) or doc_type in {"kmz", "kml", "alignment_kmz"}:
+                self._normalize_kmz(data)
+            else:
+                self._normalize_generic_fallback(data)
 
     def _normalize_cost_estimate(self, data: dict[str, Any]) -> None:
         doc_name = data["doc_name"]
@@ -294,6 +302,44 @@ class NormalizedProjectData:
                             ),
                         )
                     )
+
+            elif "bus" in sheet.lower() and sheet.lower().startswith("abs"):
+                for r_idx, row in enumerate(rows, start=1):
+                    joined = " ".join(c for c in row if c).strip()
+                    low = joined.lower()
+                    if not low or low.startswith("total") or low.startswith("say"):
+                        continue
+                    qty_val = parse_float(_get(row, 1)) or parse_float(_get(row, 2))
+                    if "bus lay bay" in low or "bus bay" in low:
+                        if qty_val is not None:
+                            self.facilities.append(
+                                {
+                                    "kind": "bus_bay",
+                                    "count": int(round(qty_val)),
+                                    "doc_name": doc_name,
+                                    "source": SourceRef(doc_name=doc_name, page_or_sheet=sheet, table_id=tid, row_idx=r_idx, raw_value=joined[:180]),
+                                }
+                            )
+                    elif "bus shelter" in low:
+                        if qty_val is not None:
+                            self.facilities.append(
+                                {
+                                    "kind": "bus_shelter",
+                                    "count": int(round(qty_val)),
+                                    "doc_name": doc_name,
+                                    "source": SourceRef(doc_name=doc_name, page_or_sheet=sheet, table_id=tid, row_idx=r_idx, raw_value=joined[:180]),
+                                }
+                            )
+                    elif "truck lay" in low:
+                        if qty_val is not None:
+                            self.facilities.append(
+                                {
+                                    "kind": "truck_lay_bye",
+                                    "count": int(round(qty_val)),
+                                    "doc_name": doc_name,
+                                    "source": SourceRef(doc_name=doc_name, page_or_sheet=sheet, table_id=tid, row_idx=r_idx, raw_value=joined[:180]),
+                                }
+                            )
 
     def _normalize_patsc_ppt(self, data: dict[str, Any]) -> None:
         doc_name = data["doc_name"]
@@ -779,3 +825,200 @@ class NormalizedProjectData:
                         ),
                     )
                 )
+
+    def _normalize_schedule_c(self, data: dict[str, Any]) -> None:
+        doc_name = data["doc_name"]
+        bus_shelter_rows = 0
+        bus_shelter_page: Any = ""
+        truck_lay_rows = 0
+        truck_lay_page: Any = ""
+        bus_bay_text_cnt: int | None = None
+        bus_bay_text_page: Any = ""
+
+        for ch in data.get("chunks", []):
+            txt = ch.get("text", "")
+            m = re.search(r"bus\s*bays?\s+shall\s+be\s+provided\s+at\s+(\d+)\s+locations?", txt, re.I)
+            if m:
+                bus_bay_text_cnt = int(m.group(1))
+                bus_bay_text_page = ch.get("page_or_sheet", "")
+
+        for tbl in data.get("tables", []):
+            sec = (tbl.get("section_path") or "").lower()
+            pno = tbl.get("page_or_sheet", "")
+            rows = tbl.get("rows", [])
+            if "6.1" in sec or "bus shelter" in sec:
+                for row in rows:
+                    joined = " ".join(c for c in row if c).strip()
+                    if not joined or "nil" in joined.lower():
+                        continue
+                    if parse_chainage_val(_get(row, 1)) is not None or parse_chainage_val(_get(row, 0)) is not None:
+                        bus_shelter_rows += 1
+                        if not bus_shelter_page:
+                            bus_shelter_page = pno
+            elif "5." in sec and "truck" in sec or "truck lay" in sec:
+                for row in rows:
+                    joined = " ".join(c for c in row if c).strip()
+                    if not joined or "nil" in joined.lower():
+                        continue
+                    if parse_chainage_val(_get(row, 1)) is not None or parse_chainage_val(_get(row, 0)) is not None:
+                        truck_lay_rows += 1
+                        if not truck_lay_page:
+                            truck_lay_page = pno
+
+        if bus_bay_text_cnt is not None:
+            self.facilities.append(
+                {
+                    "kind": "bus_bay",
+                    "count": bus_bay_text_cnt,
+                    "doc_name": doc_name,
+                    "source": SourceRef(doc_name=doc_name, page_or_sheet=bus_bay_text_page, raw_value=f"Bus Bays = {bus_bay_text_cnt} locations"),
+                }
+            )
+        if bus_shelter_rows > 0:
+            self.facilities.append(
+                {
+                    "kind": "bus_shelter",
+                    "count": bus_shelter_rows,
+                    "doc_name": doc_name,
+                    "source": SourceRef(doc_name=doc_name, page_or_sheet=bus_shelter_page, raw_value=f"Schedule C Section 6.1 Bus Shelters = {bus_shelter_rows}"),
+                }
+            )
+        if truck_lay_rows > 0:
+            self.facilities.append(
+                {
+                    "kind": "truck_lay_bye",
+                    "count": truck_lay_rows,
+                    "doc_name": doc_name,
+                    "source": SourceRef(doc_name=doc_name, page_or_sheet=truck_lay_page, raw_value=f"Schedule C Section 5 Truck Lay-Byes = {truck_lay_rows}"),
+                }
+            )
+
+    def _normalize_kmz(self, data: dict[str, Any]) -> None:
+        doc_name = data["doc_name"]
+        point_chains: list[int] = []
+        linestring_lens_m: list[float] = []
+        sheet_or_kml = ""
+        for tbl in data.get("tables", []):
+            sheet_or_kml = tbl.get("page_or_sheet", "")
+            for row in tbl.get("rows", []):
+                geom = _get(row, 1).lower()
+                if geom == "point":
+                    ch_m = parse_chainage_val(_get(row, 0))
+                    if ch_m is not None:
+                        point_chains.append(ch_m)
+                elif geom == "linestring":
+                    ln = parse_float(_get(row, 3))
+                    if ln is not None and ln > 1000:
+                        linestring_lens_m.append(ln)
+
+        if len(point_chains) >= 2:
+            span_m = round(max(point_chains) - min(point_chains), 2)
+            if span_m > 1000:
+                self.kmz_alignments.append(
+                    {
+                        "doc_name": doc_name,
+                        "length_m": span_m,
+                        "source": SourceRef(
+                            doc_name=doc_name,
+                            page_or_sheet=sheet_or_kml,
+                            raw_value=f"KMZ chainage points span {span_m / 1000:.3f} km ({len(point_chains)} markers)",
+                        ),
+                    }
+                )
+
+    def _normalize_generic_fallback(self, data: dict[str, Any]) -> None:
+        """Guarded fallback normalizer for unseen/renamed DPR files and schedules."""
+        doc_name = data["doc_name"]
+        is_xlsx = doc_name.lower().endswith((".xlsx", ".xlsm"))
+
+        for tbl in data.get("tables", []):
+            pno = tbl.get("page_or_sheet", "")
+            tid = tbl.get("table_id")
+            sec = tbl.get("section_path", "")
+            headers = tbl.get("headers", [])
+            rows = tbl.get("rows", [])
+            cap = tbl.get("caption", "")
+
+            if is_xlsx:
+                m_err = re.search(r"excel_errors=(\d+)", cap)
+                if m_err and int(m_err.group(1)) > 0:
+                    self.excel_errors.append(
+                        {
+                            "doc_name": doc_name,
+                            "sheet": str(pno),
+                            "table_id": tid,
+                            "error_count": int(m_err.group(1)),
+                        }
+                    )
+
+            hdr_txt = " ".join(str(h).lower() for h in headers)
+            # Guard against noisy extraction on traffic census / pavement survey tables
+            if any(k in hdr_txt for k in ("cbr", "msa", "aadt", "pcu", "axle", "adt", "vehicle", "rainfall")):
+                continue
+
+            ch_i = _col_idx(headers, r"design\s*chainage|chainage")
+            sp_i = _col_idx(headers, r"span\s*arrangement|clear\s*span|proposed\s*span|\bspan\b")
+            cat_i = _col_idx(headers, r"structure\s*type|type\s*of\s*structure|\bstructure\b")
+            if ch_i is not None and (sp_i is not None or cat_i is not None) and len(rows) >= 2:
+                candidates: list[CanonicalStructure] = []
+                for r_idx, row in enumerate(rows, start=1):
+                    ch_m = parse_chainage_val(_get(row, ch_i))
+                    if ch_m is None:
+                        continue
+                    raw_cat = _get(row, cat_i) if cat_i is not None else sec
+                    cat = normalize_structure_category(raw_cat, f"{sec} {' '.join(row)}")
+                    if cat == "Other":
+                        continue
+                    span_str = _get(row, sp_i)
+                    spans, tot_len = parse_span_expr(span_str)
+                    candidates.append(
+                        CanonicalStructure(
+                            category=cat,
+                            design_chainage_m=ch_m,
+                            span_raw=span_str,
+                            spans=spans,
+                            total_length_m=tot_len,
+                            source=SourceRef(
+                                doc_name=doc_name,
+                                page_or_sheet=pno,
+                                table_id=tid,
+                                row_idx=r_idx,
+                                raw_value=" | ".join(c for c in row if c)[:180],
+                            ),
+                        )
+                    )
+                if len(candidates) >= 2:
+                    self.structures.extend(candidates)
+
+            # Generic From/To/Length interval math fallback
+            frm_i = _col_idx(headers, r"\bfrom\b.*chainage|^from\b")
+            to_i = _col_idx(headers, r"\bto\b.*chainage|^to\b")
+            len_i = _col_idx(headers, r"length\s*\(?(?:m|km)\)?")
+            if frm_i is not None and to_i is not None and len_i is not None and len(rows) >= 2:
+                len_hdr = str(headers[len_i]).lower() if len_i < len(headers) else ""
+                is_km = "km" in len_hdr and "(m)" not in len_hdr
+                iv_candidates: list[CanonicalInterval] = []
+                for r_idx, row in enumerate(rows, start=1):
+                    fm = parse_chainage_val(_get(row, frm_i))
+                    tm = parse_chainage_val(_get(row, to_i))
+                    lv = parse_float(_get(row, len_i))
+                    if fm is not None and tm is not None and lv is not None and tm > fm:
+                        decl_m = lv * 1000.0 if is_km and lv < 200 else lv
+                        iv_candidates.append(
+                            CanonicalInterval(
+                                kind="generic_chainage",
+                                label=str(sec or doc_name),
+                                from_m=fm,
+                                to_m=tm,
+                                declared_length_m=round(decl_m, 2),
+                                source=SourceRef(
+                                    doc_name=doc_name,
+                                    page_or_sheet=pno,
+                                    table_id=tid,
+                                    row_idx=r_idx,
+                                    raw_value=f"{_get(row, frm_i)}-{_get(row, to_i)} ({lv})",
+                                ),
+                            )
+                        )
+                if len(iv_candidates) >= 2:
+                    self.intervals.extend(iv_candidates)

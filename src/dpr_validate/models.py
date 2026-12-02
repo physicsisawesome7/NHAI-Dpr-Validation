@@ -23,6 +23,7 @@ class CanonicalInterval(BaseModel):
         "highway_section",
         "built_up",
         "curve_speed",
+        "generic_chainage",
     ]
     label: str
     from_m: int | None = None

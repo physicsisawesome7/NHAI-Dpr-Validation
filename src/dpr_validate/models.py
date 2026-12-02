@@ -66,6 +66,7 @@ class ConsistencyObservation(BaseModel):
     delta: str = ""
     suggested_action: str
     review_status: str = "PENDING_OFFICER_REVIEW"
+    officer_note: str = ""
 
 
 class ConsistencyReport(BaseModel):
@@ -76,4 +77,5 @@ class ConsistencyReport(BaseModel):
     documents_checked: list[str] = Field(default_factory=list)
     severity_counts: dict[str, int] = Field(default_factory=dict)
     suite_counts: dict[str, int] = Field(default_factory=dict)
+    completeness_matrix: list[dict[str, Any]] = Field(default_factory=list)
     observations: list[ConsistencyObservation] = Field(default_factory=list)

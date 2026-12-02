@@ -5,7 +5,7 @@ import re
 from typing import Any
 
 from .models import ConsistencyObservation, SourceRef
-from .normalizers import NormalizedProjectData
+from .normalizers import NormalizedProjectData, parse_float
 
 _NH_RE = re.compile(r"(?<![A-Za-z/])NH\s*[-–]?\s*(\d{1,3}[A-Z]?)\b", re.IGNORECASE)
 
@@ -202,32 +202,32 @@ def check_suite_3_tcs_reconciliation(norm: NormalizedProjectData) -> list[Consis
     return obs
 
 
-def check_suite_4_structures(norm: NormalizedProjectData) -> list[ConsistencyObservation]:
+def _compare_structure_pair(
+    prefix: str,
+    doc_a_name: str,
+    list_a: list,
+    doc_b_name: str,
+    list_b: list,
+    exclude_cats: set[str] | None = None,
+) -> list[ConsistencyObservation]:
     obs: list[ConsistencyObservation] = []
-    by_doc: dict[str, list] = defaultdict(list)
-    for st in norm.structures:
-        by_doc[st.source.doc_name].append(st)
-
-    doc_names = sorted(by_doc.keys())
-    if len(doc_names) < 2:
+    skip = exclude_cats or set()
+    la = [s for s in list_a if s.category not in skip]
+    lb = [s for s in list_b if s.category not in skip]
+    if not la or not lb:
         return obs
 
-    # Compare Cost Estimate vs PATSC PPT (and any Schedule B added later)
-    doc_a_name, doc_b_name = doc_names[0], doc_names[1]
-    list_a = by_doc[doc_a_name]
-    list_b = by_doc[doc_b_name]
-
-    # 4A. Category counts comparison
-    counts_a = Counter(s.category for s in list_a)
-    counts_b = Counter(s.category for s in list_b)
+    # A. Category counts comparison
+    counts_a = Counter(s.category for s in la)
+    counts_b = Counter(s.category for s in lb)
     for cat in sorted(set(counts_a) | set(counts_b)):
         if counts_a[cat] != counts_b[cat]:
             obs.append(
                 ConsistencyObservation(
-                    obs_id=f"S4-CNT-{cat}",
+                    obs_id=f"{prefix}-CNT-{cat}",
                     suite="Suite 4: Structure Reconciliation",
                     severity="Critical",
-                    title=f"{cat} structure count mismatch",
+                    title=f"{cat} structure count mismatch ({doc_a_name} vs {doc_b_name})",
                     description=f"{doc_a_name} lists {counts_a[cat]} {cat} structure(s), whereas {doc_b_name} lists {counts_b[cat]}.",
                     evidence_a=SourceRef(doc_name=doc_a_name, raw_value=f"{cat} count = {counts_a[cat]}"),
                     evidence_b=SourceRef(doc_name=doc_b_name, raw_value=f"{cat} count = {counts_b[cat]}"),
@@ -236,15 +236,15 @@ def check_suite_4_structures(norm: NormalizedProjectData) -> list[ConsistencyObs
                 )
             )
 
-    # 4B. Match individual structures within +-50 m tolerance (same category first, fallback any category within +-25 m)
+    # B. Match individual structures within +-50 m tolerance (same category first, fallback any category within +-25 m)
     used_b: set[int] = set()
     idx = 0
-    for sa in list_a:
+    for sa in la:
         if sa.design_chainage_m is None:
             continue
         best_j: int | None = None
         best_dist = 999999
-        for j, sb in enumerate(list_b):
+        for j, sb in enumerate(lb):
             if j in used_b or sb.design_chainage_m is None:
                 continue
             dist = abs(sa.design_chainage_m - sb.design_chainage_m)
@@ -252,7 +252,7 @@ def check_suite_4_structures(norm: NormalizedProjectData) -> list[ConsistencyObs
                 best_dist = dist
                 best_j = j
         if best_j is None:
-            for j, sb in enumerate(list_b):
+            for j, sb in enumerate(lb):
                 if j in used_b or sb.design_chainage_m is None:
                     continue
                 dist = abs(sa.design_chainage_m - sb.design_chainage_m)
@@ -264,7 +264,7 @@ def check_suite_4_structures(norm: NormalizedProjectData) -> list[ConsistencyObs
             idx += 1
             obs.append(
                 ConsistencyObservation(
-                    obs_id=f"S4-MIS-{idx:02d}",
+                    obs_id=f"{prefix}-MIS-{idx:02d}",
                     suite="Suite 4: Structure Reconciliation",
                     severity="Critical",
                     title=f"{sa.category} at Ch. {_fmt_ch(sa.design_chainage_m)} missing in {doc_b_name}",
@@ -277,13 +277,13 @@ def check_suite_4_structures(norm: NormalizedProjectData) -> list[ConsistencyObs
             continue
 
         used_b.add(best_j)
-        sb = list_b[best_j]
+        sb = lb[best_j]
 
         if sa.category != sb.category:
             idx += 1
             obs.append(
                 ConsistencyObservation(
-                    obs_id=f"S4-TYP-{idx:02d}",
+                    obs_id=f"{prefix}-TYP-{idx:02d}",
                     suite="Suite 4: Structure Reconciliation",
                     severity="Major",
                     title=f"Structure type mismatch at Ch. {_fmt_ch(sa.design_chainage_m)}",
@@ -291,7 +291,7 @@ def check_suite_4_structures(norm: NormalizedProjectData) -> list[ConsistencyObs
                     evidence_a=sa.source,
                     evidence_b=sb.source,
                     delta=f"{sa.category} != {sb.category}",
-                    suggested_action="Align structure classification across Cost Estimate and PATSC/Schedule.",
+                    suggested_action="Align structure classification across Cost Estimate, Schedule B, and PATSC PPT.",
                 )
             )
 
@@ -299,7 +299,7 @@ def check_suite_4_structures(norm: NormalizedProjectData) -> list[ConsistencyObs
             idx += 1
             obs.append(
                 ConsistencyObservation(
-                    obs_id=f"S4-SHF-{idx:02d}",
+                    obs_id=f"{prefix}-SHF-{idx:02d}",
                     suite="Suite 4: Structure Reconciliation",
                     severity="Major" if best_dist >= 10 else "Minor",
                     title=f"Structure chainage shift ({best_dist} m) for {sa.category}",
@@ -307,7 +307,7 @@ def check_suite_4_structures(norm: NormalizedProjectData) -> list[ConsistencyObs
                     evidence_a=sa.source,
                     evidence_b=sb.source,
                     delta=f"{(sb.design_chainage_m or 0) - (sa.design_chainage_m or 0):+d} m",
-                    suggested_action="Standardize exact design chainage across Cost Estimate, Schedules, and PPT.",
+                    suggested_action="Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
                 )
             )
 
@@ -317,7 +317,7 @@ def check_suite_4_structures(norm: NormalizedProjectData) -> list[ConsistencyObs
                 idx += 1
                 obs.append(
                     ConsistencyObservation(
-                        obs_id=f"S4-SPN-{idx:02d}",
+                        obs_id=f"{prefix}-SPN-{idx:02d}",
                         suite="Suite 4: Structure Reconciliation",
                         severity="Critical",
                         title=f"Span / length mismatch for {sa.category} at Ch. {_fmt_ch(sa.design_chainage_m)}",
@@ -325,7 +325,7 @@ def check_suite_4_structures(norm: NormalizedProjectData) -> list[ConsistencyObs
                         evidence_a=sa.source,
                         evidence_b=sb.source,
                         delta=f"{sb.total_length_m - sa.total_length_m:+.2f} m",
-                        suggested_action="Update span arrangement and associated BOQ/slab area so Cost Estimate matches design drawings/PPT.",
+                        suggested_action="Update span arrangement and associated BOQ/slab area so Cost Estimate matches Schedule B & PATSC PPT.",
                     )
                 )
 
@@ -336,7 +336,7 @@ def check_suite_4_structures(norm: NormalizedProjectData) -> list[ConsistencyObs
                 idx += 1
                 obs.append(
                     ConsistencyObservation(
-                        obs_id=f"S4-PRP-{idx:02d}",
+                        obs_id=f"{prefix}-PRP-{idx:02d}",
                         suite="Suite 4: Structure Reconciliation",
                         severity="Major",
                         title=f"Proposal type contradiction ({sa.proposal} vs {sb.proposal}) at Ch. {_fmt_ch(sa.design_chainage_m)}",
@@ -348,12 +348,12 @@ def check_suite_4_structures(norm: NormalizedProjectData) -> list[ConsistencyObs
                     )
                 )
 
-    for j, sb in enumerate(list_b):
+    for j, sb in enumerate(lb):
         if j not in used_b and sb.design_chainage_m is not None:
             idx += 1
             obs.append(
                 ConsistencyObservation(
-                    obs_id=f"S4-EXT-{idx:02d}",
+                    obs_id=f"{prefix}-EXT-{idx:02d}",
                     suite="Suite 4: Structure Reconciliation",
                     severity="Critical",
                     title=f"{sb.category} at Ch. {_fmt_ch(sb.design_chainage_m)} missing in {doc_a_name}",
@@ -363,6 +363,38 @@ def check_suite_4_structures(norm: NormalizedProjectData) -> list[ConsistencyObs
                     suggested_action="Add missing structure to Cost Estimate or remove from PATSC/Schedule.",
                 )
             )
+    return obs
+
+
+def check_suite_4_structures(norm: NormalizedProjectData) -> list[ConsistencyObservation]:
+    obs: list[ConsistencyObservation] = []
+    by_doc: dict[str, list] = defaultdict(list)
+    for st in norm.structures:
+        by_doc[st.source.doc_name].append(st)
+
+    if len(by_doc) < 2:
+        return obs
+
+    excel_doc = next((d for d in by_doc if d.lower().endswith((".xlsx", ".xlsm"))), None)
+    ppt_doc = next((d for d in by_doc if d.lower().endswith(".pptx")), None)
+    sched_b_doc = next((d for d in by_doc if "schedule b" in d.lower()), None)
+
+    if excel_doc and ppt_doc:
+        obs.extend(_compare_structure_pair("S4", excel_doc, by_doc[excel_doc], ppt_doc, by_doc[ppt_doc]))
+    if sched_b_doc and excel_doc:
+        obs.extend(
+            _compare_structure_pair(
+                "S4-SB",
+                sched_b_doc,
+                by_doc[sched_b_doc],
+                excel_doc,
+                by_doc[excel_doc],
+                exclude_cats={"Box/Slab Culvert", "Pipe Culvert", "FOB"},
+            )
+        )
+    if not (excel_doc and ppt_doc) and not (sched_b_doc and excel_doc):
+        doc_names = sorted(by_doc.keys())
+        obs.extend(_compare_structure_pair("S4", doc_names[0], by_doc[doc_names[0]], doc_names[1], by_doc[doc_names[1]]))
     return obs
 
 
@@ -499,4 +531,124 @@ def check_suite_6_cost_and_errors(norm: NormalizedProjectData) -> list[Consisten
                         suggested_action="Synchronize PATSC PPT Abstract of Civil Cost with the latest Cost Estimate RECAP (HAM) sheet.",
                     )
                 )
+
+    # 6C. RECAP (HAM) Sub-Estimate Sum vs Total Civil Cost
+    recap_lines = [
+        cl for cl in norm.cost_lines
+        if "recap (ham)" in str(cl.source.page_or_sheet).lower()
+    ]
+    sub_est_lines = [cl for cl in recap_lines if "sub estimate no." in cl.description.lower() and cl.amount_rs is not None]
+    tot_civil_line = next(
+        (cl for cl in recap_lines if re.search(r"^\s*total\s+civil\s+cost", cl.description, re.I) and cl.amount_rs is not None),
+        None,
+    )
+    if sub_est_lines and tot_civil_line is not None and tot_civil_line.amount_rs:
+        calc_sum = round(sum(cl.amount_rs or 0.0 for cl in sub_est_lines), 2)
+        decl_tot = round(tot_civil_line.amount_rs, 2)
+        if abs(calc_sum - decl_tot) > 5000.0:
+            obs.append(
+                ConsistencyObservation(
+                    obs_id="S6-SUM-RECAP",
+                    suite="Suite 6: Cost & Excel Integrity",
+                    severity="Critical",
+                    title="RECAP (HAM) Sub-Estimate sum does not match Total Civil Cost",
+                    description=(
+                        f"Sum of {len(sub_est_lines)} Sub Estimates in RECAP (HAM) is Rs. {calc_sum/1e7:.4f} Cr, "
+                        f"whereas declared Total Civil Cost is Rs. {decl_tot/1e7:.4f} Cr."
+                    ),
+                    evidence_a=SourceRef(
+                        doc_name=tot_civil_line.source.doc_name,
+                        page_or_sheet="RECAP (HAM)",
+                        raw_value=f"Sum of {len(sub_est_lines)} sub-estimates = Rs. {calc_sum:,.2f}",
+                    ),
+                    evidence_b=tot_civil_line.source,
+                    delta=f"Rs. {(calc_sum - decl_tot)/1e7:+.4f} Cr",
+                    suggested_action="Audit RECAP (HAM) summation range to ensure all sub-estimates are included cleanly.",
+                )
+            )
+
+    # 6D. Excel BOQ Row Arithmetic (Qty x Rate = Amount) & Duplicate Items inside Abs-* sheets
+    arith_idx = 0
+    dup_idx = 0
+    for doc_name, data in sorted(norm.docs.items()):
+        if not doc_name.lower().endswith((".xlsx", ".xlsm")):
+            continue
+        for tbl in data.get("tables", []):
+            sheet = str(tbl.get("page_or_sheet") or "")
+            headers = tbl.get("headers", [])
+            rows = tbl.get("rows", [])
+            hl = [h.lower().strip() for h in headers]
+            qty_i = next((i for i, h in enumerate(hl) if h == "quantity" or h.startswith("qty")), None)
+            rate_i = next((i for i, h in enumerate(hl) if h == "rate"), None)
+            amt_i = next((i for i, h in enumerate(hl) if h == "amount"), None)
+            desc_i = next((i for i, h in enumerate(hl) if "description" in h), None)
+            ref_i = next((i for i, h in enumerate(hl) if "reference" in h), None)
+            if qty_i is None or rate_i is None or amt_i is None or desc_i is None:
+                continue
+
+            seen_items: dict[tuple[str, str, float], tuple[int, str]] = {}
+            for r_idx, row in enumerate(rows, start=1):
+                if r_idx == 1 and row == ["1", "2", "3", "4", "5", "7", "8"][: len(row)]:
+                    continue
+                desc = row[desc_i].strip() if desc_i < len(row) else ""
+                if not desc or desc.lower().startswith("total"):
+                    continue
+                qty = parse_float(row[qty_i]) if qty_i < len(row) else None
+                rate = parse_float(row[rate_i]) if rate_i < len(row) else None
+                amt = parse_float(row[amt_i]) if amt_i < len(row) else None
+
+                if qty is not None and rate is not None and amt is not None and qty > 0 and rate > 0:
+                    expected = qty * rate
+                    tol = max(10.0, 0.005 * max(amt, expected))
+                    if abs(expected - amt) > tol and arith_idx < 10:
+                        arith_idx += 1
+                        obs.append(
+                            ConsistencyObservation(
+                                obs_id=f"S6-ARITH-{arith_idx:02d}",
+                                suite="Suite 6: Cost & Excel Integrity",
+                                severity="Critical",
+                                title=f"BOQ arithmetic mismatch (Qty x Rate != Amount) in '{sheet}'",
+                                description=(
+                                    f"Row {r_idx} ('{desc[:70]}'): Qty ({qty}) x Rate ({rate:,.2f}) = {expected:,.2f}, "
+                                    f"but Amount is {amt:,.2f}."
+                                ),
+                                evidence_a=SourceRef(
+                                    doc_name=doc_name,
+                                    page_or_sheet=sheet,
+                                    row_idx=r_idx,
+                                    raw_value=f"Qty={qty} x Rate={rate} = {expected:,.2f}",
+                                ),
+                                evidence_b=SourceRef(
+                                    doc_name=doc_name,
+                                    page_or_sheet=sheet,
+                                    row_idx=r_idx,
+                                    raw_value=f"Declared Amount = {amt:,.2f}",
+                                ),
+                                delta=f"Rs. {amt - expected:+,.2f}",
+                                suggested_action=f"Check unit conversion / formula in sheet '{sheet}' row {r_idx}.",
+                            )
+                        )
+
+                    ref_val = (row[ref_i].strip().lower() if ref_i is not None and ref_i < len(row) else "")
+                    norm_desc = re.sub(r"\s+", " ", desc.lower())[:90]
+                    dup_key = (ref_val, norm_desc, round(rate, 2))
+                    if dup_key in seen_items and dup_idx < 10:
+                        first_r, first_val = seen_items[dup_key]
+                        dup_idx += 1
+                        obs.append(
+                            ConsistencyObservation(
+                                obs_id=f"S6-DUP-{dup_idx:02d}",
+                                suite="Suite 6: Cost & Excel Integrity",
+                                severity="Major",
+                                title=f"Possible duplicate BOQ item in '{sheet}'",
+                                description=f"Identical item & rate (Rs. {rate:,.2f}) appears at row {first_r} and row {r_idx} in '{sheet}'.",
+                                evidence_a=SourceRef(doc_name=doc_name, page_or_sheet=sheet, row_idx=first_r, raw_value=first_val),
+                                evidence_b=SourceRef(doc_name=doc_name, page_or_sheet=sheet, row_idx=r_idx, raw_value=f"{desc[:80]} | Qty={qty} | Rate={rate}"),
+                                delta="Duplicate BOQ line",
+                                suggested_action=f"Verify rows {first_r} and {r_idx} in '{sheet}' are distinct locations/items rather than double-counted.",
+                            )
+                        )
+                    else:
+                        seen_items[dup_key] = (r_idx, f"{desc[:80]} | Qty={qty} | Rate={rate}")
+
     return obs

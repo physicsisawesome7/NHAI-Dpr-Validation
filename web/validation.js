@@ -78,12 +78,39 @@ function valRenderReportHtml(r) {
 
     ${r.dpr_audit ? (() => {
       const da = r.dpr_audit || {};
+      const comp = da.completeness_matrix || [];
       const rec = da.reconciliation || {};
       const recRows = (rec.rows || []).filter((x) => x.schedule !== undefined || x.vol1 !== null || x.vol2 !== null || x.excel !== null || x.ppt !== null);
       const rfList = da.rule_findings || [];
       const xa = da.excel_audit || null;
       const fmtVal = (v, u) => (v === null || v === undefined ? '<span class="muted">—</span>' : `<span class="mono">${esc(v)} ${u === "%" ? "%" : ""}</span>`);
+      const compPresent = comp.filter((c) => c.status === "PRESENT").length;
+      const compPartial = comp.filter((c) => c.status === "PARTIAL").length;
+      const compMissing = comp.filter((c) => c.status === "MISSING").length;
       return `
+        ${comp.length ? `
+        <div class="card">
+          <div class="row" style="margin-bottom:8px">
+            <h2 style="margin:0">DPR Submission Completeness Matrix (${comp.length} deliverables)</h2>
+            <span class="spacer"></span>
+            <span class="mono muted" style="font-size:11.5px">Present: ${compPresent} · Partial: ${compPartial} · Missing: ${compMissing}</span>
+          </div>
+          <div class="tablewrap" tabindex="0">
+            <table class="t val-table">
+              <thead><tr><th>Deliverable</th><th>Status</th><th>Matched Source / Notes</th><th>Reference</th></tr></thead>
+              <tbody>
+                ${comp.map((c) => `
+                  <tr>
+                    <td><b>${esc(c.deliverable)}</b></td>
+                    <td>${pill(c.status, c.status === "PRESENT" ? "ok" : (c.status === "PARTIAL" ? "warn" : "bad"))}</td>
+                    <td style="font-size:12px">${esc(c.note || "")}</td>
+                    <td class="mono muted" style="font-size:11px">${esc(c.standard_ref || "")}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>` : ""}
+
         ${recRows.length ? `
         <div class="card">
           <div class="row" style="margin-bottom:8px">
@@ -368,6 +395,7 @@ function valBindReportActions(col, report) {
 async function viewValidation() {
   const gen = S._renderGen;
   const dom = "highways";
+  if (!VAL.projectId && typeof brActiveProject === "function") VAL.projectId = brActiveProject();
   const projQ = VAL.projectId ? `?project=${encodeURIComponent(VAL.projectId)}` : "";
   const chkData = await api(`/api/validation/checklists${projQ}`);
   if (gen !== S._renderGen) return;
@@ -375,6 +403,7 @@ async function viewValidation() {
   if (!VAL.projectId || !(chkData.projects || []).includes(VAL.projectId)) {
     VAL.projectId = chkData.active_project || (chkData.projects || [])[0] || "";
   }
+  if (typeof brSetActiveProject === "function") brSetActiveProject(VAL.projectId);
   const histData = await api(`/api/validation/history?domain=${encodeURIComponent(dom)}&project=${encodeURIComponent(VAL.projectId)}&limit=10`).catch(() => ({ reports: [] }));
   if (gen !== S._renderGen) return;
   VAL.history[dom] = histData.reports || [];
@@ -649,9 +678,11 @@ async function viewValidation() {
   if (projSel) {
     projSel.onchange = async () => {
       VAL.projectId = projSel.value;
+      if (typeof brSetActiveProject === "function") brSetActiveProject(VAL.projectId);
       VAL.reports[dom] = null;
       VAL.severityFilter = "ALL";
       VAL.suiteFilter = "ALL";
+      refreshSideFoot();
       await viewValidation();
     };
   }
@@ -709,11 +740,15 @@ async function viewValidation() {
       const resp = await fetch("/api/validation/run", { method: "POST", headers, body: fd });
       const data = await resp.json();
       if (!resp.ok) throw new Error(data.detail || `HTTP ${resp.status}`);
-      if (data.project_id) VAL.projectId = data.project_id;
+      if (data.project_id) {
+        VAL.projectId = data.project_id;
+        if (typeof brSetActiveProject === "function") brSetActiveProject(data.project_id);
+      }
       VAL.files = [];
       VAL.reports[dom] = data;
       VAL.severityFilter = "ALL";
       VAL.suiteFilter = "ALL";
+      refreshSideFoot();
       await viewValidation();
       toast(`Validation complete: ${data.overall_verdict}${data.compliance_score !== null ? ` (${data.compliance_score}%)` : ""}`);
     } catch (err) {

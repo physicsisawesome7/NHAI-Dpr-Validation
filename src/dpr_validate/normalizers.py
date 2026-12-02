@@ -110,6 +110,8 @@ class NormalizedProjectData:
         self.tcs_summaries: list[CanonicalInterval] = []
         self.excel_errors: list[dict[str, Any]] = []
         self.declared_totals: list[dict[str, Any]] = []
+        self.underpass_clearances: list[dict[str, Any]] = []
+        self.pavement_crusts: list[dict[str, Any]] = []
         self._load_all()
 
     def _load_all(self) -> None:
@@ -129,8 +131,12 @@ class NormalizedProjectData:
                 self._normalize_schedule_d(data)
             elif doc_type == "schedule_a" or "schedule a" in doc_name.lower():
                 self._normalize_schedule_a(data)
+            elif doc_type == "schedule_b" or "schedule b" in doc_name.lower():
+                self._normalize_schedule_b(data)
             elif doc_type == "tcs_drawing" or "tcs" in doc_name.lower():
                 self._normalize_tcs_drawing(data)
+            elif "plan & profile" in doc_name.lower() or "plan and profile" in doc_name.lower():
+                self._normalize_plan_profile(data)
 
     def _normalize_cost_estimate(self, data: dict[str, Any]) -> None:
         doc_name = data["doc_name"]
@@ -540,3 +546,236 @@ class NormalizedProjectData:
                     ),
                 )
             )
+
+        # Also normalize tabular TCS Schedule PDFs (e.g. TCS Schedule NH-753B)
+        tcs_totals: dict[str, float] = {}
+        tcs_pages: dict[str, Any] = {}
+        for tbl in data.get("tables", []):
+            headers = tbl.get("headers", [])
+            rows = tbl.get("rows", [])
+            all_rows = [headers, *rows] if headers and re.fullmatch(r"\d+", headers[0].strip()) else rows
+            pno = tbl.get("page_or_sheet", "")
+            tid = tbl.get("table_id")
+            for r_idx, row in enumerate(all_rows, start=1):
+                if len(row) < 5:
+                    continue
+                f_m = parse_chainage_val(_get(row, 1))
+                t_m = parse_chainage_val(_get(row, 2))
+                ln = parse_float(_get(row, 3))
+                tcs_id = re.sub(r"\s+", "", _get(row, 4).upper())
+                if not tcs_id.startswith("TCS") or ln is None:
+                    continue
+                tcs_totals[tcs_id] = tcs_totals.get(tcs_id, 0.0) + ln
+                tcs_pages.setdefault(tcs_id, pno)
+                self.intervals.append(
+                    CanonicalInterval(
+                        kind="tcs",
+                        label=tcs_id,
+                        from_m=f_m,
+                        to_m=t_m,
+                        declared_length_m=ln,
+                        source=SourceRef(
+                            doc_name=doc_name,
+                            page_or_sheet=pno,
+                            table_id=tid,
+                            row_idx=r_idx,
+                            raw_value=f"{tcs_id}: {_get(row,1)} to {_get(row,2)} ({ln} m)",
+                        ),
+                    )
+                )
+        for tcs_id, tot_len in sorted(tcs_totals.items()):
+            self.tcs_summaries.append(
+                CanonicalInterval(
+                    kind="tcs_summary",
+                    label=tcs_id,
+                    declared_length_m=round(tot_len, 2),
+                    source=SourceRef(
+                        doc_name=doc_name,
+                        page_or_sheet=tcs_pages[tcs_id],
+                        raw_value=f"{tcs_id} Schedule total = {round(tot_len, 2)} m",
+                    ),
+                )
+            )
+
+    def _normalize_schedule_b(self, data: dict[str, Any]) -> None:
+        doc_name = data["doc_name"]
+        tcs_totals: dict[str, float] = {}
+        tcs_pages: dict[str, Any] = {}
+        seen_struct: set[tuple[str, int, str]] = set()
+
+        for tbl in data.get("tables", []):
+            sec = str(tbl.get("section_path") or "")
+            sec_low = sec.lower()
+            pno = tbl.get("page_or_sheet", "")
+            tid = tbl.get("table_id")
+            headers = tbl.get("headers", [])
+            rows = tbl.get("rows", [])
+            all_rows = [headers, *rows] if headers and re.fullmatch(r"\d+", headers[0].strip()) else rows
+
+            # 1. Underpass Clearances (2.6)
+            if "2.6" in sec or "clearance at underpasses" in sec_low:
+                for row in rows:
+                    if len(row) >= 3:
+                        v_clr = parse_float(_get(row, 1))
+                        h_clr = parse_float(_get(row, 2))
+                        if v_clr is not None:
+                            self.underpass_clearances.append(
+                                {
+                                    "category": normalize_structure_category(_get(row, 0)),
+                                    "vertical_m": v_clr,
+                                    "horizontal_m": h_clr,
+                                    "doc_name": doc_name,
+                                    "page": pno,
+                                    "raw": " | ".join(row),
+                                }
+                            )
+
+            # 2. Pavement Crust Composition (5.3.1 / 5.3.3)
+            elif "pavement composition" in " ".join(headers).lower() or "5.3." in sec:
+                for row in rows:
+                    if len(row) >= 2:
+                        thk = parse_float(_get(row, 1))
+                        if thk is not None:
+                            self.pavement_crusts.append(
+                                {
+                                    "section": sec,
+                                    "layer": _get(row, 0),
+                                    "thickness_mm": thk,
+                                    "doc_name": doc_name,
+                                    "page": pno,
+                                }
+                            )
+
+            # 3. TCS Schedule inside Schedule B (2.10)
+            elif "2.10" in sec or "typical cross section" in sec_low:
+                for r_idx, row in enumerate(all_rows, start=1):
+                    if len(row) < 5:
+                        continue
+                    f_m = parse_chainage_val(_get(row, 1))
+                    t_m = parse_chainage_val(_get(row, 2))
+                    ln = parse_float(_get(row, 3))
+                    tcs_id = re.sub(r"\s+", "", _get(row, 4).upper())
+                    if not tcs_id.startswith("TCS") or ln is None:
+                        continue
+                    tcs_totals[tcs_id] = tcs_totals.get(tcs_id, 0.0) + ln
+                    tcs_pages.setdefault(tcs_id, pno)
+                    self.intervals.append(
+                        CanonicalInterval(
+                            kind="tcs",
+                            label=tcs_id,
+                            from_m=f_m,
+                            to_m=t_m,
+                            declared_length_m=ln,
+                            source=SourceRef(
+                                doc_name=doc_name,
+                                page_or_sheet=pno,
+                                table_id=tid,
+                                row_idx=r_idx,
+                                raw_value=f"{tcs_id}: {_get(row,1)} to {_get(row,2)} ({ln} m)",
+                            ),
+                        )
+                    )
+
+            # 4. Structures Inventory (VUP, LVUP, SVUP, PUP, Flyover, Major/Minor Bridge, Culverts)
+            elif any(k in sec_low for k in ["2.9.2", "2.9.3", "2.9.4", "2.9.5", "2.9.8", "major bridge", "minor bridge", "culvert"]):
+                cat_hint = sec
+                ch_i = _col_idx(headers, r"design chainage|chainage")
+                if ch_i is None:
+                    ch_i = 1
+                sp_i = _col_idx(headers, r"span arrangement|clear span|span length")
+                vclr_i = _col_idx(headers, r"vertical clearance")
+                nos_i = _col_idx(headers, r"\bnos\.?\b")
+                slen_i = _col_idx(headers, r"span \(m\)|span length \(m\)")
+
+                for r_idx, row in enumerate(all_rows, start=1):
+                    if not row or _get(row, 0).lower() in {"nil", "sr. no.", "sr. no"}:
+                        continue
+                    ch_m = parse_chainage_val(_get(row, ch_i))
+                    if ch_m is None:
+                        continue
+                    span_str = ""
+                    if nos_i is not None and slen_i is not None and _get(row, nos_i) and _get(row, slen_i):
+                        span_str = f"{_get(row, nos_i)} x {_get(row, slen_i)}"
+                    elif sp_i is not None:
+                        span_str = _get(row, sp_i)
+                    else:
+                        # Fallback: find a cell matching NxM span pattern
+                        for cell in row:
+                            if _SPAN_PART_RE.search(cell):
+                                span_str = cell.strip()
+                                break
+                    cat = normalize_structure_category(cat_hint, " ".join(row))
+                    if cat in {"Other", "VOP"}:
+                        continue
+                    key = (cat, ch_m, span_str)
+                    if key in seen_struct:
+                        continue
+                    seen_struct.add(key)
+                    _, total_len = parse_span_expr(span_str)
+                    v_clr = parse_float(_get(row, vclr_i))
+                    self.structures.append(
+                        CanonicalStructure(
+                            category=cat,
+                            design_chainage_m=ch_m,
+                            span_raw=span_str,
+                            total_length_m=total_len,
+                            extra={"vertical_clearance_m": v_clr, "section": sec},
+                            source=SourceRef(
+                                doc_name=doc_name,
+                                page_or_sheet=pno,
+                                table_id=tid,
+                                row_idx=r_idx,
+                                chainage=_get(row, ch_i),
+                                raw_value=" | ".join(c for c in row if c),
+                            ),
+                        )
+                    )
+
+        for tcs_id, tot_len in sorted(tcs_totals.items()):
+            self.tcs_summaries.append(
+                CanonicalInterval(
+                    kind="tcs_summary",
+                    label=tcs_id,
+                    declared_length_m=round(tot_len, 2),
+                    source=SourceRef(
+                        doc_name=doc_name,
+                        page_or_sheet=tcs_pages[tcs_id],
+                        raw_value=f"{tcs_id} Schedule B total = {round(tot_len, 2)} m",
+                    ),
+                )
+            )
+
+    def _normalize_plan_profile(self, data: dict[str, Any]) -> None:
+        doc_name = data["doc_name"]
+        seen: set[tuple[str, int]] = set()
+        for ch in data.get("chunks", []):
+            callouts = ch.get("metadata", {}).get("callouts") or []
+            pno = ch.get("page_or_sheet", "")
+            for idx, co in enumerate(callouts, start=1):
+                ch_m = parse_chainage_val(co)
+                if ch_m is None:
+                    continue
+                cat = normalize_structure_category(co)
+                if cat == "Other" or "hpc" in co.lower():
+                    if "hpc" in co.lower():
+                        cat = "Pipe Culvert"
+                    else:
+                        continue
+                if (cat, ch_m) in seen:
+                    continue
+                seen.add((cat, ch_m))
+                _, total_len = parse_span_expr(co)
+                self.structures.append(
+                    CanonicalStructure(
+                        category=cat,
+                        design_chainage_m=ch_m,
+                        span_raw=co,
+                        total_length_m=total_len,
+                        source=SourceRef(
+                            doc_name=doc_name,
+                            page_or_sheet=pno,
+                            row_idx=idx,
+                            raw_value=co,
+                        ),
+                    )
+                )

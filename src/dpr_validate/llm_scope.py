@@ -66,26 +66,29 @@ def check_semantic_scope_with_ai(
 
     base_url = os.environ.get("OPENCODE_BASE_URL", DEFAULT_BASE_URL).rstrip("/")
     model = os.environ.get("OPENCODE_TEXT_MODEL", DEFAULT_TEXT_MODEL).strip()
-    resp = httpx.post(
-        f"{base_url}/chat/completions",
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "x-opencode-session": f"nhai-consistency-{project_id}",
-        },
-        json={
-            "model": model,
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0.0,
-            "max_tokens": 2500,
-            "reasoning_effort": "low",
-            "response_format": {"type": "json_object"},
-        },
-        timeout=60.0,
-    )
-    resp.raise_for_status()
-    content = resp.json()["choices"][0]["message"].get("content", "") or "{}"
-    m = re.search(r"\{.*\}", content, re.DOTALL)
-    parsed = json.loads(m.group(0) if m else content)
+    try:
+        resp = httpx.post(
+            f"{base_url}/chat/completions",
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "x-opencode-session": f"nhai-consistency-{project_id}",
+            },
+            json={
+                "model": model,
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0.0,
+                "max_tokens": 2500,
+                "reasoning_effort": "low",
+                "response_format": {"type": "json_object"},
+            },
+            timeout=60.0,
+        )
+        resp.raise_for_status()
+        content = resp.json()["choices"][0]["message"].get("content", "") or "{}"
+        m = re.search(r"\{.*\}", content, re.DOTALL)
+        parsed = json.loads(m.group(0) if m else content)
+    except Exception:
+        return []
 
     obs: list[ConsistencyObservation] = []
     for idx, item in enumerate(parsed.get("contradictions", []), start=1):

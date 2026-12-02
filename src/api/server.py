@@ -21,6 +21,7 @@ from src.dpr_ingest.ingest import ingest_file
 from src.dpr_ingest.project_store import ProjectWorkspace, slugify_project_id
 from src.dpr_ingest.qdrant_store import ProjectQdrantStore
 from src.dpr_validate.checks import _match_sub_estimate_key
+from src.dpr_validate.kb_client import StandardsKBClient
 from src.dpr_validate.normalizers import NormalizedProjectData
 from src.dpr_validate.run_consistency import run_consistency
 
@@ -35,6 +36,7 @@ app = FastAPI(title="NHAI DPR Validation UI", version="1.1.0")
 app.mount("/static", StaticFiles(directory=str(WEB_DIR)), name="static")
 
 _VALIDATION_HISTORY: dict[str, list[dict[str, Any]]] = defaultdict(list)
+_INGEST_JOBS: dict[str, dict[str, Any]] = {}
 
 
 def _list_projects() -> list[str]:
@@ -151,17 +153,28 @@ def _build_dynamic_reconciliation(
     for t in norm.tcs_summaries:
         if t.declared_length_m is None:
             continue
-        src = "excel" if t.source.doc_name.lower().endswith((".xlsx", ".xlsm")) else "curve_tcs"
+        dn_low = t.source.doc_name.lower()
+        if dn_low.endswith((".xlsx", ".xlsm")):
+            src = "excel"
+        elif "schedule" in dn_low and "tcs" not in dn_low:
+            src = "schedule"
+        else:
+            src = "curve_tcs"
         tcs_by_label[t.label][src] = t.declared_length_m
     for lbl, vals in sorted(tcs_by_label.items()):
         ex = vals.get("excel")
         ct = vals.get("curve_tcs")
-        status = "MATCH" if (ex is not None and ct is not None and abs(ex - ct) <= 1.0) else ("MISMATCH" if (ex is not None and ct is not None) else "SINGLE_SOURCE")
+        sc = vals.get("schedule")
+        present = [v for v in (sc, ct, ex) if v is not None]
+        status = (
+            "MATCH" if len(present) >= 2 and max(present) - min(present) <= 1.0
+            else ("MISMATCH" if len(present) >= 2 else "SINGLE_SOURCE")
+        )
         rec_rows.append(
             {
                 "label": f"{lbl} Length",
                 "unit": "m",
-                "schedule": None,
+                "schedule": sc,
                 "curve_tcs": ct,
                 "excel": ex,
                 "ppt": None,
@@ -178,15 +191,16 @@ def _build_dynamic_reconciliation(
         for cat in all_cats:
             ex_val = next((cnt[cat] for dn, cnt in str_by_doc.items() if dn.lower().endswith((".xlsx", ".xlsm"))), None)
             pp_val = next((cnt[cat] for dn, cnt in str_by_doc.items() if dn.lower().endswith(".pptx")), None)
-            sc_val = next((cnt[cat] for dn, cnt in str_by_doc.items() if dn.lower().endswith(".pdf")), None)
-            present = [v for v in (ex_val, pp_val, sc_val) if v is not None]
+            sc_val = next((cnt[cat] for dn, cnt in str_by_doc.items() if "schedule b" in dn.lower()), None)
+            cad_val = next((cnt[cat] for dn, cnt in str_by_doc.items() if "plan" in dn.lower() and dn.lower().endswith(".pdf")), None)
+            present = [v for v in (sc_val, ex_val, pp_val) if v is not None]
             status = "MATCH" if len(set(present)) <= 1 and len(present) >= 2 else ("MISMATCH" if len(present) >= 2 else "SINGLE_SOURCE")
             rec_rows.append(
                 {
                     "label": f"Structure Count — {cat}",
                     "unit": "Nos",
                     "schedule": sc_val,
-                    "curve_tcs": None,
+                    "curve_tcs": cad_val,
                     "excel": ex_val,
                     "ppt": pp_val,
                     "status": status,
@@ -316,6 +330,7 @@ def _consistency_to_validation_report(project_id: str) -> dict[str, Any]:
             "parameters": [{"name": "Project ID", "values": project_id}, *dyn_params],
         },
         "dpr_audit": {
+            "completeness_matrix": rep.get("completeness_matrix", []),
             "reconciliation": {"status": "MISMATCH" if any(r["status"] == "MISMATCH" for r in rec_rows) else "MATCH", "rows": rec_rows},
             "rule_findings": findings[:8],
             "excel_audit": excel_audit,
@@ -391,13 +406,16 @@ def stats(project: str | None = None) -> dict[str, Any]:
     proj = _active_project(project)
     books = _load_manifest_books(proj)
     chunks = _qdrant_count(proj)
+    kb_h = StandardsKBClient().health()
     return {
+        "project_id": proj,
         "documents_visible": len(books),
         "documents_total": len(books),
         "chunks_indexed": chunks,
+        "kb_points": kb_h.get("points_count", 0),
         "models": {
             "embedder": "BAAI/bge-small-en-v1.5 + Qdrant/bm25",
-            "vector_backend": f"Qdrant Local ({proj})",
+            "vector_backend": f"Qdrant Local ({proj}) + KB ({kb_h.get('points_count', 0)})",
             "routes": {"chat": os.environ.get("OPENCODE_VISION_MODEL", "deepseek-v4.1-flash") + " @ opencode.ai"},
         },
         "domains": {"highways": {"enabled": True, "books_indexed": len(books), "chunks_indexed": chunks}},
@@ -453,8 +471,9 @@ def bridge_health(domain: str = "highways", project: str | None = None) -> dict[
 @app.get("/api/bridge/books")
 def bridge_books(domain: str = "highways", project: str | None = None) -> dict[str, Any]:
     proj = _active_project(project)
+    projs = _list_projects() or [proj]
     books = _load_manifest_books(proj)
-    return {"project_id": proj, "books": books, "sections": None}
+    return {"project_id": proj, "projects": projs, "books": books, "sections": None}
 
 
 @app.get("/api/bridge/books/{book_slug}")
@@ -484,61 +503,84 @@ def bridge_book_detail(book_slug: str, domain: str = "highways", project: str | 
 @app.post("/api/bridge/chat")
 async def bridge_chat(
     query: str = Form(""),
+    question: str = Form(""),
     domain: str = Form("highways"),
     book_slugs: str = Form(""),
     project: str = Form(""),
 ) -> dict[str, Any]:
-    q = query.strip()
+    t0 = time.time()
+    q = (query or question).strip()
     if not q:
-        raise HTTPException(status_code=400, detail="Query is required")
+        raise HTTPException(status_code=400, detail="Question is required")
     proj = _active_project(project or None)
     books = _load_manifest_books(proj)
     doc_name = None
-    if book_slugs:
+    only_standards = book_slugs == "__standards__"
+    if book_slugs and not only_standards:
         found = next((b for b in books if b["book_slug"] == book_slugs), None)
         if found:
             doc_name = found["book_title"]
 
-    ws = ProjectWorkspace(proj, base_dir=PROJECTS_DIR)
-    store = ProjectQdrantStore(ws)
-    try:
-        hits = store.search(query=q, top_k=5, doc_name=doc_name)
-    finally:
-        store.close()
+    passages: list[dict[str, Any]] = []
+    if not only_standards and (PROJECTS_DIR / proj).exists():
+        ws = ProjectWorkspace(proj, base_dir=PROJECTS_DIR)
+        store = ProjectQdrantStore(ws)
+        try:
+            hits = store.search(query=q, top_k=5 if doc_name else 4, doc_name=doc_name)
+        finally:
+            store.close()
+        for h in hits:
+            passages.append(
+                {
+                    "n": len(passages) + 1,
+                    "book_slug": re.sub(r"[^A-Za-z0-9._-]+", "_", Path(h.get("doc_name", "")).stem),
+                    "book_title": h.get("doc_name", ""),
+                    "page_number": h.get("page_or_sheet", ""),
+                    "item_type": h.get("chunk_type", "text"),
+                    "item_key": h.get("section_path", ""),
+                    "dense_score": round(float(h.get("score", 0.0)), 4),
+                    "collection_name": f"hwy_{proj}",
+                    "point_id": h.get("chunk_id", ""),
+                    "text": h.get("text", ""),
+                }
+            )
 
-    passages = []
-    for idx, h in enumerate(hits, start=1):
-        passages.append(
-            {
-                "n": idx,
-                "book_slug": re.sub(r"[^A-Za-z0-9._-]+", "_", Path(h.get("doc_name", "")).stem),
-                "book_title": h.get("doc_name", ""),
-                "page_number": h.get("page_or_sheet", ""),
-                "item_type": h.get("chunk_type", "text"),
-                "item_key": h.get("section_path", ""),
-                "dense_score": round(float(h.get("score", 0.0)), 4),
-                "collection_name": f"hwy_{proj}",
-                "point_id": h.get("chunk_id", ""),
-                "text": h.get("text", ""),
-            }
-        )
+    if not doc_name:
+        kb = StandardsKBClient()
+        kb_hits = kb.search(query=q, top_k=5 if only_standards else 3)
+        for kh in kb_hits:
+            passages.append(
+                {
+                    "n": len(passages) + 1,
+                    "book_slug": re.sub(r"[^A-Za-z0-9._-]+", "_", str(kh.get("document", "std"))),
+                    "book_title": f"[Standards KB] {kh.get('document', '')}",
+                    "page_number": kh.get("pdf_page", ""),
+                    "item_type": kh.get("kind", "clause"),
+                    "item_key": kh.get("source_path", ""),
+                    "dense_score": round(float(kh.get("score", 0.0)), 4),
+                    "collection_name": kb.collection_name,
+                    "point_id": kh.get("point_id", ""),
+                    "text": kh.get("text", ""),
+                }
+            )
 
-    answer = "No matching records found in the indexed project documents."
+    answer = "No matching records found in the project documents or Standards Knowledge Base."
     api_key = os.environ.get("OPENCODE_API_KEY", "").strip()
+    model_name = os.environ.get("OPENCODE_TEXT_MODEL", "deepseek-v4.1-flash")
     if passages and api_key:
-        ctx = "\n\n".join(f"[{p['n']}] ({p['book_title']} | {p['page_number']}):\n{p['text'][:900]}" for p in passages)
+        ctx = "\n\n".join(f"[{p['n']}] ({p['book_title']} | p.{p['page_number']}):\n{p['text'][:850]}" for p in passages)
         try:
             r = httpx.post(
                 os.environ.get("OPENCODE_BASE_URL", "https://opencode.ai/zen/go/v1").rstrip("/") + "/chat/completions",
                 headers={"Authorization": f"Bearer {api_key}", "x-opencode-session": f"nhai-ask-{proj}"},
                 json={
-                    "model": os.environ.get("OPENCODE_VISION_MODEL", "deepseek-v4.1-flash"),
+                    "model": model_name,
                     "messages": [
                         {
                             "role": "user",
                             "content": (
-                                "Answer strictly using ONLY the numbered DPR passages below. "
-                                "Cite sources inline like [1], [2]. Do not invent facts.\n\n"
+                                "Answer strictly using ONLY the numbered Project DPR and Standards KB passages below. "
+                                "Cite sources inline like [1], [2]. Distinguish project DPR data from IRC/MoRTH standards. Do not invent facts.\n\n"
                                 f"Question: {q}\n\nPassages:\n{ctx}"
                             ),
                         }
@@ -552,23 +594,45 @@ async def bridge_chat(
             if r.status_code == 200:
                 answer = r.json()["choices"][0]["message"].get("content") or answer
         except Exception:
-            answer = f"Top grounded matches from {proj}:\n\n" + "\n".join(
-                f"[{p['n']}] {p['book_title']} ({p['page_number']}): {p['text'][:220]}..." for p in passages[:3]
+            answer = f"Top grounded matches from {proj} & Standards KB:\n\n" + "\n".join(
+                f"[{p['n']}] {p['book_title']} (p.{p['page_number']}): {p['text'][:220]}..." for p in passages[:4]
             )
     elif passages:
-        answer = "\n\n".join(f"[{p['n']}] {p['book_title']} ({p['page_number']}): {p['text'][:250]}" for p in passages[:3])
+        answer = "\n\n".join(f"[{p['n']}] {p['book_title']} (p.{p['page_number']}): {p['text'][:250]}" for p in passages[:4])
 
+    total_ms = round((time.time() - t0) * 1000)
     return {
+        "trace_id": f"ask-{proj}-{int(time.time())}",
+        "project_id": proj,
         "answer": answer,
         "abstained": len(passages) == 0,
         "passages": passages,
-        "route": "qdrant_hybrid+opencode",
+        "route": "dual_qdrant+opencode",
+        "embed_model": "BAAI/bge-small-en-v1.5 + BM25 + KB MatchText",
+        "model": model_name,
+        "timings_ms": {"total": total_ms},
+        "retrieval": {
+            "retrieval_mode": "hybrid_project+standards_kb",
+            "searched_collections": 2 if not doc_name else 1,
+            "seed_hits": len(passages),
+            "kg_expanded_hits": 0,
+            "max_dense_score": max((p["dense_score"] for p in passages), default=0.0),
+            "dense_threshold": 0.0,
+        },
     }
 
 
 @app.get("/api/bridge/ingest/pending")
-def bridge_pending(domain: str = "highways", refresh: bool = False) -> dict[str, Any]:
-    return {"pending": []}
+def bridge_pending(domain: str = "highways", project: str | None = None, refresh: bool = False) -> dict[str, Any]:
+    proj = _active_project(project)
+    kb_h = StandardsKBClient().health()
+    return {
+        "project_id": proj,
+        "qdrant_online": True,
+        "qdrant_url": f"local:{PROJECTS_DIR / proj / 'qdrant_db'} | KB:{kb_h.get('collection')} ({kb_h.get('points_count', 0)} pts)",
+        "kb_health": kb_h,
+        "pending": [],
+    }
 
 
 @app.post("/api/bridge/ingest/upload")
@@ -576,14 +640,17 @@ async def bridge_upload(
     files: list[UploadFile] = File(...),
     domain: str = Form("highways"),
     book_title: str = Form(""),
-    project_id: str = Form(DEFAULT_PROJECT),
+    project_id: str = Form(""),
 ) -> dict[str, Any]:
-    proj = slugify_project_id(project_id) if project_id.strip() else DEFAULT_PROJECT
+    proj = slugify_project_id(project_id.strip()) if project_id.strip() else _active_project(None)
     up_dir = PROJECTS_DIR / proj / "uploads"
     up_dir.mkdir(parents=True, exist_ok=True)
     results = []
+    names = []
     for uf in files:
-        dest = up_dir / (uf.filename or "upload.pdf")
+        fname = uf.filename or "upload.pdf"
+        names.append(fname)
+        dest = up_dir / fname
         dest.write_bytes(await uf.read())
         res = ingest_file(project_id=proj, file_path=dest, base_dir=PROJECTS_DIR)
         results.append(
@@ -594,7 +661,60 @@ async def bridge_upload(
                 "qdrant_url": str(res["qdrant_dir"]),
             }
         )
-    return {"job_id": f"job-{int(time.time())}", "status": "done", "results": results}
+    # Refresh consistency & Suite 7 report after ingesting new project documents
+    run_consistency(proj, base_dir=PROJECTS_DIR, use_ai=bool(os.environ.get("OPENCODE_API_KEY")))
+    _VALIDATION_HISTORY[proj].clear()
+    job_id = f"job-{proj}-{int(time.time())}"
+    job = {
+        "job_id": job_id,
+        "project_id": proj,
+        "status": "done",
+        "stage": "indexed & validated",
+        "progress_current": len(results),
+        "progress_total": max(1, len(results)),
+        "filenames": names,
+        "results": results,
+    }
+    _INGEST_JOBS[job_id] = job
+    return job
+
+
+@app.get("/api/bridge/ingest/jobs/{job_id}")
+def bridge_ingest_job(job_id: str, domain: str = "highways") -> dict[str, Any]:
+    if job_id in _INGEST_JOBS:
+        return _INGEST_JOBS[job_id]
+    raise HTTPException(status_code=404, detail="Ingest job not found")
+
+
+@app.delete("/api/bridge/ingest/books/{book_slug}")
+def bridge_delete_book(book_slug: str, domain: str = "highways", project: str | None = None) -> dict[str, Any]:
+    proj = _active_project(project)
+    ws = ProjectWorkspace(proj, base_dir=PROJECTS_DIR)
+    manifest = ws.load_manifest()
+    target_name = None
+    for doc_name in list(manifest.files.keys()):
+        slug = re.sub(r"[^A-Za-z0-9._-]+", "_", Path(doc_name).stem)
+        if slug == book_slug:
+            target_name = doc_name
+            break
+    if not target_name:
+        raise HTTPException(status_code=404, detail=f"Document '{book_slug}' not found in {proj}")
+
+    entry = manifest.files.pop(target_name)
+    ws.save_manifest(manifest)
+    ext_p = Path(entry.extracted_json)
+    if not ext_p.is_absolute():
+        ext_p = ROOT_DIR / ext_p
+    if ext_p.exists():
+        ext_p.unlink()
+
+    store = ProjectQdrantStore(ws)
+    try:
+        store.delete_document(target_name)
+    finally:
+        store.close()
+    _VALIDATION_HISTORY[proj].clear()
+    return {"ok": True, "project_id": proj, "deleted": target_name}
 
 
 @app.get("/api/validation/checklists")
@@ -609,6 +729,8 @@ def validation_checklists(project: str | None = None) -> dict[str, Any]:
         {"criterion": "Bridge / VUP / Culvert Counts, Spans & Chainages", "standard_ref": "Schedule B / Cost Estimate / PATSC PPT", "severity_on_fail": "critical"},
         {"criterion": "Reduced-Speed Alignment vs Schedule-D Deviations", "standard_ref": "Curve Reports (HCR) / Schedule D Annex-II", "severity_on_fail": "critical"},
         {"criterion": "Cost Estimate RECAP vs PATSC Abstract & Formula Integrity", "standard_ref": "Cost Estimate / PATSC PPT", "severity_on_fail": "major"},
+        {"criterion": "IRC / MoRTH / NHAI Standards & Circular Compliance", "standard_ref": "Standards KB (nh753b_reference_docling_v1)", "severity_on_fail": "major"},
+        {"criterion": "Mandatory DPR Submission Completeness & BOQ Arithmetic", "standard_ref": "NHAI DPR RFP / Cost Estimate Abs-*", "severity_on_fail": "critical"},
     ]
     return {
         "projects": projs,

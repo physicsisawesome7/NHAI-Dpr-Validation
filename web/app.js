@@ -197,7 +197,9 @@ function initSidebarLayout() {
 }
 
 function refreshSideFoot() {
-  return api("/api/stats").then((s) => {
+  const proj = typeof brActiveProject === "function" ? brActiveProject() : "";
+  const q = proj ? `?project=${encodeURIComponent(proj)}` : "";
+  return api(`/api/stats${q}`).then((s) => {
     const domStats = s.domains?.highways || s.bridge_kb;
     if (s.domains?.highways && $("#domCountHighways")) $("#domCountHighways").textContent = `${s.domains.highways.books_indexed ?? 0} docs`;
     const chatInfo = fmtRouteLabel(s.models?.routes?.chat);

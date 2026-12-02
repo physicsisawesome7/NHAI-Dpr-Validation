@@ -12,9 +12,11 @@ from .checks import (
     check_suite_5_speed_deviations,
     check_suite_6_cost_and_errors,
 )
+from .completeness import check_suite_8_completeness
 from .llm_scope import check_semantic_scope_with_ai
 from .models import ConsistencyObservation, ConsistencyReport
 from .normalizers import NormalizedProjectData
+from .standards_check import check_suite_7_standards
 
 
 def _render_markdown(report: ConsistencyReport) -> str:
@@ -68,6 +70,9 @@ def run_consistency(
     observations.extend(check_suite_4_structures(norm))
     observations.extend(check_suite_5_speed_deviations(norm))
     observations.extend(check_suite_6_cost_and_errors(norm))
+    observations.extend(check_suite_7_standards(project_id, norm, use_ai=use_ai))
+    completeness_matrix, comp_obs = check_suite_8_completeness(norm)
+    observations.extend(comp_obs)
 
     sev_counts = dict(Counter(o.severity for o in observations))
     suite_counts = dict(Counter(o.suite for o in observations))
@@ -77,6 +82,7 @@ def run_consistency(
         documents_checked=sorted(norm.docs.keys()),
         severity_counts=sev_counts,
         suite_counts=suite_counts,
+        completeness_matrix=completeness_matrix,
         observations=observations,
     )
 

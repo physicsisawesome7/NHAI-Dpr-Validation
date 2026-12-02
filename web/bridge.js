@@ -5,6 +5,8 @@
 const BR = {
   enabled: false,
   askMode: "bridge", // "bridge" | "tenant"
+  projectId: "",
+  projects: [],
   inFlight: false,
   pendingImg: null,
   pendingImgUrl: null,
@@ -14,6 +16,19 @@ const BR = {
     highways: { health: null, books: [], sections: null, dprFolders: [], counts: null, scopeTier: "all", bookSlug: "", turns: [], sel: null },
   },
 };
+
+function brActiveProject() {
+  if (typeof VAL !== "undefined" && VAL.projectId) return VAL.projectId;
+  if (BR.projectId) return BR.projectId;
+  try { return localStorage.getItem("nhai.project") || ""; } catch (_) { return ""; }
+}
+
+function brSetActiveProject(proj) {
+  const p = String(proj || "").trim();
+  BR.projectId = p;
+  if (typeof VAL !== "undefined") VAL.projectId = p;
+  try { if (p) localStorage.setItem("nhai.project", p); } catch (_) {}
+}
 
 function brDomain() {
   return "highways";
@@ -68,11 +83,14 @@ function brFmtBytes(bytes) {
 async function brRefreshCatalog(fetchHealth = false, dom = brDomain()) {
   if (!BR.enabled) return;
   try {
-    const q = `domain=${encodeURIComponent(dom)}`;
+    const activeProj = brActiveProject();
+    const q = `domain=${encodeURIComponent(dom)}${activeProj ? `&project=${encodeURIComponent(activeProj)}` : ""}`;
     const reqs = [api(`/api/bridge/books?${q}`)];
     if (fetchHealth) reqs.push(fetch(`/api/bridge/health?${q}`).then((r) => r.json()).catch(() => null));
     const [bData, hData] = await Promise.all(reqs);
     const st = brDom(dom);
+    if (bData?.project_id) brSetActiveProject(bData.project_id);
+    if (Array.isArray(bData?.projects)) BR.projects = bData.projects;
     st.books = bData?.books || [];
     st.sections = bData?.sections || null;
     st.dprFolders = bData?.dpr_folders || [];
@@ -221,12 +239,17 @@ async function renderBridgeAskPane(container) {
         </div>` : ""}
       <div class="card br-scope-bar">
         <div class="row" style="gap:8px;flex-wrap:wrap">
+          <label for="brAskProjSel" class="eyebrow" style="margin:0">Project</label>
+          <select id="brAskProjSel" style="min-width:130px">
+            ${(BR.projects.length ? BR.projects : [brActiveProject() || "NH-753B"]).map((p) => `<option value="${esc(p)}" ${p === brActiveProject() ? "selected" : ""}>${esc(p)}</option>`).join("")}
+          </select>
           <label for="bridgeBookSel" class="eyebrow" style="margin:0">Scope</label>
           <select id="bridgeBookSel" style="flex:1;min-width:200px">
-            <option value="">All ${nBooks} ${esc(domShort)} Document(s)</option>
-            ${st.books.map((b) => `<option value="${esc(b.book_slug)}" ${b.book_slug === st.bookSlug ? "selected" : ""}>${b.source_group === "uploaded" ? "[Uploaded] " : ""}${esc(b.book_title)} (${b.indexed_pages}p)</option>`).join("")}
+            <option value="">All ${nBooks} ${esc(brActiveProject())} Docs + Standards KB (IRC/MoRTH)</option>
+            <option value="__standards__" ${st.bookSlug === "__standards__" ? "selected" : ""}>[Standards KB Only] IRC / MoRTH / NHAI Circulars</option>
+            ${st.books.map((b) => `<option value="${esc(b.book_slug)}" ${b.book_slug === st.bookSlug ? "selected" : ""}>${b.source_group === "uploaded" ? "[Project] " : ""}${esc(b.book_title)} (${b.indexed_pages}p)</option>`).join("")}
           </select>
-          <button type="button" class="btn ghost sm" id="brInspectBooksBtn">Indexed Books (${nBooks})</button>
+          <button type="button" class="btn ghost sm" id="brInspectBooksBtn">Indexed Docs (${nBooks})</button>
           <button type="button" class="btn ghost sm" id="brOpenUploadBtn">+ Upload Docs</button>
         </div>
         <div class="row" style="margin-top:8px">
@@ -259,6 +282,16 @@ async function renderBridgeAskPane(container) {
 
   const emptyUp = $("#brEmptyUploadBtn");
   if (emptyUp) emptyUp.onclick = () => { ING.tab = "bridge"; go("ingest"); };
+  const askProjEl = $("#brAskProjSel");
+  if (askProjEl) {
+    askProjEl.onchange = () => {
+      brSetActiveProject(askProjEl.value);
+      st.bookSlug = "";
+      if (typeof VAL !== "undefined") VAL.reports.highways = null;
+      refreshSideFoot();
+      renderBridgeAskPane(container);
+    };
+  }
   const tierEl = $("#bridgeScopeTier");
   const bookSelEl = $("#bridgeBookSel");
   if (tierEl && bookSelEl) {
@@ -487,6 +520,7 @@ async function brDoAsk() {
 
   const fd = new FormData();
   fd.append("domain", dom);
+  fd.append("project", brActiveProject());
   fd.append("question", q);
   fd.append("book_slugs", bookSlug);
   fd.append("history", JSON.stringify(history));
@@ -554,7 +588,10 @@ async function renderBridgeLibraryPane(container) {
     ${st.books.length === 0 ? `<div class="banner abst"><b>${esc(domName)} DataBank currently contains 0 indexed documents.</b> Add documents to expand the Knowledge Base &amp; Vector Store.</div>` : ""}
     <div class="row" style="margin-bottom:12px">
       <search style="display:flex;gap:10px;flex-wrap:wrap;flex:1">
-        <input type="search" id="brBookFilter" placeholder="Filter NHAI DataBank by title, slug, or collection…" style="min-width:240px;flex:1">
+        <select id="brLibProjSel" aria-label="Select project" style="min-width:140px">
+          ${(BR.projects.length ? BR.projects : [brActiveProject() || "NH-753B"]).map((p) => `<option value="${esc(p)}" ${p === brActiveProject() ? "selected" : ""}>Project: ${esc(p)}</option>`).join("")}
+        </select>
+        <input type="search" id="brBookFilter" placeholder="Filter NHAI DataBank by title, slug, or collection…" style="min-width:220px;flex:1">
         <select id="brGroupFilter">
           <option value="">All DataBank sources</option>
           <option value="core">Core manuals (IRC / MoRTH / NHAI)</option>
@@ -641,13 +678,23 @@ async function renderBridgeLibraryPane(container) {
     $$("[data-br-del]", container).forEach((el) => (el.onclick = () => brDeleteBook(el.dataset.brDel, () => renderBridgeLibraryPane(container), dom)));
   };
 
+  const libProjEl = $("#brLibProjSel", container);
+  if (libProjEl) {
+    libProjEl.onchange = () => {
+      brSetActiveProject(libProjEl.value);
+      st.bookSlug = "";
+      if (typeof VAL !== "undefined") VAL.reports.highways = null;
+      refreshSideFoot();
+      renderBridgeLibraryPane(container);
+    };
+  }
   filterEl.oninput = draw;
   groupEl.onchange = draw;
   if (upBtn) upBtn.onclick = () => { ING.tab = "bridge"; go("ingest"); };
   draw();
 
   // Refresh health counters non-blockingly so switching domains stays instantaneous
-  fetch(`/api/bridge/health?domain=${encodeURIComponent(dom)}`)
+  fetch(`/api/bridge/health?domain=${encodeURIComponent(dom)}&project=${encodeURIComponent(brActiveProject())}`)
     .then((r) => r.json())
     .then((hd) => {
       if (!hd) return;
@@ -678,7 +725,7 @@ async function brOpenBookDrawer(bookSlug, dom = brDomain()) {
   body.innerHTML = '<span class="spin"></span> Loading book &amp; Knowledge Graph details…';
   dr.onclick = (e) => { if (e.target === dr) dr.hidden = true; };
   try {
-    const d = await api(`/api/bridge/books/${encodeURIComponent(bookSlug)}?domain=${encodeURIComponent(dom)}`);
+    const d = await api(`/api/bridge/books/${encodeURIComponent(bookSlug)}?domain=${encodeURIComponent(dom)}&project=${encodeURIComponent(brActiveProject())}`);
     const b = d.book;
     body.innerHTML = `
       <div class="row"><span class="eyebrow">Qdrant + KG Book</span><span class="spacer"></span>
@@ -722,9 +769,10 @@ async function brOpenBookDrawer(bookSlug, dom = brDomain()) {
 }
 
 async function brDeleteBook(bookSlug, onDone, dom = brDomain()) {
-  if (!confirm(`Delete uploaded document "${bookSlug}" from the ${dom} vector store and Knowledge Graph?`)) return;
+  const proj = brActiveProject();
+  if (!confirm(`Delete uploaded document "${bookSlug}" from project ${proj} vector store?`)) return;
   try {
-    await api(`/api/bridge/ingest/books/${encodeURIComponent(bookSlug)}?domain=${encodeURIComponent(dom)}`, { method: "DELETE" });
+    await api(`/api/bridge/ingest/books/${encodeURIComponent(bookSlug)}?domain=${encodeURIComponent(dom)}&project=${encodeURIComponent(proj)}`, { method: "DELETE" });
     toast(`Deleted ${bookSlug} from ${dom} KB.`);
     await brRefreshCatalog(true, dom);
     refreshSideFoot();
@@ -760,12 +808,22 @@ async function tabBridgeIngest(box) {
           <span class="chip">Highway Validation Agents</span>
         </div>
         <form id="brIngestForm" class="stack">
-          <label class="field">Document Title (optional)<input type="text" id="brDocTitle" placeholder="e.g. IRC:112 Concrete Highway Bridges Code"></label>
+          <div class="row" style="gap:8px;align-items:end">
+            <label class="field" style="flex:1;margin:0">Target Project
+              <select id="brIngProjSel">
+                ${(BR.projects.length ? BR.projects : [brActiveProject() || "NH-753B"]).map((p) => `<option value="${esc(p)}" ${p === brActiveProject() ? "selected" : ""}>${esc(p)}</option>`).join("")}
+              </select>
+            </label>
+            <label class="field" style="flex:1;margin:0">Or Create New Project ID
+              <input type="text" id="brIngNewProj" placeholder="e.g. NH-48-PKG2 (optional)">
+            </label>
+          </div>
+          <label class="field">Document Title (optional)<input type="text" id="brDocTitle" placeholder="e.g. Schedule B or Cost Estimate"></label>
           <label class="field">DataBank Context &amp; Classification Notes (optional)<textarea id="brDocNotes" rows="2" placeholder="e.g. NHAI Package II · Schedule B · IRC:SP:84"></textarea></label>
           <div class="drop" id="brDrop">
-            <input type="file" id="brIngFiles" class="visually-hidden" multiple accept=".pdf,.txt,.md,.markdown,.csv,.json,.log,.png,.jpg,.jpeg,.webp">
-            <b>Drop files here</b> or <label for="brIngFiles" class="btn ghost sm" style="cursor:pointer;margin-left:4px">Choose Files</label>
-            <div class="fhelp" style="margin-top:6px">PDF, TXT, MD, CSV, JSON, LOG, PNG, JPG, WEBP</div>
+            <input type="file" id="brIngFiles" class="visually-hidden" multiple accept=".pdf,.docx,.xlsx,.xlsm,.xls,.pptx,.kmz,.kml,.csv,.txt,.md,.markdown,.json,.log,.png,.jpg,.jpeg,.webp">
+            <b>Drop DPR files here</b> or <label for="brIngFiles" class="btn ghost sm" style="cursor:pointer;margin-left:4px">Choose Files</label>
+            <div class="fhelp" style="margin-top:6px">PDF, DOCX, XLSX/XLSM, PPTX, KMZ/KML, CSV, TXT, MD, JSON, PNG, JPG</div>
           </div>
           <label class="row" style="gap:8px;font-size:13px;cursor:pointer">
             <input type="checkbox" id="brDeferQdrant"> Save &amp; index locally into DataBank (SQLite + KG) now, defer Qdrant vector sync for later
@@ -879,7 +937,7 @@ async function tabBridgeIngest(box) {
 
   const refreshPending = async (forceRefresh = false) => {
     try {
-      const pData = await api(`/api/bridge/ingest/pending?domain=${encodeURIComponent(dom)}&refresh=${forceRefresh ? "true" : "false"}`);
+      const pData = await api(`/api/bridge/ingest/pending?domain=${encodeURIComponent(dom)}&project=${encodeURIComponent(brActiveProject())}&refresh=${forceRefresh ? "true" : "false"}`);
       if (!box.isConnected || (typeof S !== "undefined" && S._renderGen !== gen)) return;
       const connBanner = $("#brQdrantConnBanner", box);
       if (connBanner) {
@@ -935,12 +993,26 @@ async function tabBridgeIngest(box) {
   };
 
   $("#brRefreshSyncBtn", box).onclick = () => refreshPending(true);
+  const ingProjSel = $("#brIngProjSel", box);
+  if (ingProjSel) {
+    ingProjSel.onchange = async () => {
+      brSetActiveProject(ingProjSel.value);
+      if (typeof VAL !== "undefined") VAL.reports.highways = null;
+      await brRefreshCatalog(true, dom);
+      renderUploaded();
+      refreshPending(true);
+      refreshSideFoot();
+    };
+  }
 
   $("#brIngestForm", box).onsubmit = async (e) => {
     e.preventDefault();
     if (!BR.ingestFiles.length) return;
+    const newP = ($("#brIngNewProj", box)?.value || "").trim();
+    const targetProj = newP || ($("#brIngProjSel", box)?.value || brActiveProject() || "");
     const fd = new FormData();
     fd.append("domain", dom);
+    fd.append("project_id", targetProj);
     fd.append("book_title", ($("#brDocTitle", box).value || "").trim());
     fd.append("notes", ($("#brDocNotes", box).value || "").trim());
     fd.append("defer_qdrant", $("#brDeferQdrant", box)?.checked ? "true" : "false");
@@ -951,12 +1023,17 @@ async function tabBridgeIngest(box) {
       const r = await fetch("/api/bridge/ingest/upload", { method: "POST", headers, body: fd });
       const j = await r.json();
       if (!r.ok) throw new Error(j.detail || `HTTP ${r.status}`);
+      if (j.project_id) {
+        brSetActiveProject(j.project_id);
+        if (typeof VAL !== "undefined") VAL.reports.highways = null;
+      }
       BR.ingestFiles = [];
       $("#brDocTitle", box).value = "";
       $("#brDocNotes", box).value = "";
+      if ($("#brIngNewProj", box)) $("#brIngNewProj", box).value = "";
       renderQueue();
       pollJob(j.job_id);
-      toast(`Started ${domName} ingest job ${j.job_id}`);
+      toast(`Indexed into project ${j.project_id || targetProj}`);
     } catch (err) {
       $("#brIngSubmit", box).disabled = !BR.ingestFiles.length;
       toast(err.message || "Upload failed");

@@ -76,6 +76,19 @@ def extract_docling_file(
     doc_name = path.name
     is_pdf = path.suffix.lower() == ".pdf"
 
+    # Multi-page CAD vector booklets (Plan & Profile, Road Furniture, large TCS, Bridge GADs)
+    # route through the deterministic AutoCAD/SHX vector parser when no small single-page Vision range is requested.
+    if is_pdf and (page_range is None or (page_range[1] - page_range[0]) >= 3):
+        from .cad_extractor import extract_cad_pdf, is_vector_cad_pdf
+
+        if is_vector_cad_pdf(path):
+            return extract_cad_pdf(
+                path,
+                project_id=project_id,
+                doc_type=doc_type,
+                page_range=page_range,
+            )
+
     if is_pdf:
         pipeline_opts = PdfPipelineOptions(
             do_ocr=do_docling_ocr,
@@ -293,9 +306,15 @@ def extract_docling_file(
                 continue
 
             context_hint = f"File: {doc_name}, Page: {pno}, Section: {active_section}, Caption: {caption}"
-            vision_out = vision_client.extract_image(
-                pil_img, skill=skill, context_hint=context_hint
-            )
+            try:
+                vision_out = vision_client.extract_image(
+                    pil_img, skill=skill, context_hint=context_hint
+                )
+            except Exception as exc:
+                image_flags.append(
+                    {"page_no": pno, "picture_idx": pic_seq, "size": [w, h], "status": "vision_error", "error": str(exc)}
+                )
+                continue
             if vision_out.get("skip") is True:
                 flag = {
                     "page_no": pno,
@@ -376,11 +395,17 @@ def extract_docling_file(
             skill = detect_skill_from_context(snippets, "", doc_type)
             if skill == "SKIP":
                 continue
-            vision_out = vision_client.extract_image(
-                page_img,
-                skill=skill,
-                context_hint=f"File: {doc_name}, Full Page: {pno}, Docling text hint: {snippets}",
-            )
+            try:
+                vision_out = vision_client.extract_image(
+                    page_img,
+                    skill=skill,
+                    context_hint=f"File: {doc_name}, Full Page: {pno}, Docling text hint: {snippets}",
+                )
+            except Exception as exc:
+                image_flags.append(
+                    {"page_no": pno, "status": "full_page_vision_error", "error": str(exc)}
+                )
+                continue
             if vision_out.get("skip") is True:
                 image_flags.append(
                     {

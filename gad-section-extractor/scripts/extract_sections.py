@@ -180,8 +180,10 @@ def extract(pdf, out_dir, page_no=0, scale=2.0):
     for i, sl in enumerate(objs, 1):
         if sl is None or i in edge: continue
         hgt, wid = (sl[0].stop - sl[0].start) / sc, (sl[1].stop - sl[1].start) / sc
-        if min(hgt, wid) < thin and max(hgt, wid) < 0.45 * max(W, H) * (wid / W if wid > hgt else hgt / H) ** 0 and not (wid > 0.5 * W or hgt > 0.5 * H):
-            small_mask[sl] |= cells[sl] == i           # rows / columns of a ruled table (border strips excluded)
+        if hgt < thin and 20 <= wid <= 0.88 * W and sl[0].start / sc > 0.04 * H and sl[0].stop / sc < 0.94 * H:
+            small_mask[sl] |= cells[sl] == i           # horizontal table / profile-band rows
+        elif wid < thin and 20 <= hgt <= 0.45 * H:
+            small_mask[sl] |= cells[sl] == i           # vertical ruled table columns
     # neighbouring table cells become one grid block: dilating by a few pixels bridges the ruling
     # line between two cells but does not travel along longer separators
     bridged = ndi.binary_dilation(small_mask, iterations=3)

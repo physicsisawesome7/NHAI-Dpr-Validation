@@ -58,7 +58,23 @@ function valRenderReportHtml(r) {
           <div style="margin-top:8px"><button type="button" class="btn accent sm" id="valGoIngestBtn">+ Add to ${esc(r.domain_name)} DataBank</button></div>
         </div>` : ""}
       ${sig.cross_domain_notice ? `<div class="banner mark">${esc(sig.cross_domain_notice)}</div>` : ""}
-      ${(r.critical_gaps || []).length ? `<div class="banner block"><b>Critical gaps:</b><ul style="margin:4px 0 0;padding-left:18px">${r.critical_gaps.map((g) => `<li>${esc(g)}</li>`).join("")}</ul></div>` : ""}
+      ${(r.critical_gaps || []).length ? `<div class="banner block"><b>Critical gaps (${r.critical_gaps.length} highlighted):</b><ul class="val-crit-list">${r.critical_gaps.map((g) => {
+        if (typeof g === "string") return `<li>${esc(g)}</li>`;
+        const fmtSrc = (lbl, s) => {
+          if (!s || (!s.doc_name && !s.raw_value)) return "";
+          return `<span class="val-crit-src"><b>${esc(lbl)}:</b> ${esc(s.doc_name)}${s.location ? ` <code>${esc(s.location)}</code>` : ""}${s.raw_value ? ` — “${esc(s.raw_value)}”` : ""}</span>`;
+        };
+        const sA = fmtSrc("A", g.source_a);
+        const sB = fmtSrc("B", g.source_b);
+        return `<li>
+          <div class="val-crit-head">
+            <b>${esc(g.title || "")}</b>
+            ${g.delta ? `<span class="val-delta-pill" style="margin-top:0">Delta: ${esc(g.delta)}</span>` : ""}
+            ${g.obs_id ? `<button type="button" class="val-crit-jump" data-jump-obs="${esc(g.obs_id)}" title="Scroll to ${esc(g.obs_id)} in audit table">${esc(g.obs_id)} ↓</button>` : ""}
+          </div>
+          ${(sA || sB) ? `<div class="val-crit-srcs">${sA}${sB}</div>` : ""}
+        </li>`;
+      }).join("")}</ul></div>` : ""}
       ${(r.missing_sections || []).length ? `<div class="banner abst"><b>Missing / incomplete sections:</b> ${esc(r.missing_sections.join(" · "))}</div>` : ""}
       <div class="row" style="margin-top:8px">
         <span class="mono muted">${esc(r.model || "")} · ${r.timings_ms?.total ?? "—"} ms · ${r.corpus_books_count ?? 0} domain book(s)</span>
@@ -176,7 +192,15 @@ function valRenderReportHtml(r) {
       });
       const renderEvBox = (label, ev) => {
         if (!ev || (!ev.doc_name && !ev.raw_value && !ev.page_or_sheet)) return "";
-        const loc = [ev.page_or_sheet, ev.chainage].filter(Boolean).join(" · ");
+        const locParts = [];
+        if (ev.page_or_sheet !== undefined && ev.page_or_sheet !== null && ev.page_or_sheet !== "") {
+          const ps = String(ev.page_or_sheet).trim();
+          const isPpt = (ev.doc_name || "").toLowerCase().endsWith(".pptx");
+          locParts.push(/^\d+$/.test(ps) ? (isPpt ? `Slide ${ps}` : `p. ${ps}`) : ps);
+        }
+        if (ev.row_idx) locParts.push(`Row ${ev.row_idx}`);
+        if (ev.chainage) locParts.push(ev.chainage);
+        const loc = locParts.join(" · ");
         return `
           <div class="val-ev-box">
             <div class="ev-src">${esc(label)}: ${esc(ev.doc_name || "Document")}${loc ? ` (${esc(loc)})` : ""}</div>
@@ -237,7 +261,7 @@ function valRenderReportHtml(r) {
               const evA = renderEvBox("Evidence A", f.evidence_a);
               const evB = renderEvBox("Evidence B", f.evidence_b);
               return `
-              <tr>
+              <tr${f.obs_id ? ` id="obs-${esc(f.obs_id)}"` : ""}>
                 <td>
                   <b>${esc(f.criterion)}</b>
                   <div class="mono muted" style="font-size:11px;margin-top:2px">${esc(f.obs_id ? `${f.obs_id} · ` : "")}${esc(f.suite || f.standard_ref || "")}</div>
@@ -323,6 +347,24 @@ function valBindReportActions(col, report) {
     btn.onclick = () => {
       VAL.severityFilter = btn.dataset.sevFilter || "ALL";
       rerender();
+    };
+  });
+  $$("[data-jump-obs]", col).forEach((btn) => {
+    btn.onclick = () => {
+      const targetId = btn.dataset.jumpObs;
+      if (!targetId) return;
+      if (VAL.severityFilter !== "ALL" || VAL.suiteFilter !== "ALL") {
+        VAL.severityFilter = "ALL";
+        VAL.suiteFilter = "ALL";
+        rerender();
+      }
+      const row = col.querySelector(`#obs-${CSS.escape(targetId)}`);
+      if (row) {
+        row.scrollIntoView({ behavior: "smooth", block: "center" });
+        row.classList.remove("val-row-flash");
+        void row.offsetWidth;
+        row.classList.add("val-row-flash");
+      }
     };
   });
   const suiteSel = $("#valSuiteFilter", col);

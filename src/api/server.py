@@ -296,7 +296,41 @@ def _consistency_to_validation_report(project_id: str) -> dict[str, Any]:
     norm = NormalizedProjectData(proj_dir)
     rec_rows, dyn_params, excel_audit = _build_dynamic_reconciliation(norm, obs)
     books = _load_manifest_books(project_id)
-    critical_gaps = [o["title"] for o in obs if o.get("severity") == "Critical"][:6]
+
+    def _ev_summary(ev: dict[str, Any] | None) -> dict[str, str] | None:
+        if not ev or (not ev.get("doc_name") and not ev.get("raw_value")):
+            return None
+        doc = str(ev.get("doc_name") or "")
+        pg = ev.get("page_or_sheet")
+        row_idx = ev.get("row_idx")
+        ch = ev.get("chainage")
+        locs: list[str] = []
+        if pg not in (None, ""):
+            pg_s = str(pg).strip()
+            if pg_s.isdigit():
+                locs.append(f"Slide {pg_s}" if doc.lower().endswith(".pptx") else f"p. {pg_s}")
+            else:
+                locs.append(pg_s if pg_s.lower().startswith("slide ") else f"Sheet '{pg_s}'")
+        if row_idx:
+            locs.append(f"Row {row_idx}")
+        if ch:
+            locs.append(str(ch))
+        raw = re.sub(r"\s+", " ", str(ev.get("raw_value") or "")).strip()
+        if len(raw) > 160:
+            raw = raw[:157] + "..."
+        return {"doc_name": doc, "location": " · ".join(locs), "raw_value": raw}
+
+    critical_gaps = [
+        {
+            "obs_id": o.get("obs_id", ""),
+            "title": o.get("title", ""),
+            "delta": o.get("delta", ""),
+            "source_a": _ev_summary(o.get("evidence_a")),
+            "source_b": _ev_summary(o.get("evidence_b")),
+        }
+        for o in obs
+        if o.get("severity") == "Critical"
+    ][:6]
 
     return {
         "report_id": f"val-{project_id}-{int(time.time())}",

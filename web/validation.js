@@ -89,12 +89,12 @@ function valRenderReportHtml(r) {
       const compMissing = comp.filter((c) => c.status === "MISSING").length;
       return `
         ${comp.length ? `
-        <div class="card">
-          <div class="row" style="margin-bottom:8px">
+        <details class="card" open>
+          <summary class="row" style="cursor:pointer;list-style:none;margin-bottom:8px">
             <h2 style="margin:0">DPR Submission Completeness Matrix (${comp.length} deliverables)</h2>
             <span class="spacer"></span>
-            <span class="mono muted" style="font-size:11.5px">Present: ${compPresent} · Partial: ${compPartial} · Missing: ${compMissing}</span>
-          </div>
+            <span class="mono muted" style="font-size:11.5px">Present: ${compPresent} · Partial: ${compPartial} · Missing: ${compMissing} · Click to toggle</span>
+          </summary>
           <div class="tablewrap" tabindex="0">
             <table class="t val-table">
               <thead><tr><th>Deliverable</th><th>Status</th><th>Matched Source / Notes</th><th>Reference</th></tr></thead>
@@ -109,7 +109,7 @@ function valRenderReportHtml(r) {
               </tbody>
             </table>
           </div>
-        </div>` : ""}
+        </details>` : ""}
 
         ${recRows.length ? `
         <div class="card">
@@ -193,7 +193,7 @@ function valRenderReportHtml(r) {
       <div class="row" style="margin-bottom:6px">
         <h2 style="margin:0">Criterion-by-Criterion Audit (${filtered.length}${filtered.length !== allFindings.length ? ` of ${allFindings.length}` : ""})</h2>
         <span class="spacer"></span>
-        <span class="mono muted" style="font-size:11.5px">Confirmed: ${confirmedCnt} · Dismissed: ${dismissedCnt} · Pending: ${pendingCnt}</span>
+        <span class="mono muted" role="status" aria-atomic="true" style="font-size:11.5px">Showing ${filtered.length} of ${allFindings.length} findings · Confirmed: ${confirmedCnt} · Dismissed: ${dismissedCnt} · Pending: ${pendingCnt}</span>
       </div>
 
       <div class="val-sev-grid" role="group" aria-label="Filter by severity">

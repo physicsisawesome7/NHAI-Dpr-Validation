@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 from collections import Counter, defaultdict
 from io import BytesIO
 import json
@@ -507,11 +508,15 @@ async def bridge_chat(
     domain: str = Form("highways"),
     book_slugs: str = Form(""),
     project: str = Form(""),
+    image: UploadFile | None = File(default=None),
 ) -> dict[str, Any]:
     t0 = time.time()
     q = (query or question).strip()
-    if not q:
-        raise HTTPException(status_code=400, detail="Question is required")
+    img_bytes = await image.read() if image and image.filename else b""
+    img_mime = (image.content_type or "image/png") if image and img_bytes else ""
+    if not q and not img_bytes:
+        raise HTTPException(status_code=400, detail="Question or image is required")
+    effective_q = q or "Typical Cross Section structure clearances highway standard dimensions"
     proj = _active_project(project or None)
     books = _load_manifest_books(proj)
     doc_name = None
@@ -526,7 +531,7 @@ async def bridge_chat(
         ws = ProjectWorkspace(proj, base_dir=PROJECTS_DIR)
         store = ProjectQdrantStore(ws)
         try:
-            hits = store.search(query=q, top_k=5 if doc_name else 4, doc_name=doc_name)
+            hits = store.search(query=effective_q, top_k=6 if doc_name else 5, doc_name=doc_name)
         finally:
             store.close()
         for h in hits:
@@ -547,7 +552,7 @@ async def bridge_chat(
 
     if not doc_name:
         kb = StandardsKBClient()
-        kb_hits = kb.search(query=q, top_k=5 if only_standards else 3)
+        kb_hits = kb.search(query=effective_q, top_k=6 if only_standards else 4)
         for kh in kb_hits:
             passages.append(
                 {
@@ -564,27 +569,41 @@ async def bridge_chat(
                 }
             )
 
+    def _extractive_fallback() -> str:
+        lines = [f"Top grounded matches from `{proj}` & Standards KB:\n"]
+        for p in passages[:5]:
+            snippet = re.sub(r"\s+", " ", p.get("text", "")).strip()[:280]
+            lines.append(f"- [{p['n']}] **{p['book_title']}** (p.{p['page_number']}): {snippet}")
+        return "\n".join(lines)
+
     answer = "No matching records found in the project documents or Standards Knowledge Base."
     api_key = os.environ.get("OPENCODE_API_KEY", "").strip()
-    model_name = os.environ.get("OPENCODE_TEXT_MODEL", "deepseek-v4.1-flash")
-    if passages and api_key:
-        ctx = "\n\n".join(f"[{p['n']}] ({p['book_title']} | p.{p['page_number']}):\n{p['text'][:850]}" for p in passages)
+    model_name = os.environ.get("OPENCODE_TEXT_MODEL", "deepseek-v4.1-flash") if api_key else "extractive-offline"
+    if (passages or img_bytes) and api_key:
+        ctx = "\n\n".join(
+            f"[{p['n']}] ({p['book_title']} | p.{p['page_number']}):\n{p['text'][:850]}"
+            for p in passages
+        ) or "No text passages matched; rely strictly on the attached engineering image."
+        prompt_txt = (
+            "Answer strictly using ONLY the numbered Project DPR / Standards KB passages (and attached image if provided). "
+            "Cite sources inline like [1], [2]. Distinguish project DPR data from IRC/MoRTH standards. Do not invent facts.\n\n"
+            f"Question: {q or 'Extract key dimensions, chainages, or standards deviations shown in this image.'}\n\nPassages:\n{ctx}"
+        )
+        msg_content: Any = prompt_txt
+        if img_bytes:
+            b64 = base64.b64encode(img_bytes).decode("ascii")
+            msg_content = [
+                {"type": "text", "text": prompt_txt},
+                {"type": "image_url", "image_url": {"url": f"data:{img_mime};base64,{b64}"}},
+            ]
+        llm_txt = ""
         try:
             r = httpx.post(
                 os.environ.get("OPENCODE_BASE_URL", "https://opencode.ai/zen/go/v1").rstrip("/") + "/chat/completions",
                 headers={"Authorization": f"Bearer {api_key}", "x-opencode-session": f"nhai-ask-{proj}"},
                 json={
                     "model": model_name,
-                    "messages": [
-                        {
-                            "role": "user",
-                            "content": (
-                                "Answer strictly using ONLY the numbered Project DPR and Standards KB passages below. "
-                                "Cite sources inline like [1], [2]. Distinguish project DPR data from IRC/MoRTH standards. Do not invent facts.\n\n"
-                                f"Question: {q}\n\nPassages:\n{ctx}"
-                            ),
-                        }
-                    ],
+                    "messages": [{"role": "user", "content": msg_content}],
                     "temperature": 0.0,
                     "max_tokens": 900,
                     "reasoning_effort": "low",
@@ -592,13 +611,15 @@ async def bridge_chat(
                 timeout=45.0,
             )
             if r.status_code == 200:
-                answer = r.json()["choices"][0]["message"].get("content") or answer
+                llm_txt = (r.json().get("choices") or [{}])[0].get("message", {}).get("content", "") or ""
         except Exception:
-            answer = f"Top grounded matches from {proj} & Standards KB:\n\n" + "\n".join(
-                f"[{p['n']}] {p['book_title']} (p.{p['page_number']}): {p['text'][:220]}..." for p in passages[:4]
-            )
+            llm_txt = ""
+        if llm_txt.strip():
+            answer = llm_txt
+        elif passages:
+            answer = _extractive_fallback()
     elif passages:
-        answer = "\n\n".join(f"[{p['n']}] {p['book_title']} (p.{p['page_number']}): {p['text'][:250]}" for p in passages[:4])
+        answer = _extractive_fallback()
 
     total_ms = round((time.time() - t0) * 1000)
     return {

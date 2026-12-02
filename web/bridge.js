@@ -85,12 +85,19 @@ async function brRefreshCatalog(fetchHealth = false, dom = brDomain()) {
   try {
     const activeProj = brActiveProject();
     const q = `domain=${encodeURIComponent(dom)}${activeProj ? `&project=${encodeURIComponent(activeProj)}` : ""}`;
-    const reqs = [api(`/api/bridge/books?${q}`)];
+    const reqs = [
+      api(`/api/bridge/books?${q}`),
+      api(`/api/domains${activeProj ? `?project=${encodeURIComponent(activeProj)}` : ""}`).catch(() => null),
+    ];
     if (fetchHealth) reqs.push(fetch(`/api/bridge/health?${q}`).then((r) => r.json()).catch(() => null));
-    const [bData, hData] = await Promise.all(reqs);
+    const [bData, dData, hData] = await Promise.all(reqs);
     const st = brDom(dom);
     if (bData?.project_id) brSetActiveProject(bData.project_id);
     if (Array.isArray(bData?.projects)) BR.projects = bData.projects;
+    if (typeof S !== "undefined" && Array.isArray(dData?.domains)) {
+      S.domainsMeta = S.domainsMeta || {};
+      dData.domains.forEach((d) => { S.domainsMeta[d.id] = d; });
+    }
     st.books = bData?.books || [];
     st.sections = bData?.sections || null;
     st.dprFolders = bData?.dpr_folders || [];

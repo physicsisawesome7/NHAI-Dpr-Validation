@@ -423,7 +423,7 @@ def _consistency_to_validation_report(project_id: str) -> dict[str, Any]:
         "domain": "highways",
         "domain_name": "Highways & Bridges (NHAI)",
         "authority": "NHAI / IRC / MoRTH",
-        "collection_prefix": f"hwy_{project_id}",
+        "collection_prefix": project_collection_name(project_id),
         "doc_type": "nhai_technical_schedules",
         "doc_type_label": f"NHAI DPR Consistency & Schedule Audit ({project_id})",
         "doc_subsection": "schedule_a",
@@ -1032,6 +1032,8 @@ def validation_checklists(project: str | None = None) -> dict[str, Any]:
     return {
         "projects": projs,
         "active_project": proj,
+        "active_job": _latest_project_job(proj),
+        "files": _project_file_statuses(proj),
         "sections": [
             {
                 "domain": "highways",

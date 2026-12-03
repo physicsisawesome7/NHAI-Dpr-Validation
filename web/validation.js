@@ -278,14 +278,18 @@ async function viewProjects() {
   }
 }
 
-async function valRunAsyncJob(fd, onProgress) {
+async function valStartAsyncJob(fd) {
   fd.set("async_job", "1");
   const headers = S.user ? { "X-Smriti-User": S.user } : {};
   const resp = await fetch("/api/validation/run", { method: "POST", headers, body: fd });
   const initData = await resp.json();
   if (!resp.ok) throw new Error(initData.detail || `HTTP ${resp.status}`);
-  if (!initData.job_id || initData.status === "done") return initData.report || initData;
+  return initData;
+}
 
+async function valPollJobUntilDone(initData, onProgress) {
+  if (!initData.job_id || initData.status === "done") return initData.report || initData;
+  const headers = S.user ? { "X-Smriti-User": S.user } : {};
   VAL.activeJobId = initData.job_id;
   if (S.view === "projects" && typeof VAL._refreshProjCards === "function") {
     VAL._refreshProjCards();
@@ -293,7 +297,7 @@ async function valRunAsyncJob(fd, onProgress) {
   let job = initData;
   if (typeof onProgress === "function") onProgress(job);
   while (job.status === "running") {
-    await new Promise((r) => setTimeout(r, 1200));
+    await new Promise((r) => setTimeout(r, 1500));
     const jr = await fetch(`/api/validation/jobs/${encodeURIComponent(initData.job_id)}`, { headers });
     if (!jr.ok) throw new Error(`Job status check failed (HTTP ${jr.status})`);
     job = await jr.json();
@@ -310,6 +314,11 @@ async function valRunAsyncJob(fd, onProgress) {
     throw new Error(job.error || "Validation job failed.");
   }
   return job.report;
+}
+
+async function valRunAsyncJob(fd, onProgress) {
+  const initData = await valStartAsyncJob(fd);
+  return await valPollJobUntilDone(initData, onProgress);
 }
 
 function valEnsureSubmitModal() {
@@ -465,12 +474,11 @@ function valEnsureSubmitModal() {
       fd.append("files", f, f.name);
     }
 
-    VAL.inFlight = true;
     const runBtn = $("#valRunBtn", dlg);
     const stopBtn = $("#valStopBtn", dlg);
     const statusEl = $("#valStatusMsg", dlg);
+    if (stopBtn) stopBtn.hidden = true;
     runBtn.disabled = true;
-    if (stopBtn) { stopBtn.hidden = false; stopBtn.disabled = false; stopBtn.textContent = "Stop Processing"; }
     const startedAt = Date.now();
     statusEl.innerHTML = `<span class="spin"></span> <span id="valStageText">Uploading DPR file(s)…</span> <span class="mono" id="valElapsed">0.0s</span>`;
     const timer = setInterval(() => {
@@ -478,49 +486,58 @@ function valEnsureSubmitModal() {
       if (el) el.textContent = `${((Date.now() - startedAt) / 1000).toFixed(1)}s`;
     }, 200);
 
+    let initData;
     try {
-      const data = await valRunAsyncJob(fd, (job) => {
-        const st = $("#valStageText", dlg);
-        if (st && job?.stage) st.textContent = job.stage;
-      });
-      if (data.project_id) {
-        VAL.projectId = data.project_id;
-        if (typeof brSetActiveProject === "function") brSetActiveProject(data.project_id);
+      initData = await valStartAsyncJob(fd);
+    } catch (err) {
+      clearInterval(timer);
+      runBtn.disabled = false;
+      statusEl.textContent = err?.message || "Upload failed.";
+      toast(err?.message || "Upload failed.");
+      return;
+    }
+
+    clearInterval(timer);
+    runBtn.disabled = false;
+    statusEl.textContent = "";
+    VAL.files = [];
+    if (typeof dlg._drawFiles === "function") dlg._drawFiles();
+    const projId = initData.project_id || targetProj;
+    closeSubmitModal();
+    if (S.view === "projects" && typeof VAL._refreshProjCards === "function") {
+      await VAL._refreshProjCards();
+    } else if (S.view !== "projects") {
+      toast(`Started background processing for ${projId} — view live progress on Projects.`);
+    } else {
+      toast(`Started processing ${projId}.`);
+    }
+
+    // Track background job completion without trapping the modal open
+    valPollJobUntilDone(initData, () => {}).then(async (data) => {
+      if (!data) return;
+      if (VAL.projectId === (data.project_id || projId)) {
+        VAL.reports[dom] = data;
+        if (S.view === "validation") await viewValidation();
       }
-      VAL.files = [];
-      VAL.reports[dom] = data;
-      VAL.severityFilter = "ALL";
-      VAL.suiteFilter = "ALL";
-      VAL.reviewFilter = "ALL";
-      VAL.searchQuery = "";
-      statusEl.textContent = "";
-      closeSubmitModal();
       refreshSideFoot();
-      if (S.view === "validation") {
-        await viewValidation();
-      } else {
-        go("validation");
+      if (S.view === "projects" && typeof VAL._refreshProjCards === "function") {
+        await VAL._refreshProjCards();
       }
       if (Array.isArray(data.upload_warnings) && data.upload_warnings.length) {
-        toast(`Completed with skipped file warning: ${data.upload_warnings[0]}`);
+        toast(`${projId}: completed with warning — ${data.upload_warnings[0]}`);
       } else {
-        toast(`Validation complete: ${data.overall_verdict}${data.compliance_score !== null ? ` (${data.compliance_score}%)` : ""}`);
+        toast(`${projId} ready: ${data.overall_verdict}${data.compliance_score !== null ? ` (${data.compliance_score}%)` : ""}`);
       }
-    } catch (err) {
-      statusEl.textContent = err?.message || "Validation failed.";
-      toast(err?.message || "Validation failed.");
+    }).catch(async (err) => {
+      if (S.view === "projects" && typeof VAL._refreshProjCards === "function") {
+        await VAL._refreshProjCards();
+      }
       if (err?.cancelled) {
-        VAL.files = [];
-        closeSubmitModal();
-        if (S.view === "projects" && typeof VAL._refreshProjCards === "function") await VAL._refreshProjCards();
+        toast(`${projId}: ${err.message}`);
+      } else {
+        toast(`${projId} failed: ${err?.message || "Validation error"}`);
       }
-    } finally {
-      clearInterval(timer);
-      VAL.inFlight = false;
-      VAL.activeJobId = "";
-      runBtn.disabled = false;
-      if (stopBtn) { stopBtn.hidden = true; stopBtn.disabled = false; }
-    }
+    });
   };
 
   return dlg;
@@ -621,9 +638,12 @@ function valRenderFindingsTable(list, emptyMsg) {
     </div>`;
 }
 
-function valRenderReportHtml(r) {
+function valRenderReportHtml(r, opts = {}) {
+  const isJobRunning = !!opts.isJobRunning;
   if (!r) {
-    return `<div class="empty">Select a DPR project above or click <b>+ Submit / Upload DPR</b> to run 8-suite cross-document &amp; IRC/MoRTH validation.</div>`;
+    return isJobRunning
+      ? `<div class="empty">Extraction and Suites 1–8 validation are running above. Results will appear here automatically once complete.</div>`
+      : `<div class="empty">Select a DPR project above or click <b>+ Submit / Upload DPR</b> to run 8-suite cross-document &amp; IRC/MoRTH validation.</div>`;
   }
   const vCls = valVerdictCls(r.overall_verdict);
   const scoreVal = typeof r.compliance_score === "number" ? r.compliance_score : null;
@@ -907,9 +927,9 @@ function valRenderReportHtml(r) {
         <button type="button" class="btn ghost sm" id="valCopyMdBtn">Copy Markdown</button>
         <button type="button" class="btn ghost sm" id="valDlJsonBtn">Download JSON</button>
       </div>
-      ${r.corpus_status === "empty" ? `
+      ${r.corpus_status === "empty" && !isJobRunning ? `
         <div class="banner abst" style="margin-top:10px">
-          <b>${esc(r.domain_name)} DataBank is empty (0 indexed documents in <code>${esc(r.collection_prefix)}*</code>).</b>
+          <b>${esc(r.domain_name)} DataBank is empty (0 indexed documents in <code>${esc(r.collection_prefix)}</code>).</b>
           <button type="button" class="btn accent sm" id="valGoIngestBtn" style="margin-left:8px">+ Upload DPR Files</button>
         </div>` : ""}
     </div>
@@ -988,7 +1008,7 @@ function valToMarkdown(r) {
 function valBindReportActions(col, report) {
   if (!report) return;
   const rerender = () => {
-    col.innerHTML = valRenderReportHtml(report);
+    col.innerHTML = valRenderReportHtml(report, { isJobRunning: VAL.activeJob?.status === "running" });
     valBindReportActions(col, report);
   };
   const flashObsRow = (targetId) => {
@@ -1114,7 +1134,7 @@ function valBindReportActions(col, report) {
     };
   });
   const goIng = $("#valGoIngestBtn", col);
-  if (goIng) goIng.onclick = () => { $("#valForm")?.scrollIntoView({ behavior: "smooth", block: "center" }); $("#valNewProjectId")?.focus(); };
+  if (goIng) goIng.onclick = () => valOpenSubmitModal({ mode: "existing", activeProject: report?.project_id || VAL.projectId });
   const copyBtn = $("#valCopyMdBtn", col);
   if (copyBtn) copyBtn.onclick = async () => {
     try { await navigator.clipboard.writeText(valToMarkdown(report)); toast("Validation report copied as Markdown."); }
@@ -1134,14 +1154,48 @@ function valBindReportActions(col, report) {
   $$(".val-thumb-btn", col).forEach((btn) => (btn.onclick = () => typeof brOpenImageModal === "function" && brOpenImageModal(btn.dataset.src, btn.dataset.title, btn.dataset.cap)));
 }
 
+function valRenderJobBannerHtml(job) {
+  if (!job || job.status !== "running") return "";
+  const done = Number(job.files_done || 0);
+  const tot = Number(job.files_total || 0);
+  const pct = tot > 0 ? Math.max(8, Math.round((done / tot) * 100)) : null;
+  const elapsedSec = job.started_at ? Math.max(0, (Date.now() / 1000) - Number(job.started_at)).toFixed(0) : null;
+  const completed = new Set(job.completed_files || []);
+  const queued = Array.isArray(job.queued_files) ? job.queued_files : [];
+  const cur = job.current_file || "";
+  const allNames = Array.from(new Set([...completed, ...(cur ? [cur] : []), ...queued])).filter(Boolean);
+  return `
+    <div class="card" style="background:#FFFBEB;border-color:#FDE68A;color:#92400E">
+      <div class="row" style="gap:10px;align-items:center">
+        <span class="spin"></span>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:700;font-size:14px">${esc(job.stage || "Processing DPR…")}${elapsedSec !== null ? ` <span class="mono" style="font-weight:500;font-size:12px">(${elapsedSec}s)</span>` : ""}</div>
+          ${tot > 0 ? `<div class="muted" style="font-size:12px;color:#B45309">${done} of ${tot} uploaded file(s) extracted · Audit runs after extraction completes</div>` : ""}
+        </div>
+        <button type="button" class="btn ghost sm" id="valBannerStopBtn" style="border-color:#F59E0B;color:#92400E" ${job.cancel_requested ? "disabled" : ""}>${job.cancel_requested ? "Stopping…" : "Stop Processing"}</button>
+      </div>
+      ${pct !== null ? `<progress class="val-progress" style="margin-top:8px" max="100" value="${pct}"></progress>` : `<progress class="val-progress" style="margin-top:8px"></progress>`}
+      ${allNames.length ? `
+        <div class="chips" style="margin-top:8px">
+          ${allNames.map((fn) => {
+            if (fn === cur) return `<span class="chip" style="background:#FEF3C7;border-color:#F59E0B;color:#92400E">Processing: ${esc(fn)}</span>`;
+            if (completed.has(fn)) return `<span class="chip" style="background:#ECFDF5;border-color:#A7F3D0;color:#065F46">Indexed: ${esc(fn)}</span>`;
+            return `<span class="chip" style="background:#FFFBEB;border-color:#FDE68A;color:#B45309">Queued: ${esc(fn)}</span>`;
+          }).join("")}
+        </div>` : ""}
+    </div>`;
+}
+
 async function viewValidation() {
   const gen = S._renderGen;
+  if (VAL._valPollTimer) { clearTimeout(VAL._valPollTimer); VAL._valPollTimer = null; }
   const dom = "highways";
   if (!VAL.projectId && typeof brActiveProject === "function") VAL.projectId = brActiveProject();
   const projQ = VAL.projectId ? `?project=${encodeURIComponent(VAL.projectId)}` : "";
   const chkData = await api(`/api/validation/checklists${projQ}`);
   if (gen !== S._renderGen) return;
   VAL.checklists = chkData;
+  VAL.activeJob = chkData.active_job || null;
   if (!VAL.projectId || !(chkData.projects || []).includes(VAL.projectId)) {
     VAL.projectId = chkData.active_project || (chkData.projects || [])[0] || "";
   }
@@ -1181,7 +1235,8 @@ async function viewValidation() {
     </div>
 
     <div role="tabpanel" aria-label="Project DPR Validation" class="stack">
-      <div id="valReportCol" class="stack">${valRenderReportHtml(VAL.reports[dom])}</div>
+      <div id="valJobBannerWrap">${valRenderJobBannerHtml(VAL.activeJob)}</div>
+      <div id="valReportCol" class="stack">${valRenderReportHtml(VAL.reports[dom], { isJobRunning: VAL.activeJob?.status === "running" })}</div>
 
       <details class="card">
         <summary style="cursor:pointer;font-weight:600">Recent Validations (${VAL.history[dom].length}) &amp; Validation Criteria (${activeProfile.criteria.length})</summary>
@@ -1245,6 +1300,50 @@ async function viewValidation() {
   const goIng = $("#valGoIngestBtn", $("#valReportCol"));
   if (goIng) goIng.onclick = openExistingModal;
 
+  const bindBannerStop = () => {
+    const sb = $("#valBannerStopBtn", $("#valJobBannerWrap"));
+    if (sb && VAL.activeJob?.job_id) {
+      sb.onclick = async () => {
+        sb.disabled = true;
+        sb.textContent = "Stopping…";
+        await valCancelJob(VAL.activeJob.job_id);
+      };
+    }
+  };
+  bindBannerStop();
+
+  if (VAL.activeJob?.status === "running" && VAL.activeJob?.job_id) {
+    const watchedId = VAL.activeJob.job_id;
+    const pollBanner = async () => {
+      if (VAL._valPollTimer) { clearTimeout(VAL._valPollTimer); VAL._valPollTimer = null; }
+      if (gen !== S._renderGen || S.view !== "validation") return;
+      try {
+        const j = await api(`/api/validation/jobs/${encodeURIComponent(watchedId)}`);
+        if (gen !== S._renderGen || S.view !== "validation") return;
+        VAL.activeJob = j;
+        const bw = $("#valJobBannerWrap");
+        if (bw) {
+          bw.innerHTML = valRenderJobBannerHtml(j);
+          bindBannerStop();
+        }
+        if (j.status === "running") {
+          VAL._valPollTimer = setTimeout(pollBanner, 2000);
+          return;
+        }
+        if (j.status === "done" && j.report) {
+          VAL.reports[dom] = j.report;
+          toast(`Audit complete for ${VAL.projectId}: ${j.report.overall_verdict}${j.report.compliance_score !== null ? ` (${j.report.compliance_score}%)` : ""}`);
+        } else if (j.status === "cancelled") {
+          toast(j.stage || "Stopped processing.");
+        } else if (j.status === "error") {
+          toast(j.error || "Validation failed.");
+        }
+        await viewValidation();
+      } catch (_) {}
+    };
+    VAL._valPollTimer = setTimeout(pollBanner, 2000);
+  }
+
   const rerunBtn = $("#valQuickRerunBtn");
   if (rerunBtn) {
     rerunBtn.onclick = async () => {
@@ -1286,7 +1385,7 @@ async function viewValidation() {
         VAL.severityFilter = "ALL";
         VAL.suiteFilter = "ALL";
         const col = $("#valReportCol");
-        col.innerHTML = valRenderReportHtml(full);
+        col.innerHTML = valRenderReportHtml(full, { isJobRunning: VAL.activeJob?.status === "running" });
         valBindReportActions(col, full);
       } catch (err) { toast(err.message); }
     };

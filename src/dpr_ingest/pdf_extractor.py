@@ -94,8 +94,8 @@ def extract_docling_file(
             do_ocr=do_docling_ocr,
             do_table_structure=True,
             generate_picture_images=True,
-            generate_page_images=True,
-            images_scale=2.0,
+            generate_page_images=False,
+            images_scale=1.2,
         )
         converter = DocumentConverter(
             format_options={
@@ -380,65 +380,83 @@ def extract_docling_file(
 
     # Fallback: if Docling found no tables and sparse text (<200 chars) on a page (e.g. CAD/TCS/GAD drawing), send page image to Vision
     if vision_client is not None:
-        for pno, page_obj in doc.pages.items():
-            is_drawing_type = doc_type in {"tcs_drawing", "gad_drawing"}
-            sparse_page = tables_by_page[pno] == 0 and text_chars_by_page[pno] < 200
-            if not is_drawing_type and not sparse_page:
-                continue
-            already_handled = any(f.get("page_no") == pno for f in image_flags)
-            if already_handled:
-                continue
-            page_img = getattr(getattr(page_obj, "image", None), "pil_image", None)
-            if page_img is None:
-                continue
-            snippets = " | ".join(page_snippets.get(pno, []))[:400]
-            skill = detect_skill_from_context(snippets, "", doc_type)
-            if skill == "SKIP":
-                continue
-            try:
-                vision_out = vision_client.extract_image(
-                    page_img,
-                    skill=skill,
-                    context_hint=f"File: {doc_name}, Full Page: {pno}, Docling text hint: {snippets}",
-                )
-            except Exception as exc:
-                image_flags.append(
-                    {"page_no": pno, "status": "full_page_vision_error", "error": str(exc)}
-                )
-                continue
-            if vision_out.get("skip") is True:
+        lazy_fitz_doc = None
+        try:
+            for pno, page_obj in doc.pages.items():
+                is_drawing_type = doc_type in {"tcs_drawing", "gad_drawing"}
+                sparse_page = tables_by_page[pno] == 0 and text_chars_by_page[pno] < 200
+                if not is_drawing_type and not sparse_page:
+                    continue
+                already_handled = any(f.get("page_no") == pno for f in image_flags)
+                if already_handled:
+                    continue
+                page_img = getattr(getattr(page_obj, "image", None), "pil_image", None)
+                if page_img is None and is_pdf:
+                    try:
+                        import io
+                        import fitz
+                        from PIL import Image
+
+                        if lazy_fitz_doc is None:
+                            lazy_fitz_doc = fitz.open(str(path))
+                        if 1 <= pno <= len(lazy_fitz_doc):
+                            pix = lazy_fitz_doc[pno - 1].get_pixmap(dpi=120)
+                            page_img = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
+                    except Exception:
+                        page_img = None
+                if page_img is None:
+                    continue
+                snippets = " | ".join(page_snippets.get(pno, []))[:400]
+                skill = detect_skill_from_context(snippets, "", doc_type)
+                if skill == "SKIP":
+                    continue
+                try:
+                    vision_out = vision_client.extract_image(
+                        page_img,
+                        skill=skill,
+                        context_hint=f"File: {doc_name}, Full Page: {pno}, Docling text hint: {snippets}",
+                    )
+                except Exception as exc:
+                    image_flags.append(
+                        {"page_no": pno, "status": "full_page_vision_error", "error": str(exc)}
+                    )
+                    continue
+                if vision_out.get("skip") is True:
+                    image_flags.append(
+                        {
+                            "page_no": pno,
+                            "status": "full_page_skipped_by_vision",
+                            "summary": vision_out.get("summary", ""),
+                        }
+                    )
+                    continue
+                summary_json = json.dumps(vision_out, ensure_ascii=False, indent=2)
                 image_flags.append(
                     {
                         "page_no": pno,
-                        "status": "full_page_skipped_by_vision",
-                        "summary": vision_out.get("summary", ""),
+                        "status": "full_page_extracted_via_vision",
+                        "image_type": vision_out.get("image_type"),
+                        "model": vision_out.get("_model"),
+                        "tokens": vision_out.get("_tokens"),
                     }
                 )
-                continue
-            summary_json = json.dumps(vision_out, ensure_ascii=False, indent=2)
-            image_flags.append(
-                {
-                    "page_no": pno,
-                    "status": "full_page_extracted_via_vision",
-                    "image_type": vision_out.get("image_type"),
-                    "model": vision_out.get("_model"),
-                    "tokens": vision_out.get("_tokens"),
-                }
-            )
-            all_chunks.append(
-                ExtractedChunk(
-                    chunk_id=make_chunk_id(project_id, doc_name, f"p{pno}_fullvis"),
-                    project_id=project_id,
-                    doc_name=doc_name,
-                    doc_type=doc_type,
-                    chunk_type="drawing_summary",
-                    section_path=f"Page {pno} Visual",
-                    page_or_sheet=pno,
-                    chainage_tags=extract_chainages_m(summary_json),
-                    text=f"[{doc_name} | Page {pno} | Full-Page Vision]\n{summary_json}",
-                    metadata={"vision_extracted": vision_out},
+                all_chunks.append(
+                    ExtractedChunk(
+                        chunk_id=make_chunk_id(project_id, doc_name, f"p{pno}_fullvis"),
+                        project_id=project_id,
+                        doc_name=doc_name,
+                        doc_type=doc_type,
+                        chunk_type="drawing_summary",
+                        section_path=f"Page {pno} Visual",
+                        page_or_sheet=pno,
+                        chainage_tags=extract_chainages_m(summary_json),
+                        text=f"[{doc_name} | Page {pno} | Full-Page Vision]\n{summary_json}",
+                        metadata={"vision_extracted": vision_out},
+                    )
                 )
-            )
+        finally:
+            if lazy_fitz_doc is not None:
+                lazy_fitz_doc.close()
 
     return DocumentExtractionResult(
         project_id=project_id,

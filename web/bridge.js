@@ -288,7 +288,7 @@ async function renderBridgeAskPane(container) {
   </div>`;
 
   const emptyUp = $("#brEmptyUploadBtn");
-  if (emptyUp) emptyUp.onclick = () => { ING.tab = "bridge"; go("ingest"); };
+  if (emptyUp) emptyUp.onclick = () => { go("validation"); };
   const askProjEl = $("#brAskProjSel");
   if (askProjEl) {
     askProjEl.onchange = () => {
@@ -312,7 +312,7 @@ async function renderBridgeAskPane(container) {
   if (bookSelEl) bookSelEl.onchange = (e) => { st.bookSlug = e.target.value; };
   $("#brMultiTurn").onchange = (e) => { BR.multiTurn = e.target.checked; };
   $("#brInspectBooksBtn").onclick = () => { go("library"); };
-  $("#brOpenUploadBtn").onclick = () => { ING.tab = "bridge"; go("ingest"); };
+  $("#brOpenUploadBtn").onclick = () => { go("validation"); };
   $("#brNewChatBtn").onclick = () => {
     st.turns = [];
     st.sel = null;
@@ -697,7 +697,7 @@ async function renderBridgeLibraryPane(container) {
   }
   filterEl.oninput = draw;
   groupEl.onchange = draw;
-  if (upBtn) upBtn.onclick = () => { ING.tab = "bridge"; go("ingest"); };
+  if (upBtn) upBtn.onclick = () => { go("validation"); };
   draw();
 
   // Refresh health counters non-blockingly so switching domains stays instantaneous

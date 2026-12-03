@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/static/app.css?v=20261202u">
+<link rel="stylesheet" href="/static/app.css?v=20261202s">
 </head>
 <body>
 <div class="shell" id="appShell">
@@ -28,48 +28,16 @@
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
         </button>
       </div>
-      <div class="domain-switch" id="domainSwitch" role="group" aria-label="Engineering domain">
-        <button type="button" class="dom-col active" data-domain="highways" aria-pressed="true" title="NHAI Highways">
-          <span class="dom-abbr" aria-hidden="true">H</span>
-          <span class="dom-name">NHAI Highways</span>
-          <span class="dom-meta mono" id="domCountHighways">IRC · MoRTH · NHAI</span>
-        </button>
-      </div>
       <nav id="nav" aria-label="Primary">
-        <a data-view="validation" class="active" title="Validation"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></span><span class="nav-lbl">Validation</span></a>
+        <a data-view="projects" class="active" title="Projects"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span><span class="nav-lbl">Projects</span></a>
+        <a data-view="validation" title="Validation"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></span><span class="nav-lbl">Validation</span></a>
         <a data-view="ask" title="Ask"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h6"/></svg></span><span class="nav-lbl">Ask Dual-KB</span></a>
         <a data-view="library" title="Library"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span class="nav-lbl">Library</span></a>
-        <a data-view="ingest" title="Ingest"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg></span><span class="nav-lbl">Ingest</span><span class="badge" id="jobCount"></span></a>
-        <a data-view="govern" title="Govern"><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></span><span class="nav-lbl">Govern</span></a>
       </nav>
-      <div class="side-foot" id="sideFoot"></div>
     </div>
     <div class="side-resizer" id="sideResizer" role="separator" aria-orientation="vertical" aria-controls="sidebar" aria-label="Resize sidebar" aria-valuemin="180" aria-valuemax="380" aria-valuenow="232" tabindex="0" title="Drag to resize sidebar (double-click to reset)"></div>
   </aside>
   <main>
-    <header class="top">
-      <div class="tenant-wrap">
-        <div class="tenant" id="tenantName">…</div>
-        <span class="domain-badge mono" id="topDomainBadge" data-domain="highways">Highways · NHAI / IRC / MoRTH</span>
-      </div>
-      <div class="top-controls">
-        <div class="model-pick">
-          <label for="modelSel" class="eyebrow">Model</label>
-          <select id="modelSel" aria-label="Model provider">
-            <option value="vertex_adc">Google Vertex AI (gcloud ADC)</option>
-            <option value="openai_compat">OpenAI-compatible API</option>
-            <option value="offline">Built-in offline (extractive-v1)</option>
-          </select>
-          <span id="modelStatusPill" class="pill neutral">…</span>
-          <button type="button" class="btn ghost sm" id="modelCfgBtn">Configure</button>
-        </div>
-        <div class="who">
-          <label for="userSel" class="eyebrow">Viewing as</label>
-          <select id="userSel"></select>
-          <div class="chips" id="userChips"></div>
-        </div>
-      </div>
-    </header>
     <section id="view"></section>
   </main>
 </div>
@@ -146,8 +114,8 @@
 <script src="/static/workflows.js?v=20261123b"></script>
 <script src="/static/integrations.js?v=20261123b"></script>
 <script src="/static/agents.js?v=20261123b"></script>
-<script src="/static/bridge.js?v=20261202u"></script>
-<script src="/static/validation.js?v=20261202u"></script>
-<script src="/static/app.js?v=20261202u"></script>
+<script src="/static/bridge.js?v=20261202z"></script>
+<script src="/static/validation.js?v=20261203f"></script>
+<script src="/static/app.js?v=20261202h"></script>
 </body>
 </html>

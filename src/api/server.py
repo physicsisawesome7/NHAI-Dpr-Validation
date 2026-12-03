@@ -1,12 +1,15 @@
 from __future__ import annotations
 
+import asyncio
 import base64
 from collections import Counter, defaultdict
+import gc
 from io import BytesIO
 import json
 import os
 from pathlib import Path
 import re
+import threading
 import time
 from typing import Any
 
@@ -38,6 +41,18 @@ app.mount("/static", StaticFiles(directory=str(WEB_DIR)), name="static")
 
 _VALIDATION_HISTORY: dict[str, list[dict[str, Any]]] = defaultdict(list)
 _INGEST_JOBS: dict[str, dict[str, Any]] = {}
+_VALIDATION_JOBS: dict[str, dict[str, Any]] = {}
+_PIPELINE_LOCK = threading.Lock()
+
+
+def _latest_project_job(project_id: str) -> dict[str, Any] | None:
+    matching = [j for j in _VALIDATION_JOBS.values() if j.get("project_id") == project_id]
+    if not matching:
+        return None
+    running = [j for j in matching if j.get("status") == "running"]
+    pool = running or matching
+    latest = max(pool, key=lambda j: float(j.get("started_at") or 0.0))
+    return {k: v for k, v in latest.items() if k != "report"}
 
 
 def _list_projects() -> list[str]:
@@ -99,11 +114,11 @@ def _load_manifest_books(project_id: str) -> list[dict[str, Any]]:
     return books
 
 
-def _qdrant_count(project_id: str) -> int:
+def _qdrant_info(project_id: str) -> tuple[int, str, str, bool]:
     ws = ProjectWorkspace(project_id, base_dir=PROJECTS_DIR)
     store = ProjectQdrantStore(ws)
     try:
-        return store.count()
+        return store.count(), store.collection_name, store.location, store.is_remote
     finally:
         store.close()
 
@@ -332,6 +347,20 @@ def _consistency_to_validation_report(project_id: str) -> dict[str, Any]:
         if o.get("severity") == "Critical"
     ][:6]
 
+    s7_findings = [
+        {
+            **f,
+            "standard_ref": (
+                f"{(f.get('evidence_b') or {}).get('doc_name', '')}"
+                + (f" ({(f.get('evidence_b') or {}).get('page_or_sheet', '')})" if (f.get("evidence_b") or {}).get("page_or_sheet") else "")
+            ).strip() or f["standard_ref"],
+            "detail": f.get("description", ""),
+        }
+        for f in findings
+        if str(f.get("obs_id", "")).startswith("S7-")
+    ]
+    rule_findings = (s7_findings + [f for f in findings if not str(f.get("obs_id", "")).startswith("S7-")])[:8]
+
     return {
         "report_id": f"val-{project_id}-{int(time.time())}",
         "project_id": project_id,
@@ -367,7 +396,7 @@ def _consistency_to_validation_report(project_id: str) -> dict[str, Any]:
         "dpr_audit": {
             "completeness_matrix": rep.get("completeness_matrix", []),
             "reconciliation": {"status": "MISMATCH" if any(r["status"] == "MISMATCH" for r in rec_rows) else "MATCH", "rows": rec_rows},
-            "rule_findings": findings[:8],
+            "rule_findings": rule_findings,
             "excel_audit": excel_audit,
             "circular_sources": [
                 {"ref": "IRC:SP:84-2019", "title": "Four Laning Manual"},
@@ -389,7 +418,66 @@ def root_index() -> FileResponse:
 @app.get("/api/projects")
 def list_projects() -> dict[str, Any]:
     projs = _list_projects()
-    return {"projects": projs or [DEFAULT_PROJECT], "active_project": _active_project()}
+    items: list[dict[str, Any]] = []
+    for p in projs:
+        ws = ProjectWorkspace(p, base_dir=PROJECTS_DIR)
+        manifest = ws.load_manifest()
+        docs_cnt = len(manifest.files)
+        up_dir = PROJECTS_DIR / p / "uploads"
+        uploads_cnt = sum(1 for f in up_dir.iterdir() if f.is_file()) if up_dir.exists() else 0
+        chunks_cnt = sum(e.chunk_count for e in manifest.files.values())
+        tables_cnt = sum(e.table_count for e in manifest.files.values())
+        rep_path = PROJECTS_DIR / p / "consistency_report.json"
+        verdict = "PENDING"
+        score: int | None = None
+        sev: dict[str, int] = {}
+        total_obs = 0
+        comp_stats = {"present": 0, "partial": 0, "missing": 0, "total": 0}
+        generated_at = ""
+        if rep_path.exists():
+            try:
+                rep = json.loads(rep_path.read_text(encoding="utf-8"))
+                sev = rep.get("severity_counts", {})
+                crit = sev.get("Critical", 0)
+                maj = sev.get("Major", 0)
+                total_obs = len(rep.get("observations", []))
+                verdict = "FAIL" if crit > 0 else ("CONDITIONAL" if maj > 0 else "PASS")
+                score = max(15, 100 - crit * 2 - maj) if total_obs else 100
+                comp = rep.get("completeness_matrix", [])
+                comp_stats = {
+                    "present": sum(1 for c in comp if c.get("status") == "PRESENT"),
+                    "partial": sum(1 for c in comp if c.get("status") == "PARTIAL"),
+                    "missing": sum(1 for c in comp if c.get("status") == "MISSING"),
+                    "total": len(comp),
+                }
+                generated_at = str(rep.get("generated_at", ""))
+            except Exception:
+                pass
+        job_info = _latest_project_job(p)
+        active_job = None
+        if job_info and job_info.get("status") == "running":
+            active_job = job_info
+            verdict = "PROCESSING"
+        elif job_info and job_info.get("status") == "error" and not rep_path.exists():
+            active_job = job_info
+            verdict = "ERROR"
+        items.append(
+            {
+                "project_id": p,
+                "docs_count": docs_cnt,
+                "uploads_count": uploads_cnt,
+                "chunks_count": chunks_cnt,
+                "tables_count": tables_cnt,
+                "overall_verdict": verdict,
+                "compliance_score": score,
+                "total_observations": total_obs,
+                "severity_counts": sev,
+                "completeness": comp_stats,
+                "generated_at": generated_at,
+                "active_job": active_job,
+            }
+        )
+    return {"projects": projs or [DEFAULT_PROJECT], "active_project": _active_project(), "items": items}
 
 
 @app.get("/api/whoami")
@@ -419,15 +507,15 @@ def whoami() -> dict[str, Any]:
 def domains(project: str | None = None) -> dict[str, Any]:
     proj = _active_project(project)
     books = _load_manifest_books(proj)
-    chunks = _qdrant_count(proj)
+    chunks, q_col, _q_loc, _is_remote = _qdrant_info(proj)
     return {
         "domains": [
             {
                 "id": "highways",
                 "name": "Highways & Bridges (NHAI)",
                 "short_label": "Highways",
-                "collection_prefix": f"hwy_{proj}_",
-                "ask_eyebrow": f"NHAI Project {proj} · Local Qdrant Hybrid Search",
+                "collection_prefix": q_col,
+                "ask_eyebrow": f"NHAI Project {proj} · Qdrant Hybrid Search",
                 "ask_headline": f"Query {proj} DPR Documents & Extracted Drawings",
                 "ask_lede": f"Hybrid Dense + BM25 search across {len(books)} ingested DPR documents ({chunks} vectors).",
                 "stats": {"books_indexed": len(books), "chunks_indexed": chunks},
@@ -440,7 +528,7 @@ def domains(project: str | None = None) -> dict[str, Any]:
 def stats(project: str | None = None) -> dict[str, Any]:
     proj = _active_project(project)
     books = _load_manifest_books(proj)
-    chunks = _qdrant_count(proj)
+    chunks, q_col, q_loc, _is_remote = _qdrant_info(proj)
     kb_h = StandardsKBClient().health()
     return {
         "project_id": proj,
@@ -450,7 +538,7 @@ def stats(project: str | None = None) -> dict[str, Any]:
         "kb_points": kb_h.get("points_count", 0),
         "models": {
             "embedder": "BAAI/bge-small-en-v1.5 + Qdrant/bm25",
-            "vector_backend": f"Qdrant Local ({proj}) + KB ({kb_h.get('points_count', 0)})",
+            "vector_backend": f"Qdrant ({q_col} @ {q_loc}) + KB ({kb_h.get('points_count', 0)})",
             "routes": {"chat": os.environ.get("OPENCODE_VISION_MODEL", "deepseek-v4.1-flash") + " @ opencode.ai"},
         },
         "domains": {"highways": {"enabled": True, "books_indexed": len(books), "chunks_indexed": chunks}},
@@ -474,22 +562,29 @@ def alerts() -> list[Any]:
 
 
 @app.get("/api/jobs")
-def jobs() -> dict[str, Any]:
-    return {"jobs": []}
+def jobs(limit: int = 30) -> dict[str, Any]:
+    all_jobs = list(_VALIDATION_JOBS.values()) + list(_INGEST_JOBS.values())
+    all_jobs.sort(key=lambda j: j.get("started_at", 0), reverse=True)
+    return {
+        "jobs": [
+            {k: v for k, v in j.items() if k != "report"}
+            for j in all_jobs[:limit]
+        ]
+    }
 
 
 @app.get("/api/bridge/health")
 def bridge_health(domain: str = "highways", project: str | None = None) -> dict[str, Any]:
     proj = _active_project(project)
     books = _load_manifest_books(proj)
-    chunks = _qdrant_count(proj)
+    chunks, q_col, q_loc, _is_remote = _qdrant_info(proj)
     return {
         "enabled": True,
         "ok": True,
         "status": "ready",
         "domain_name": "Highways & Bridges (NHAI)",
-        "collection_prefix": f"hwy_{proj}_",
-        "qdrant_url": f"local:{PROJECTS_DIR / proj / 'qdrant_db'}",
+        "collection_prefix": q_col,
+        "qdrant_url": q_loc,
         "qdrant_collections": 1,
         "qdrant_offline": False,
         "sqlite_ok": True,
@@ -564,6 +659,7 @@ async def bridge_chat(
     if not only_standards and (PROJECTS_DIR / proj).exists():
         ws = ProjectWorkspace(proj, base_dir=PROJECTS_DIR)
         store = ProjectQdrantStore(ws)
+        q_col = store.collection_name
         try:
             hits = store.search(query=effective_q, top_k=6 if doc_name else 5, doc_name=doc_name)
         finally:
@@ -578,7 +674,7 @@ async def bridge_chat(
                     "item_type": h.get("chunk_type", "text"),
                     "item_key": h.get("section_path", ""),
                     "dense_score": round(float(h.get("score", 0.0)), 4),
-                    "collection_name": f"hwy_{proj}",
+                    "collection_name": q_col,
                     "point_id": h.get("chunk_id", ""),
                     "text": h.get("text", ""),
                 }
@@ -713,7 +809,7 @@ async def bridge_upload(
                 "book_title": res["doc_name"],
                 "items_indexed": res["chunks_upserted"],
                 "status": "indexed",
-                "qdrant_url": str(res["qdrant_dir"]),
+                "qdrant_url": f"{res.get('qdrant_url', '')} ({res.get('qdrant_collection', '')})",
             }
         )
     # Refresh consistency & Suite 7 report after ingesting new project documents
@@ -834,6 +930,80 @@ def validation_report_detail(report_id: str, project: str | None = None) -> dict
     return _consistency_to_validation_report(_active_project(project))
 
 
+def _execute_validation_pipeline(
+    proj: str,
+    saved_paths: list[Path],
+    document_title: str,
+    job: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    if job is not None and _PIPELINE_LOCK.locked():
+        job["stage"] = "Queued behind active DPR job..."
+    with _PIPELINE_LOCK:
+        warnings: list[str] = []
+        ingested_ok = 0
+        total_files = len(saved_paths)
+        for idx, dest in enumerate(saved_paths, start=1):
+            if job is not None:
+                job["current_file"] = dest.name
+                job["stage"] = f"Extracting & indexing ({idx}/{total_files}): {dest.name}"
+            try:
+                ingest_file(project_id=proj, file_path=dest, base_dir=PROJECTS_DIR)
+                ingested_ok += 1
+            except Exception as exc:
+                warnings.append(f"{dest.name}: {exc}")
+            finally:
+                gc.collect()
+            if job is not None:
+                job["files_done"] = idx
+
+        if saved_paths and ingested_ok == 0:
+            raise RuntimeError("; ".join(warnings) or "All uploaded files failed to ingest.")
+
+        if job is not None:
+            job["current_file"] = ""
+            job["warnings"] = warnings
+            job["stage"] = "Running Suites 1–8 cross-document & IRC/MoRTH audit..."
+
+        run_consistency(proj, base_dir=PROJECTS_DIR, use_ai=bool(os.environ.get("OPENCODE_API_KEY")))
+        rep = _consistency_to_validation_report(proj)
+        if document_title.strip():
+            rep["document_title"] = document_title.strip()
+        if warnings:
+            rep.setdefault("missing_sections", [])
+            rep["upload_warnings"] = warnings
+        _VALIDATION_HISTORY[proj].insert(0, rep)
+        return rep
+
+
+def _validation_worker(
+    job_id: str,
+    proj: str,
+    saved_paths: list[Path],
+    document_title: str,
+) -> None:
+    job = _VALIDATION_JOBS[job_id]
+    try:
+        rep = _execute_validation_pipeline(proj, saved_paths, document_title, job=job)
+        job["report"] = rep
+        job["status"] = "done"
+        job["stage"] = "Audit complete"
+    except Exception as exc:
+        job["status"] = "error"
+        job["error"] = str(exc)
+        job["stage"] = "Failed"
+    finally:
+        job["current_file"] = ""
+        job["finished_at"] = time.time()
+
+
+@app.get("/api/validation/jobs/{job_id}")
+def validation_job_status(job_id: str) -> dict[str, Any]:
+    job = _VALIDATION_JOBS.get(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail="Validation job not found")
+    return job
+
+
 @app.post("/api/validation/run")
 async def validation_run(
     domain: str = Form("highways"),
@@ -843,24 +1013,78 @@ async def validation_run(
     document_title: str = Form(""),
     document_text: str = Form(""),
     focus_notes: str = Form(""),
+    async_job: str = Form("0"),
     files: list[UploadFile] = File(default=[]),
 ) -> dict[str, Any]:
     chosen = project_id.strip() or doc_subsection.strip() or DEFAULT_PROJECT
     proj = slugify_project_id(chosen)
+    ProjectWorkspace(proj, base_dir=PROJECTS_DIR)
+    saved_paths: list[Path] = []
     if files:
         up_dir = PROJECTS_DIR / proj / "uploads"
         up_dir.mkdir(parents=True, exist_ok=True)
         for uf in files:
-            if uf.filename:
-                dest = up_dir / uf.filename
+            raw_name = Path(uf.filename or "").name
+            if raw_name:
+                dest = up_dir / raw_name
                 dest.write_bytes(await uf.read())
-                ingest_file(project_id=proj, file_path=dest, base_dir=PROJECTS_DIR)
-    run_consistency(proj, base_dir=PROJECTS_DIR, use_ai=bool(os.environ.get("OPENCODE_API_KEY")))
-    rep = _consistency_to_validation_report(proj)
-    if document_title.strip():
-        rep["document_title"] = document_title.strip()
-    _VALIDATION_HISTORY[proj].insert(0, rep)
-    return rep
+                saved_paths.append(dest)
+
+    job_id = f"valjob-{proj}-{int(time.time() * 1000)}"
+    job: dict[str, Any] = {
+        "job_id": job_id,
+        "project_id": proj,
+        "status": "running",
+        "stage": (
+            f"Queued {len(saved_paths)} file(s) for extraction..."
+            if saved_paths
+            else "Running Suites 1–8 cross-document & IRC/MoRTH audit..."
+        ),
+        "current_file": saved_paths[0].name if saved_paths else "",
+        "files_done": 0,
+        "files_total": len(saved_paths),
+        "warnings": [],
+        "error": "",
+        "report": None,
+        "started_at": time.time(),
+        "finished_at": None,
+    }
+    _VALIDATION_JOBS[job_id] = job
+
+    if async_job.strip().lower() in {"1", "true", "yes"}:
+        t = threading.Thread(
+            target=_validation_worker,
+            args=(job_id, proj, saved_paths, document_title),
+            daemon=True,
+        )
+        t.start()
+        return {
+            "job_id": job_id,
+            "project_id": proj,
+            "status": "running",
+            "stage": job["stage"],
+            "files_total": len(saved_paths),
+        }
+
+    try:
+        rep = await asyncio.to_thread(
+            _execute_validation_pipeline, proj, saved_paths, document_title, job
+        )
+        job["report"] = rep
+        job["status"] = "done"
+        job["stage"] = "Audit complete"
+        job["current_file"] = ""
+        job["finished_at"] = time.time()
+        return rep
+    except Exception as exc:
+        job["status"] = "error"
+        job["error"] = str(exc)
+        job["stage"] = "Failed"
+        job["current_file"] = ""
+        job["finished_at"] = time.time()
+        if isinstance(exc, RuntimeError):
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        raise
 
 
 @app.post("/api/validation/review")

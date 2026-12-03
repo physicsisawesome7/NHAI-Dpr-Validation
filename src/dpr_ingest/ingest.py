@@ -93,6 +93,8 @@ def ingest_file(
     try:
         upserted = store.upsert_document(result)
         total_points = store.count()
+        qdrant_col = store.collection_name
+        qdrant_loc = store.location
     finally:
         store.close()
 
@@ -108,6 +110,8 @@ def ingest_file(
         "total_project_vectors": total_points,
         "extracted_json": str(json_path),
         "qdrant_dir": str(workspace.qdrant_dir),
+        "qdrant_collection": qdrant_col,
+        "qdrant_url": qdrant_loc,
     }
 
 

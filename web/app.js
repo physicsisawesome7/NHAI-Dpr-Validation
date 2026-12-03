@@ -1,17 +1,16 @@
 /* CivilSmriti by Aagento Systems web app: no build step, no third-party requests. */
 "use strict";
 
-const S = { me: null, user: null, view: "validation", domain: "highways", domainsMeta: {}, _renderGen: 0, turns: [], sel: null, docs: [], modelCfg: null };
+const S = { me: null, user: null, view: "projects", domain: "highways", domainsMeta: {}, _renderGen: 0, turns: [], sel: null, docs: [], modelCfg: null };
 const VIEW_LABELS = {
+  projects: "Projects",
   ask: "Ask",
   validation: "Validation",
   agents: "Agents",
   library: "Library",
-  ingest: "Ingest",
   watch: "Watch",
   skills: "Skills",
   memory: "Memory",
-  govern: "Govern",
 };
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -197,6 +196,8 @@ function initSidebarLayout() {
 }
 
 function refreshSideFoot() {
+  const foot = $("#sideFoot");
+  if (!foot) return Promise.resolve();
   const proj = typeof brActiveProject === "function" ? brActiveProject() : "";
   const q = proj ? `?project=${encodeURIComponent(proj)}` : "";
   return api(`/api/stats${q}`).then((s) => {
@@ -210,12 +211,14 @@ function refreshSideFoot() {
       `chat: ${chatInfo.short}`,
       `store: ${s.models?.vector_backend || ""}`,
     ].filter(Boolean);
-    $("#sideFoot").innerHTML = lines
-      .map((ln, idx) => {
-        const titleTxt = idx === lines.length - 2 ? chatInfo.full : ln;
-        return `<div class="sf-line" title="${esc(titleTxt)}">${esc(ln)}</div>`;
-      })
-      .join("");
+    if (foot) {
+      foot.innerHTML = lines
+        .map((ln, idx) => {
+          const titleTxt = idx === lines.length - 2 ? chatInfo.full : ln;
+          return `<div class="sf-line" title="${esc(titleTxt)}">${esc(ln)}</div>`;
+        })
+        .join("");
+    }
   }).catch(() => {});
 }
 
@@ -261,17 +264,21 @@ async function loadMe() {
   }
   S.user = S.me.user.id;
   store("smriti.user", S.user);
-  $("#tenantName").textContent = S.me.tenant.name;
+  const tenEl = $("#tenantName");
+  if (tenEl) tenEl.textContent = S.me.tenant.name;
   const sel = $("#userSel");
-  sel.innerHTML = S.me.directory.map((u) => `<option value="${esc(u.id)}" ${u.id === S.user ? "selected" : ""}>${esc(u.name)} · ${esc(u.title)}</option>`).join("");
+  if (sel) sel.innerHTML = S.me.directory.map((u) => `<option value="${esc(u.id)}" ${u.id === S.user ? "selected" : ""}>${esc(u.name)} · ${esc(u.title)}</option>`).join("");
   const u = S.me.user;
-  $("#userChips").innerHTML = [
-    ...u.roles.map((r) => `<span class="chip v">${esc(r)}</span>`),
-    `<span class="chip">clearance: ${esc(u.clearance)}</span>`,
-    u.divisions.length ? `<span class="chip">div: ${esc(u.divisions.join(", "))}</span>` : "",
-    u.projects.length ? `<span class="chip">proj: ${esc(u.projects.join(", "))}</span>` : "",
-    u.unmask.length ? `<span class="chip v">unmask: ${esc(u.unmask.join(", "))}</span>` : "",
-  ].join("");
+  const chipsEl = $("#userChips");
+  if (chipsEl) {
+    chipsEl.innerHTML = [
+      ...u.roles.map((r) => `<span class="chip v">${esc(r)}</span>`),
+      `<span class="chip">clearance: ${esc(u.clearance)}</span>`,
+      u.divisions.length ? `<span class="chip">div: ${esc(u.divisions.join(", "))}</span>` : "",
+      u.projects.length ? `<span class="chip">proj: ${esc(u.projects.join(", "))}</span>` : "",
+      u.unmask.length ? `<span class="chip v">unmask: ${esc(u.unmask.join(", "))}</span>` : "",
+    ].join("");
+  }
   await loadDomains();
   if (typeof BR !== "undefined") {
     BR.enabled = !!S.me.bridge_kb;
@@ -280,18 +287,15 @@ async function loadMe() {
   refreshSideFoot();
   loadModelConfig(true);
   api("/api/alerts").then((a) => ($("#alertCount").textContent = a.length || "")).catch(() => {});
-  const ingestNav = $('#nav a[data-view="ingest"]');
-  const bridgeIngestOk = typeof BR !== "undefined" && BR.enabled && S.me.demo;
-  ingestNav.hidden = !(bridgeIngestOk || can("upload") || can("curate") || can("administer"));
-  if (ingestNav.hidden && S.view === "ingest") S.view = "ask";
+  if (S.view === "ingest") S.view = "validation";
   refreshJobBadge();
 }
 
 /* ------------------------------------------------------------ router */
 
-const VIEWS = { ask: viewAsk, validation: viewValidation, agents: viewAgents, library: viewLibrary, ingest: viewIngest, watch: viewWatch, skills: viewSkills, memory: viewMemory, govern: viewGovern };
+const VIEWS = { projects: viewProjects, ask: viewAsk, validation: viewValidation, agents: viewAgents, library: viewLibrary, watch: viewWatch, skills: viewSkills, memory: viewMemory };
 function go(view) {
-  if (!VIEWS[view]) view = "ask";
+  if (!VIEWS[view]) view = "projects";
   const gen = ++S._renderGen;
   stopPolling();
   if (typeof brStopPolling === "function") brStopPolling();
@@ -300,7 +304,11 @@ function go(view) {
   store("smriti.view", view);
   updateDomainChrome();
   if (location.hash.slice(1) !== view) history.replaceState(null, "", `${location.pathname}${location.search}#${view}`);
-  $$("#nav a").forEach((a) => a.classList.toggle("active", a.dataset.view === view));
+  $$("#nav a").forEach((a) => {
+    const v = a.dataset.view;
+    a.classList.toggle("active", v === view);
+    if (v === "validation" || v === "ask") a.hidden = view === "projects";
+  });
   $("#view").innerHTML = `<div class="muted"><span class="spin"></span> Loading…</div>`;
   VIEWS[view]().catch((e) => {
     if (gen === S._renderGen) $("#view").innerHTML = `<div class="empty">${esc(e.message)}</div>`;
@@ -1057,23 +1065,26 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest("[data-open-doc]");
   if (a) { e.preventDefault(); openDoc(a.dataset.openDoc); }
 });
-$("#userSel").onchange = async (e) => {
-  S.user = e.target.value;
-  S.turns = []; S.sel = null;
-  ING.types = null; ING.editing = null; ING.kind = null;
-  Object.assign(AG, { cat: null, chat: AG.chat, conv: null, turns: [], toolKind: null, toolEdit: null });
-  if (AG.tab === "build") AG.tab = "agents";
-  await loadMe();
-  go(S.view);
-  toast(`Now viewing as ${S.me.user.name}. The same questions can give different, permitted answers.`);
-};
+const userSelEl = $("#userSel");
+if (userSelEl) {
+  userSelEl.onchange = async (e) => {
+    S.user = e.target.value;
+    S.turns = []; S.sel = null;
+    ING.types = null; ING.editing = null; ING.kind = null;
+    Object.assign(AG, { cat: null, chat: AG.chat, conv: null, turns: [], toolKind: null, toolEdit: null });
+    if (AG.tab === "build") AG.tab = "agents";
+    await loadMe();
+    go(S.view);
+    toast(`Now viewing as ${S.me.user.name}. The same questions can give different, permitted answers.`);
+  };
+}
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { $("#drawer").hidden = true; stopPolling(); } });
 (async () => {
   S.user = store("smriti.user");
   try { await loadMe(); } catch (_) { S.user = null; await loadMe(); }
   // deep links: /#agents opens a view; /?q=...#ask asks a question on load
   const fromHash = location.hash.slice(1).split("?")[0];
-  go(VIEWS[fromHash] ? fromHash : store("smriti.view") || "validation");
+  go(VIEWS[fromHash] ? fromHash : "projects");
   const q = new URLSearchParams(location.search).get("q");
   if (q && S.view === "ask") setTimeout(() => { const box = $("#q"); if (box) { box.value = q; doAsk(); } }, 0);
 })();

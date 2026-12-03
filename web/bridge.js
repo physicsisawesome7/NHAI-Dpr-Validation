@@ -27,7 +27,7 @@ function brSetActiveProject(proj) {
   const p = String(proj || "").trim();
   BR.projectId = p;
   if (typeof VAL !== "undefined") VAL.projectId = p;
-  try { if (p) localStorage.setItem("nhai.project", p); } catch (_) {}
+  try { if (p) localStorage.setItem("nhai.project", p); } catch (_) { }
 }
 
 function brDomain() {
@@ -99,6 +99,8 @@ async function brRefreshCatalog(fetchHealth = false, dom = brDomain()) {
       dData.domains.forEach((d) => { S.domainsMeta[d.id] = d; });
     }
     st.books = bData?.books || [];
+    st.projectFiles = bData?.project_files || [];
+    st.activeJob = bData?.active_job || null;
     st.sections = bData?.sections || null;
     st.dprFolders = bData?.dpr_folders || [];
     st.counts = bData?.counts || null;
@@ -107,7 +109,7 @@ async function brRefreshCatalog(fetchHealth = false, dom = brDomain()) {
     if (badgeEl) {
       badgeEl.textContent = `${st.books.length} docs`;
     }
-  } catch (_) {}
+  } catch (_) { }
 }
 
 function brOpenImageModal(src, title, caption) {
@@ -423,15 +425,15 @@ function brRenderEvidence(turn, hlN = null) {
     html += `<div class="card"><div class="row"><h2 style="margin:0">Output Verification</h2><span class="spacer"></span>${pill(v.passed ? "verified" : "failed", v.passed ? "ok" : "warn")}</div>
       <div class="row" style="margin:10px 0 6px"><div class="meter" style="flex:1"><div style="width:${pct}%"></div></div><span class="mono">${pct}% supported</span></div>
       <div class="steps">${sents.length ? sents.map((s) => {
-        const extra = [
-          s.citations?.length ? `[${s.citations.join(",")}]` : "uncited",
-          `support=${s.support}`,
-          s.numbers_not_in_source?.length ? `ungrounded: ${s.numbers_not_in_source.join(", ")}` : "",
-          s.cited && s.polarity_ok === false ? "polarity mismatch" : "",
-          s.cited && s.quantifier_ok === false ? "bound mismatch" : "",
-        ].filter(Boolean).join(" · ");
-        return `<div class="s"><span class="dot ${s.supported ? "" : "b"}"></span><div>${esc(s.sentence)} <span class="mono muted">(${esc(extra)})</span></div></div>`;
-      }).join("") : `<span class="muted">${r.abstained ? "Abstained safely — no ungrounded claims emitted." : "No factual sentences checked."}</span>`}</div></div>`;
+      const extra = [
+        s.citations?.length ? `[${s.citations.join(",")}]` : "uncited",
+        `support=${s.support}`,
+        s.numbers_not_in_source?.length ? `ungrounded: ${s.numbers_not_in_source.join(", ")}` : "",
+        s.cited && s.polarity_ok === false ? "polarity mismatch" : "",
+        s.cited && s.quantifier_ok === false ? "bound mismatch" : "",
+      ].filter(Boolean).join(" · ");
+      return `<div class="s"><span class="dot ${s.supported ? "" : "b"}"></span><div>${esc(s.sentence)} <span class="mono muted">(${esc(extra)})</span></div></div>`;
+    }).join("") : `<span class="muted">${r.abstained ? "Abstained safely — no ungrounded claims emitted." : "No factual sentences checked."}</span>`}</div></div>`;
   }
 
   const g = r.guardrails || [];
@@ -503,12 +505,12 @@ async function brDoAsk() {
   const bookLabel = bookObj ? bookObj.book_title : `All ${st.books.length} Highways Docs`;
   const history = BR.multiTurn !== false
     ? st.turns
-        .filter((t) => t.res && !t.res.blocked && !t.res.abstained)
-        .slice(-3)
-        .flatMap((t) => [
-          { role: "user", content: t.q || "[Image query]" },
-          { role: "assistant", content: t.res.answer || "" },
-        ])
+      .filter((t) => t.res && !t.res.blocked && !t.res.abstained)
+      .slice(-3)
+      .flatMap((t) => [
+        { role: "user", content: t.q || "[Image query]" },
+        { role: "assistant", content: t.res.answer || "" },
+      ])
     : [];
 
   let imgDataUrl = null;
@@ -587,6 +589,12 @@ async function renderBridgeLibraryPane(container) {
       <div class="card"><div class="stat" id="brLibChunksStat">${esc(h.chunks_indexed ?? "…")}</div><div class="stat-l">Indexed Vector Chunks</div></div>
       <div class="card"><div class="stat ${h.ok ? "good" : ""}" id="brLibQdrantStat">${esc(h.qdrant_offline ? "offline" : (h.qdrant_collections ?? st.books.length))}</div><div class="stat-l" id="brLibQdrantLbl">${esc(`Vector Store (${prefix}* · ${h.status || "checking"})`)}</div></div>
     </div>
+    ${st.activeJob?.status === "running" ? `<div class="banner warn row" id="brLibJobBanner" style="margin-bottom:12px">
+      <span class="spin"></span>
+      <span><b>Processing ${esc(brActiveProject())}:</b> ${esc(st.activeJob.stage || "Running…")}</span>
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost sm" id="brLibStopJobBtn" ${st.activeJob.cancel_requested ? "disabled" : ""}>${st.activeJob.cancel_requested ? "Stopping…" : "Stop Processing"}</button>
+    </div>` : ""}
     ${pendingBooks.length ? `<div class="banner abst row" id="brLibPendingBanner" style="margin-bottom:12px">
       <span><b>${pendingBooks.length} DataBank document(s) staged locally in SQLite</b> (<code>status=pending_qdrant_sync</code>) waiting to be synced to the Vector Store.</span>
       <span class="spacer"></span>
@@ -629,6 +637,16 @@ async function renderBridgeLibraryPane(container) {
   const dprRowsEl = $("#brDprRows", container);
   const upBtn = $("#brLibUploadBtn", container);
   const libSyncBtn = $("#brLibSyncBtn", container);
+  const libStopBtn = $("#brLibStopJobBtn", container);
+  if (libStopBtn && st.activeJob?.job_id) {
+    libStopBtn.onclick = async () => {
+      libStopBtn.disabled = true;
+      libStopBtn.textContent = "Stopping…";
+      if (typeof valCancelJob === "function") await valCancelJob(st.activeJob.job_id);
+      else await api(`/api/validation/jobs/${encodeURIComponent(st.activeJob.job_id)}/cancel`, { method: "POST" });
+      await renderBridgeLibraryPane(container);
+    };
+  }
   if (!filterEl || !groupEl || !rowsEl) return;
   if (libSyncBtn) {
     libSyncBtn.onclick = async () => {
@@ -653,15 +671,37 @@ async function renderBridgeLibraryPane(container) {
     if (!container.isConnected || (typeof S !== "undefined" && S._renderGen !== gen)) return;
     const q = (filterEl.value || "").trim().toLowerCase();
     const grp = groupEl.value;
+    const pendingUploads = (st.projectFiles || []).filter((f) => f.status !== "indexed");
+    const filtPending = pendingUploads.filter((f) => {
+      if (grp === "core") return false;
+      if (!q) return true;
+      return `${f.filename} ${f.status}`.toLowerCase().includes(q);
+    });
     const rows = st.books.filter((b) => {
       if (grp === "uploaded" && b.source_group !== "uploaded") return false;
       if (grp === "core" && b.source_group === "uploaded") return false;
       if (!q) return true;
       return `${b.book_title} ${b.book_slug} ${b.collection_name} ${b.source_group || ""}`.toLowerCase().includes(q);
     });
-    rowsEl.innerHTML = rows.map((b) => `
+    const pendingHtml = filtPending.map((f) => {
+      const lbl = f.status === "processing" ? "Processing" : (f.status === "queued" ? "Queued" : "Not extracted");
+      const cls = f.status === "not_extracted" ? "bad" : "warn";
+      return `
       <tr>
-        <th scope="row" class="click" data-br-inspect="${esc(b.book_slug)}"><b>${esc(b.book_title)}</b> ${b.source_group === "uploaded" ? pill("uploaded", "ok") : ""} ${b.status === "pending_qdrant_sync" ? pill("pending sync", "warn") : ""}</th>
+        <th scope="row"><b>${esc(f.filename)}</b> ${pill(lbl, cls)}</th>
+        <td class="mono muted">${esc(st.health?.collection_prefix || `dpr_proj_${brActiveProject()}`)}</td>
+        <td class="mono muted">—</td>
+        <td class="mono muted">—</td>
+        <td class="mono muted">—</td>
+        <td class="mono muted">—</td>
+        <td class="row">
+          ${f.status === "not_extracted" ? `<button type="button" class="btn ghost sm" data-br-del-raw="${esc(f.filename)}">Delete</button>` : `<span class="muted" style="font-size:12px">${esc(lbl)}…</span>`}
+        </td>
+      </tr>`;
+    }).join("");
+    rowsEl.innerHTML = pendingHtml + rows.map((b) => `
+      <tr>
+        <th scope="row" class="click" data-br-inspect="${esc(b.book_slug)}"><b>${esc(b.book_title)}</b> ${b.source_group === "uploaded" ? pill("indexed", "ok") : ""} ${b.status === "pending_qdrant_sync" ? pill("pending sync", "warn") : ""}</th>
         <td class="mono">${esc(b.collection_name)}</td>
         <td class="mono">${esc(b.indexed_pages)}</td>
         <td class="mono">${esc(b.indexed_drawings)}</td>
@@ -683,6 +723,20 @@ async function renderBridgeLibraryPane(container) {
       toast(`Scoped Ask to ${targetObj?.book_title || st.bookSlug}`);
     }));
     $$("[data-br-del]", container).forEach((el) => (el.onclick = () => brDeleteBook(el.dataset.brDel, () => renderBridgeLibraryPane(container), dom)));
+    $$("[data-br-del-raw]", container).forEach((el) => (el.onclick = async () => {
+      const proj = brActiveProject();
+      const fname = el.dataset.brDelRaw;
+      if (!confirm(`Delete unfinished upload "${fname}" from project ${proj}?`)) return;
+      el.disabled = true;
+      try {
+        await api(`/api/projects/${encodeURIComponent(proj)}/files?filename=${encodeURIComponent(fname)}`, { method: "DELETE" });
+        toast(`Deleted ${fname}.`);
+        await renderBridgeLibraryPane(container);
+      } catch (err) {
+        toast(err.message || "Delete failed.");
+        el.disabled = false;
+      }
+    }));
   };
 
   const libProjEl = $("#brLibProjSel", container);
@@ -722,7 +776,7 @@ async function renderBridgeLibraryPane(container) {
           : `Vector Store (${prefix}* · ${hd.status || "ready"}${pend})`;
       }
     })
-    .catch(() => {});
+    .catch(() => { });
 }
 
 async function brOpenBookDrawer(bookSlug, dom = brDomain()) {
@@ -996,7 +1050,7 @@ async function tabBridgeIngest(box) {
           }
         }
       }
-    } catch (_) {}
+    } catch (_) { }
   };
 
   $("#brRefreshSyncBtn", box).onclick = () => refreshPending(true);

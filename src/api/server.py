@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import threading
 import time
 from typing import Any
@@ -21,9 +22,15 @@ import httpx
 import openpyxl
 from openpyxl.styles import Font, PatternFill
 
+from qdrant_client import QdrantClient
+
 from src.dpr_ingest.ingest import ingest_file
 from src.dpr_ingest.project_store import ProjectWorkspace, slugify_project_id
-from src.dpr_ingest.qdrant_store import ProjectQdrantStore
+from src.dpr_ingest.qdrant_store import (
+    DEFAULT_PROJECT_QDRANT_URL,
+    ProjectQdrantStore,
+    project_collection_name,
+)
 from src.dpr_validate.checks import _match_sub_estimate_key
 from src.dpr_validate.kb_client import StandardsKBClient
 from src.dpr_validate.normalizers import NormalizedProjectData
@@ -53,6 +60,55 @@ def _latest_project_job(project_id: str) -> dict[str, Any] | None:
     pool = running or matching
     latest = max(pool, key=lambda j: float(j.get("started_at") or 0.0))
     return {k: v for k, v in latest.items() if k != "report"}
+
+
+def _project_file_statuses(project_id: str) -> list[dict[str, Any]]:
+    ws = ProjectWorkspace(project_id, base_dir=PROJECTS_DIR)
+    manifest = ws.load_manifest()
+    up_dir = PROJECTS_DIR / ws.project_id / "uploads"
+    up_sizes: dict[str, int] = {}
+    if up_dir.exists():
+        for p in up_dir.iterdir():
+            if p.is_file():
+                try:
+                    up_sizes[p.name] = p.stat().st_size
+                except OSError:
+                    up_sizes[p.name] = 0
+
+    job = _latest_project_job(ws.project_id)
+    is_running = bool(job and job.get("status") == "running")
+    cur_file = str(job.get("current_file") or "") if is_running else ""
+    queued_set = set(job.get("queued_files") or []) if is_running else set()
+    done_set = set(job.get("completed_files") or []) if is_running else set()
+
+    all_names = sorted(set(manifest.files.keys()) | set(up_sizes.keys()) | queued_set | ({cur_file} if cur_file else set()))
+    out: list[dict[str, Any]] = []
+    for fname in all_names:
+        if not fname:
+            continue
+        entry = manifest.files.get(fname)
+        slug = re.sub(r"[^A-Za-z0-9._-]+", "_", Path(fname).stem)
+        if is_running and fname == cur_file:
+            status = "processing"
+        elif is_running and fname in queued_set and fname not in done_set:
+            status = "queued"
+        elif entry is not None:
+            status = "indexed"
+        else:
+            status = "not_extracted"
+        out.append(
+            {
+                "filename": fname,
+                "book_slug": slug,
+                "status": status,
+                "size_bytes": up_sizes.get(fname, 0),
+                "chunks_count": entry.chunk_count if entry else 0,
+                "tables_count": entry.table_count if entry else 0,
+            }
+        )
+    order = {"processing": 0, "queued": 1, "not_extracted": 2, "indexed": 3}
+    out.sort(key=lambda x: (order.get(x["status"], 9), x["filename"].lower()))
+    return out
 
 
 def _list_projects() -> list[str]:
@@ -99,7 +155,7 @@ def _load_manifest_books(project_id: str) -> list[dict[str, Any]]:
             {
                 "book_slug": slug,
                 "book_title": doc_name,
-                "collection_name": f"hwy_{project_id}",
+                "collection_name": project_collection_name(project_id),
                 "source_group": "uploaded",
                 "status": "indexed",
                 "indexed_pages": pages,
@@ -475,6 +531,7 @@ def list_projects() -> dict[str, Any]:
                 "completeness": comp_stats,
                 "generated_at": generated_at,
                 "active_job": active_job,
+                "files": _project_file_statuses(p),
             }
         )
     return {"projects": projs or [DEFAULT_PROJECT], "active_project": _active_project(), "items": items}
@@ -603,7 +660,14 @@ def bridge_books(domain: str = "highways", project: str | None = None) -> dict[s
     proj = _active_project(project)
     projs = _list_projects() or [proj]
     books = _load_manifest_books(proj)
-    return {"project_id": proj, "projects": projs, "books": books, "sections": None}
+    return {
+        "project_id": proj,
+        "projects": projs,
+        "books": books,
+        "project_files": _project_file_statuses(proj),
+        "active_job": _latest_project_job(proj),
+        "sections": None,
+    }
 
 
 @app.get("/api/bridge/books/{book_slug}")
@@ -837,6 +901,96 @@ def bridge_ingest_job(job_id: str, domain: str = "highways") -> dict[str, Any]:
     raise HTTPException(status_code=404, detail="Ingest job not found")
 
 
+def _delete_project_file(project_id: str, target_name: str) -> dict[str, Any]:
+    ws = ProjectWorkspace(project_id, base_dir=PROJECTS_DIR)
+    manifest = ws.load_manifest()
+    deleted_any = False
+
+    if target_name in manifest.files:
+        entry = manifest.files.pop(target_name)
+        ws.save_manifest(manifest)
+        ext_p = Path(entry.extracted_json)
+        if not ext_p.is_absolute():
+            ext_p = ROOT_DIR / ext_p
+        if ext_p.exists():
+            ext_p.unlink()
+        store = ProjectQdrantStore(ws)
+        try:
+            store.delete_document(target_name)
+        finally:
+            store.close()
+        deleted_any = True
+
+    up_file = PROJECTS_DIR / ws.project_id / "uploads" / Path(target_name).name
+    if up_file.exists() and up_file.is_file():
+        up_file.unlink()
+        deleted_any = True
+
+    if not deleted_any:
+        raise HTTPException(status_code=404, detail=f"File '{target_name}' not found in {project_id}")
+
+    _VALIDATION_HISTORY[ws.project_id].clear()
+    return {"ok": True, "project_id": ws.project_id, "deleted": target_name}
+
+
+@app.delete("/api/projects/{project_id}")
+def delete_project(project_id: str) -> dict[str, Any]:
+    proj = slugify_project_id(project_id)
+    proj_dir = (PROJECTS_DIR / proj).resolve()
+    if proj_dir.parent != PROJECTS_DIR.resolve():
+        raise HTTPException(status_code=400, detail="Invalid project_id")
+
+    for j in _VALIDATION_JOBS.values():
+        if j.get("project_id") == proj and j.get("status") == "running":
+            if j.get("waiting_for_lock"):
+                j["cancel_requested"] = True
+                j["status"] = "cancelled"
+                j["stage"] = "Cancelled (project deleted)"
+                j["current_file"] = ""
+                j["queued_files"] = []
+                j["finished_at"] = time.time()
+            else:
+                raise HTTPException(
+                    status_code=409,
+                    detail=f"Project '{proj}' has a file actively extracting. Click Stop first before deleting.",
+                )
+
+    col = project_collection_name(proj)
+    col_deleted = False
+    mode = os.environ.get("QDRANT_PROJECT_MODE", "").strip().lower()
+    if mode != "local" and DEFAULT_PROJECT_QDRANT_URL:
+        try:
+            qc = QdrantClient(url=DEFAULT_PROJECT_QDRANT_URL, timeout=10.0)
+            try:
+                if any(c.name == col for c in qc.get_collections().collections):
+                    qc.delete_collection(col)
+                    col_deleted = True
+            finally:
+                qc.close()
+        except Exception:
+            pass
+
+    if not proj_dir.exists() and not col_deleted:
+        raise HTTPException(status_code=404, detail=f"Project '{proj}' not found")
+
+    if proj_dir.exists():
+        shutil.rmtree(proj_dir)
+
+    _VALIDATION_HISTORY.pop(proj, None)
+    for k in [k for k, v in _VALIDATION_JOBS.items() if v.get("project_id") == proj]:
+        _VALIDATION_JOBS.pop(k, None)
+    for k in [k for k, v in _INGEST_JOBS.items() if v.get("project_id") == proj]:
+        _INGEST_JOBS.pop(k, None)
+
+    return {"ok": True, "deleted_project": proj, "deleted_collection": col if col_deleted else None}
+
+
+@app.delete("/api/projects/{project_id}/files")
+def delete_project_file(project_id: str, filename: str) -> dict[str, Any]:
+    proj = _active_project(project_id)
+    return _delete_project_file(proj, filename)
+
+
 @app.delete("/api/bridge/ingest/books/{book_slug}")
 def bridge_delete_book(book_slug: str, domain: str = "highways", project: str | None = None) -> dict[str, Any]:
     proj = _active_project(project)
@@ -845,27 +999,19 @@ def bridge_delete_book(book_slug: str, domain: str = "highways", project: str | 
     target_name = None
     for doc_name in list(manifest.files.keys()):
         slug = re.sub(r"[^A-Za-z0-9._-]+", "_", Path(doc_name).stem)
-        if slug == book_slug:
+        if slug == book_slug or doc_name == book_slug:
             target_name = doc_name
             break
     if not target_name:
+        up_dir = PROJECTS_DIR / ws.project_id / "uploads"
+        if up_dir.exists():
+            for p in up_dir.iterdir():
+                if p.is_file() and (p.name == book_slug or re.sub(r"[^A-Za-z0-9._-]+", "_", p.stem) == book_slug):
+                    target_name = p.name
+                    break
+    if not target_name:
         raise HTTPException(status_code=404, detail=f"Document '{book_slug}' not found in {proj}")
-
-    entry = manifest.files.pop(target_name)
-    ws.save_manifest(manifest)
-    ext_p = Path(entry.extracted_json)
-    if not ext_p.is_absolute():
-        ext_p = ROOT_DIR / ext_p
-    if ext_p.exists():
-        ext_p.unlink()
-
-    store = ProjectQdrantStore(ws)
-    try:
-        store.delete_document(target_name)
-    finally:
-        store.close()
-    _VALIDATION_HISTORY[proj].clear()
-    return {"ok": True, "project_id": proj, "deleted": target_name}
+    return _delete_project_file(proj, target_name)
 
 
 @app.get("/api/validation/checklists")
@@ -930,6 +1076,10 @@ def validation_report_detail(report_id: str, project: str | None = None) -> dict
     return _consistency_to_validation_report(_active_project(project))
 
 
+class _JobCancelledError(Exception):
+    pass
+
+
 def _execute_validation_pipeline(
     proj: str,
     saved_paths: list[Path],
@@ -938,29 +1088,48 @@ def _execute_validation_pipeline(
 ) -> dict[str, Any]:
     if job is not None and _PIPELINE_LOCK.locked():
         job["stage"] = "Queued behind active DPR job..."
+        job["waiting_for_lock"] = True
     with _PIPELINE_LOCK:
+        if job is not None:
+            job["waiting_for_lock"] = False
+            if job.get("cancel_requested"):
+                raise _JobCancelledError("Cancelled before starting.")
+
         warnings: list[str] = []
         ingested_ok = 0
         total_files = len(saved_paths)
         for idx, dest in enumerate(saved_paths, start=1):
+            if job is not None and job.get("cancel_requested"):
+                raise _JobCancelledError(f"Stopped before {dest.name} ({ingested_ok}/{total_files} completed).")
             if job is not None:
                 job["current_file"] = dest.name
                 job["stage"] = f"Extracting & indexing ({idx}/{total_files}): {dest.name}"
             try:
                 ingest_file(project_id=proj, file_path=dest, base_dir=PROJECTS_DIR)
                 ingested_ok += 1
+                if job is not None:
+                    job.setdefault("completed_files", []).append(dest.name)
             except Exception as exc:
                 warnings.append(f"{dest.name}: {exc}")
             finally:
                 gc.collect()
             if job is not None:
                 job["files_done"] = idx
+                job["queued_files"] = [p.name for p in saved_paths[idx:]]
+                if job.get("cancel_requested"):
+                    raise _JobCancelledError(
+                        f"Stopped after {dest.name} ({ingested_ok}/{total_files} completed; remaining skipped)."
+                    )
 
         if saved_paths and ingested_ok == 0:
             raise RuntimeError("; ".join(warnings) or "All uploaded files failed to ingest.")
 
+        if job is not None and job.get("cancel_requested"):
+            raise _JobCancelledError("Stopped before running audit.")
+
         if job is not None:
             job["current_file"] = ""
+            job["queued_files"] = []
             job["warnings"] = warnings
             job["stage"] = "Running Suites 1–8 cross-document & IRC/MoRTH audit..."
 
@@ -987,6 +1156,10 @@ def _validation_worker(
         job["report"] = rep
         job["status"] = "done"
         job["stage"] = "Audit complete"
+    except _JobCancelledError as exc:
+        job["status"] = "cancelled"
+        job["stage"] = str(exc) or "Stopped by user"
+        job["queued_files"] = []
     except Exception as exc:
         job["status"] = "error"
         job["error"] = str(exc)
@@ -1002,6 +1175,26 @@ def validation_job_status(job_id: str) -> dict[str, Any]:
     if not job:
         raise HTTPException(status_code=404, detail="Validation job not found")
     return job
+
+
+@app.post("/api/validation/jobs/{job_id}/cancel")
+def validation_job_cancel(job_id: str) -> dict[str, Any]:
+    job = _VALIDATION_JOBS.get(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail="Validation job not found")
+    if job.get("status") != "running":
+        return {"ok": True, "job_id": job_id, "status": job.get("status"), "message": "Job is not running."}
+    job["cancel_requested"] = True
+    if job.get("waiting_for_lock"):
+        job["status"] = "cancelled"
+        job["stage"] = "Cancelled while queued"
+        job["current_file"] = ""
+        job["queued_files"] = []
+        job["finished_at"] = time.time()
+    else:
+        cur = job.get("current_file") or "current step"
+        job["stage"] = f"Stopping after {cur} (remaining queued files skipped)…"
+    return {"ok": True, "job_id": job_id, "status": job.get("status"), "stage": job.get("stage")}
 
 
 @app.post("/api/validation/run")
@@ -1041,8 +1234,12 @@ async def validation_run(
             else "Running Suites 1–8 cross-document & IRC/MoRTH audit..."
         ),
         "current_file": saved_paths[0].name if saved_paths else "",
+        "queued_files": [p.name for p in saved_paths],
+        "completed_files": [],
         "files_done": 0,
         "files_total": len(saved_paths),
+        "cancel_requested": False,
+        "waiting_for_lock": False,
         "warnings": [],
         "error": "",
         "report": None,

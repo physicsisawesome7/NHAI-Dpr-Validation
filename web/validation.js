@@ -31,6 +31,51 @@ function valVerdictCls(v) {
   return "bad";
 }
 
+function valFileStatusMeta(st) {
+  if (st === "indexed") return ["Indexed", "ok"];
+  if (st === "processing") return ["Processing", "warn"];
+  if (st === "queued") return ["Queued", "warn"];
+  return ["Not extracted", "bad"];
+}
+
+function valRenderProjFileRows(it) {
+  const files = Array.isArray(it.files) ? it.files : [];
+  if (!files.length) return "";
+  const hasPending = files.some((f) => f.status !== "indexed");
+  const idxCnt = files.filter((f) => f.status === "indexed").length;
+  return `
+    <details style="margin:2px 0" ${hasPending ? "open" : ""}>
+      <summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--muted)">
+        Uploaded Files (${idxCnt}/${files.length} Indexed)
+      </summary>
+      <div class="stack" style="gap:4px;margin-top:6px;max-height:145px;overflow:auto;padding-right:2px">
+        ${files.map((f) => {
+          const [lbl, cls] = valFileStatusMeta(f.status);
+          const sz = f.size_bytes && typeof brFmtBytes === "function" ? brFmtBytes(f.size_bytes) : "";
+          const canDel = f.status === "not_extracted" || f.status === "indexed";
+          return `
+            <div class="row" style="gap:6px;align-items:center;font-size:12px;padding:4px 6px;border-radius:6px;background:var(--bg);border:1px solid var(--line)">
+              <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(f.filename)}">${esc(f.filename)}</span>
+              ${sz ? `<span class="mono muted" style="font-size:11px">${esc(sz)}</span>` : ""}
+              ${pill(lbl, cls)}
+              ${canDel && f.status === "not_extracted" ? `<button type="button" class="btn ghost sm" style="padding:1px 6px;font-size:11px" data-proj-del-proj="${esc(it.project_id)}" data-proj-del-file="${esc(f.filename)}" title="Delete unfinished upload">Delete</button>` : ""}
+            </div>`;
+        }).join("")}
+      </div>
+    </details>`;
+}
+
+async function valCancelJob(jobId) {
+  if (!jobId) return;
+  try {
+    const res = await api(`/api/validation/jobs/${encodeURIComponent(jobId)}/cancel`, { method: "POST" });
+    toast(res.stage || "Stopping processing after current file…");
+    if (typeof VAL._refreshProjCards === "function") await VAL._refreshProjCards();
+  } catch (err) {
+    toast(err?.message || "Failed to stop job.");
+  }
+}
+
 function valRenderProjCardsHtml(items, activeProj) {
   if (!items.length) {
     return `<div class="empty">No DPR project workspaces found yet. Click <b>+ New DPR Project</b> to upload your first corridor package.</div>`;
@@ -65,7 +110,11 @@ function valRenderProjCardsHtml(items, activeProj) {
 
           ${isRunning ? `
             <div style="padding:8px 10px;border-radius:8px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-size:12px">
-              <div class="row" style="gap:6px;align-items:center"><span class="spin"></span><b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(job.stage || "Processing DPR…")}</b></div>
+              <div class="row" style="gap:6px;align-items:center">
+                <span class="spin"></span>
+                <b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(job.stage || "Processing DPR…")}</b>
+                <button type="button" class="btn ghost sm" style="border-color:#F59E0B;color:#92400E;padding:2px 8px;font-size:11px" data-job-cancel="${esc(job.job_id)}" ${job.cancel_requested ? "disabled" : ""}>${job.cancel_requested ? "Stopping…" : "Stop"}</button>
+              </div>
               ${pct !== null ? `<progress class="val-progress" style="margin-top:6px" max="100" value="${pct}"></progress>` : ""}
             </div>
           ` : isErr ? `
@@ -82,6 +131,8 @@ function valRenderProjCardsHtml(items, activeProj) {
             <div><div class="n">${esc(it.tables_count ?? 0)}</div><div class="l">Tables</div></div>
           </div>
 
+          ${valRenderProjFileRows(it)}
+
           <div class="chips">
             <span class="chip" style="color:#B91C1C;border-color:#FECACA;background:#FEF2F2">Critical: ${sev.Critical || 0}</span>
             <span class="chip" style="color:#B45309;border-color:#FDE68A;background:#FFFBEB">Major: ${sev.Major || 0}</span>
@@ -89,10 +140,12 @@ function valRenderProjCardsHtml(items, activeProj) {
             ${comp.total ? `<span class="chip">Deliverables: ${comp.present || 0}/${comp.total} Present</span>` : ""}
           </div>
 
-          <div class="row" style="margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)">
+          <div class="row" style="margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);flex-wrap:wrap;gap:6px">
             <button type="button" class="btn accent sm" data-proj-open="${esc(it.project_id)}" data-proj-dest="validation">${isRunning ? "View Progress →" : "Open Validation →"}</button>
             <button type="button" class="btn ghost sm" data-proj-open="${esc(it.project_id)}" data-proj-dest="ask">Ask Dual-KB</button>
             <button type="button" class="btn ghost sm" data-proj-open="${esc(it.project_id)}" data-proj-dest="library">Library</button>
+            <span class="spacer"></span>
+            <button type="button" class="btn ghost sm" style="color:#B91C1C;border-color:#FECACA" data-proj-del="${esc(it.project_id)}" ${isRunning ? 'disabled title="Click Stop first before deleting"' : 'title="Delete project, files, reports & Qdrant collection"'}>Delete</button>
           </div>
         </article>`;
       }).join("")}
@@ -135,8 +188,59 @@ async function viewProjects() {
   };
 
   const bindCardActions = () => {
-    $$("[data-proj-open]", $("#projCardsWrap")).forEach((btn) => {
+    const wrap = $("#projCardsWrap");
+    $$("[data-proj-open]", wrap).forEach((btn) => {
       btn.onclick = () => selectProject(btn.dataset.projOpen, btn.dataset.projDest);
+    });
+    $$("[data-job-cancel]", wrap).forEach((btn) => {
+      btn.onclick = () => {
+        btn.disabled = true;
+        btn.textContent = "Stopping…";
+        valCancelJob(btn.dataset.jobCancel);
+      };
+    });
+    $$("[data-proj-del-file]", wrap).forEach((btn) => {
+      btn.onclick = async () => {
+        const pid = btn.dataset.projDelProj;
+        const fname = btn.dataset.projDelFile;
+        if (!confirm(`Delete "${fname}" from project ${pid}?`)) return;
+        btn.disabled = true;
+        try {
+          await api(`/api/projects/${encodeURIComponent(pid)}/files?filename=${encodeURIComponent(fname)}`, { method: "DELETE" });
+          toast(`Deleted ${fname} from ${pid}.`);
+          await refreshProjCards();
+        } catch (err) {
+          toast(err?.message || "Delete failed.");
+          btn.disabled = false;
+        }
+      };
+    });
+    $$("[data-proj-del]", wrap).forEach((btn) => {
+      btn.onclick = async () => {
+        const pid = btn.dataset.projDel;
+        if (!confirm(`Delete project "${pid}" permanently?\n\nThis removes all uploaded & extracted files, audit reports, and its Qdrant vector collection.`)) return;
+        btn.disabled = true;
+        btn.textContent = "Deleting…";
+        try {
+          await api(`/api/projects/${encodeURIComponent(pid)}`, { method: "DELETE" });
+          if (VAL.projectId === pid) {
+            VAL.projectId = "";
+            VAL.reports.highways = null;
+            VAL.history.highways = [];
+          }
+          if (typeof brActiveProject === "function" && brActiveProject() === pid) {
+            brSetActiveProject("");
+            if (typeof brDom === "function") brDom("highways").books = [];
+          }
+          refreshSideFoot();
+          await refreshProjCards();
+          toast(`Deleted project ${pid}.`);
+        } catch (err) {
+          toast(err?.message || "Failed to delete project.");
+          btn.disabled = false;
+          btn.textContent = "Delete";
+        }
+      };
     });
   };
   bindCardActions();
@@ -182,6 +286,7 @@ async function valRunAsyncJob(fd, onProgress) {
   if (!resp.ok) throw new Error(initData.detail || `HTTP ${resp.status}`);
   if (!initData.job_id || initData.status === "done") return initData.report || initData;
 
+  VAL.activeJobId = initData.job_id;
   if (S.view === "projects" && typeof VAL._refreshProjCards === "function") {
     VAL._refreshProjCards();
   }
@@ -193,6 +298,13 @@ async function valRunAsyncJob(fd, onProgress) {
     if (!jr.ok) throw new Error(`Job status check failed (HTTP ${jr.status})`);
     job = await jr.json();
     if (typeof onProgress === "function") onProgress(job);
+  }
+  if (VAL.activeJobId === initData.job_id) VAL.activeJobId = "";
+  if (job.status === "cancelled") {
+    const err = new Error(job.stage || "Stopped by user.");
+    err.cancelled = true;
+    err.job = job;
+    throw err;
   }
   if (job.status === "error") {
     throw new Error(job.error || "Validation job failed.");
@@ -249,6 +361,7 @@ function valEnsureSubmitModal() {
       <div class="row">
         <span id="valStatusMsg" class="muted" role="status" aria-live="polite"></span>
         <span class="spacer"></span>
+        <button type="button" class="btn ghost" id="valStopBtn" hidden style="border-color:#F59E0B;color:#B45309">Stop Processing</button>
         <button type="button" class="btn ghost" id="valModalCancelBtn">Cancel</button>
         <button type="submit" class="btn accent" id="valRunBtn">Upload &amp; Validate DPR</button>
       </div>
@@ -267,6 +380,13 @@ function valEnsureSubmitModal() {
   }
   $("#valModalCloseBtn", dlg).onclick = closeSubmitModal;
   $("#valModalCancelBtn", dlg).onclick = closeSubmitModal;
+  $("#valStopBtn", dlg).onclick = async () => {
+    const sb = $("#valStopBtn", dlg);
+    if (!VAL.activeJobId) return;
+    sb.disabled = true;
+    sb.textContent = "Stopping…";
+    await valCancelJob(VAL.activeJobId);
+  };
 
   const drawFiles = () => {
     const fi = $("#valFileInfo", dlg);
@@ -347,8 +467,10 @@ function valEnsureSubmitModal() {
 
     VAL.inFlight = true;
     const runBtn = $("#valRunBtn", dlg);
+    const stopBtn = $("#valStopBtn", dlg);
     const statusEl = $("#valStatusMsg", dlg);
     runBtn.disabled = true;
+    if (stopBtn) { stopBtn.hidden = false; stopBtn.disabled = false; stopBtn.textContent = "Stop Processing"; }
     const startedAt = Date.now();
     statusEl.innerHTML = `<span class="spin"></span> <span id="valStageText">Uploading DPR file(s)…</span> <span class="mono" id="valElapsed">0.0s</span>`;
     const timer = setInterval(() => {
@@ -387,10 +509,17 @@ function valEnsureSubmitModal() {
     } catch (err) {
       statusEl.textContent = err?.message || "Validation failed.";
       toast(err?.message || "Validation failed.");
+      if (err?.cancelled) {
+        VAL.files = [];
+        closeSubmitModal();
+        if (S.view === "projects" && typeof VAL._refreshProjCards === "function") await VAL._refreshProjCards();
+      }
     } finally {
       clearInterval(timer);
       VAL.inFlight = false;
+      VAL.activeJobId = "";
       runBtn.disabled = false;
+      if (stopBtn) { stopBtn.hidden = true; stopBtn.disabled = false; }
     }
   };
 

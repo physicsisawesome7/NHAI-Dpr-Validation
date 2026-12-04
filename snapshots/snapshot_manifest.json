@@ -1,0 +1,20 @@
+{
+  "qdrant_url": "http://127.0.0.1:6333",
+  "exported_at": "2026-12-04T11:46:31Z",
+  "collections": {
+    "dpr_proj_dpr_2": {
+      "filename": "dpr_proj_dpr_2.snapshot",
+      "points_count": 1889,
+      "size_bytes": 15664640,
+      "size_mb": 14.94,
+      "sha256": "4209849b8e4d464d1442eb8c5ec5a0b5e297501fcc1235286bf5ed60fee23067"
+    },
+    "nh753b_reference_docling_v1": {
+      "filename": "nh753b_reference_docling_v1.snapshot",
+      "points_count": 80947,
+      "size_bytes": 205951488,
+      "size_mb": 196.41,
+      "sha256": "81bea5961e7b0450fa9df791b811eefd79830269d4ce183db6daf57a15c3cab5"
+    }
+  }
+}

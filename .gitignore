@@ -4,6 +4,7 @@
 __pycache__/
 *.pyc
 data/
+snapshots/*.snapshot
 tmp/
 
 # DPR project document bundles & uploaded binary inputs (stored locally, not in Git)

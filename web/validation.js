@@ -140,7 +140,7 @@ function valRenderProjCardsHtml(items, activeProj) {
             ${comp.total ? `<span class="chip">Deliverables: ${comp.present || 0}/${comp.total} Present</span>` : ""}
           </div>
 
-          <div class="row" style="margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);flex-wrap:wrap;gap:6px">
+          <div class="proj-actions">
             <button type="button" class="btn accent sm" data-proj-open="${esc(it.project_id)}" data-proj-dest="validation">${isRunning ? "View Progress →" : "Open Validation →"}</button>
             <button type="button" class="btn ghost sm" data-proj-open="${esc(it.project_id)}" data-proj-dest="ask">Ask Dual-KB</button>
             <button type="button" class="btn ghost sm" data-proj-open="${esc(it.project_id)}" data-proj-dest="library">Library</button>
@@ -356,7 +356,7 @@ function valEnsureSubmitModal() {
       <div>
         <div class="field" style="margin-bottom:4px"><span>Upload DPR File(s) — Schedules A–D, Cost Estimate (.xlsx), Curve Reports, PATSC PPT, TCS / Plan &amp; Profile, KMZ</span></div>
         <div class="drop val-drop" id="valDrop">
-          <input type="file" id="valFile" class="visually-hidden" multiple accept=".pdf,.docx,.xlsx,.xlsm,.xls,.pptx,.ppt,.kmz,.kml,.txt,.md,.markdown,.csv,.json,.log,.png,.jpg,.jpeg,.webp">
+          <input type="file" id="valFile" class="visually-hidden" multiple accept=".pdf,.docx,.xlsx,.xlsm,.pptx,.kmz,.kml,.csv,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff">
           <b>Drop DPR file(s) here</b> or <label for="valFile" class="btn ghost sm" style="cursor:pointer;margin-left:4px">Choose File(s)</label>
         </div>
         <div id="valFileInfo" aria-live="polite"></div>

@@ -10,7 +10,7 @@ An evidence-first, hybrid deterministic + Dual-KB AI platform built for the **Na
 - [x] **Working Prototype / PoC** — FastAPI + Web Appraisal Desk (`web/`, `src/api/server.py`) live on `http://127.0.0.1:8000`
 - [x] **Sample Discrepancy Outputs** — [docs/SAMPLE_DISCREPANCY_OUTPUTS.md](docs/SAMPLE_DISCREPANCY_OUTPUTS.md) & formatted 3-sheet register [docs/NHAI_DPR_Consistency_project-one.xlsx](docs/NHAI_DPR_Consistency_project-one.xlsx) (`95` verified findings + `17`-item completeness gate on `project-one`)
 - [x] **Technical Architecture & Evaluation Documentation** — [docs/TECHNICAL_ARCHITECTURE.md](docs/TECHNICAL_ARCHITECTURE.md) (Architecture, Suites 1–8 logic, `project-one` timings/metrics, honest limitations, roadmap)
-- [x] **Source Code** — Clean modular codebase (`src/`, `web/`, `gad-section-extractor/`), with confidential raw NHAI sample binaries excluded via `.gitignore`
+- [x] **Source Code & Portable Snapshots** — Clean modular codebase (`src/`, `web/`, `gad-section-extractor/`, `docker-compose.yml`, `scripts/qdrant_snapshots.py`, `snapshots/snapshot_manifest.json`), with confidential raw NHAI binaries and large `.snapshot` archives excluded via `.gitignore`
 
 ---
 
@@ -29,19 +29,36 @@ An evidence-first, hybrid deterministic + Dual-KB AI platform built for the **Na
 
 ## Quick Start
 
-### 1. Start the Web Appraisal Desk
+### 1. Start Qdrant & Restore Submission Snapshots
+The vector backend runs a shared Qdrant server on `http://127.0.0.1:6333` (`docker-compose.yml` uses a named Linux Docker volume `qdrant_storage` for reliable snapshot & WAL handling).
+
+1. Start Qdrant:
+```powershell
+docker compose up -d
+```
+2. Place the two submission snapshots (`dpr_proj_dpr_2.snapshot` — `14.94 MB`, `1,889` vectors; `nh753b_reference_docling_v1.snapshot` — `196.41 MB`, `80,947` points; checksums in [`snapshots/snapshot_manifest.json`](snapshots/snapshot_manifest.json)) inside `snapshots/` and restore them:
+```powershell
+.\.venv\Scripts\python.exe -m scripts.qdrant_snapshots restore
+```
+   - To cleanly export/repack fresh snapshots from Qdrant: `.\.venv\Scripts\python.exe -m scripts.qdrant_snapshots repack`
+   - Qdrant Web Dashboard: open `http://127.0.0.1:6333/dashboard` to inspect `nh753b_reference_docling_v1` and per-project `dpr_proj_<project_id>` collections.
+
+### 2. Start the Web Appraisal Desk
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn src.api.server:app --host 127.0.0.1 --port 8000
 ```
-Open `http://127.0.0.1:8000` in your browser to inspect findings, confirm/dismiss items with Officer notes, run Dual-KB Ask queries, inspect the indexed Library, ingest new DPR documents, or export `.xlsx` reports.
+Open `http://127.0.0.1:8000` in your browser to:
+- **Projects Hub:** View workspace verdict cards, start non-blocking **`+ New DPR Project`** uploads, monitor live per-file progress (`Indexed` / `Processing` / `Queued` / `Not extracted`), **`Stop`** queued jobs, or **`Delete`** projects cleanly (disk + Qdrant collection).
+- **Validation:** Inspect `8`-suite metrics, confirm/dismiss items with Officer notes, jump cleanly to discrepancy rows, and export formatted 3-sheet `.xlsx` reports.
+- **Ask Dual-KB & Library:** Run grounded text/image Q&A across `dpr_proj_<project_id>` + `nh753b_reference_docling_v1`, or inspect/delete uploaded documents.
 
-### 2. CLI Ingestion & Consistency Run
+### 3. CLI Ingestion & Consistency Run
 ```powershell
-# Ingest a DPR document into an isolated project workspace
-.\.venv\Scripts\python.exe -m src.dpr_ingest.ingest --project project-one --file "path/to/Schedule B (NH-753B).pdf"
+# Ingest a DPR document into a project workspace + Qdrant collection (dpr_proj_<project_id>)
+.\.venv\Scripts\python.exe -m src.dpr_ingest.ingest --project dpr_2 --file "path/to/Schedule B (NH-753B).pdf"
 
 # Run Suites 1-8 consistency, standards compliance, and completeness checks
-.\.venv\Scripts\python.exe -m src.dpr_validate.run_consistency --project project-one
+.\.venv\Scripts\python.exe -m src.dpr_validate.run_consistency --project dpr_2
 ```
 
 ---

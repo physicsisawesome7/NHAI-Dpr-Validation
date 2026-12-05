@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap">
-<link rel="stylesheet" href="/static/desk/desk.css?v=4">
+<link rel="stylesheet" href="/static/desk/desk.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,6 +34,30 @@
 <main id="main" tabindex="-1"></main>
 <div id="tip" class="tip" role="tooltip" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="/static/desk/desk.js?v=4"></script>
+<button type="button" id="chatFab" class="chat-fab no-print" aria-label="Open Aagento Dual-KB Assistant" aria-expanded="false" hidden>
+  <img src="/static/civilsmriti-logo.svg" width="32" height="32" alt="Aagento">
+</button>
+<section id="chatBox" class="chat-box card no-print" role="dialog" aria-label="Aagento Dual-KB Assistant" hidden>
+  <div class="chat-head">
+    <img src="/static/civilsmriti-logo.svg" width="24" height="24" alt="">
+    <div class="chat-title"><b>Aagento Assistant</b><small>DPR &amp; IRC / MoRTH Dual-KB</small></div>
+    <span class="grow"></span>
+    <button type="button" class="chat-ic" id="chatClear" title="New conversation" aria-label="Clear chat">↺</button>
+    <button type="button" class="chat-ic" id="chatClose" title="Close" aria-label="Close">×</button>
+  </div>
+  <div class="chat-scope">
+    <label class="chat-sel-wrap"><span>Project</span><select id="chatProj" aria-label="Project"></select></label>
+    <label class="chat-sel-wrap"><span>Document</span><select id="chatDoc" aria-label="Document"></select></label>
+  </div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="chat-img-bar" id="chatImgBar" hidden></div>
+  <form class="chat-form" id="chatForm">
+    <input type="file" id="chatImgIn" accept="image/*" hidden>
+    <button type="button" class="btn sm ghost" id="chatImgBtn" title="Attach drawing or image" aria-label="Attach image">+</button>
+    <textarea id="chatIn" rows="1" placeholder="Ask about DPR values, chainages, IRC clauses…" aria-label="Ask a question"></textarea>
+    <button type="submit" class="btn pri sm" id="chatSend">Ask</button>
+  </form>
+</section>
+<script src="/static/desk/desk.js?v=5"></script>
 </body>
 </html>

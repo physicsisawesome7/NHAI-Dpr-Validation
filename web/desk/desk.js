@@ -290,12 +290,16 @@
     revision: (pid, rev) => api(`/api/desk/projects/${encodeURIComponent(pid)}/revisions/${encodeURIComponent(rev)}`),
     deleteProject: (pid) => api(`/api/projects/${encodeURIComponent(pid)}`, { method: 'DELETE' }),
     deleteFile: (pid, filename) => api(`/api/projects/${encodeURIComponent(pid)}/files?filename=${encodeURIComponent(filename)}`, { method: 'DELETE' }),
-    async lookup(pid, q) {
+    books: (pid) => api(`/api/bridge/books?project=${encodeURIComponent(pid)}`),
+    async ask({ project, query, bookSlug, image }) {
       const fd = new FormData();
-      fd.append('query', q);
-      fd.append('project', pid);
+      fd.append('query', query || '');
+      fd.append('project', project || '');
+      if (bookSlug) fd.append('book_slugs', bookSlug);
+      if (image) fd.append('image', image, image.name || 'image.png');
       return api('/api/bridge/chat', { method: 'POST', body: fd });
     },
+    lookup(pid, q) { return this.ask({ project: pid, query: q }); },
   };
 
   function summarize(rep) {
@@ -371,6 +375,8 @@
     const main = $('#main');
     $('#modePill').hidden = false;
     $('#modePill').textContent = store.live ? 'LIVE · engine connected' : 'DEMO · offline replay';
+    $('#chatFab').hidden = !store.live;
+    if (!store.live) $('#chatBox').hidden = true;
     if (r.stage === 'home') { S.pid = null; S.proj = null; renderStepper(null); crumbs([]); return renderHome(main); }
     if (r.stage === 'new') { S.pid = null; S.proj = null; renderStepper(null, 'particulars'); crumbs([['New appraisal']]); return renderParticulars(main, null); }
     if (S.pid !== r.pid || !S.proj) {
@@ -383,6 +389,11 @@
       }
       if (S.pid !== r.pid) { S.sel = null; S.checked.clear(); S.corr = null; }
       S.pid = r.pid;
+      if (store.live && S.pid !== DEMO_ID && !C.manualProj) {
+        C.pid = S.pid;
+        C.book = '';
+        if (C.open) refreshChatScope();
+      }
       if (S.proj.report) enrich(S.proj.report);
     }
     const title = projTitle(S.proj);
@@ -488,6 +499,8 @@
     try {
       await store.deleteProject(pid);
       if (S.pid === pid) { S.pid = null; S.proj = null; }
+      if (C.pid === pid) { C.pid = ''; C.book = ''; C.manualProj = false; }
+      if (C.open) refreshChatScope();
       toast(`Deleted ${pid}`);
       onDone();
     } catch (err) {
@@ -641,6 +654,7 @@
       try {
         await store.deleteFile(p.project_id, fname);
         S.proj = null;
+        if (C.open && C.pid === p.project_id) loadChatDocs(C.pid);
         toast(`Deleted ${fname}`);
         render();
       } catch (err) {
@@ -1237,8 +1251,165 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
+  // ------------------------------------------------------------------ floating Aagento Dual-KB chat
+  const C = { open: false, pid: '', book: '', manualProj: false, img: null, urls: [], busy: false };
+
+  function fmtAnswer(s) {
+    return esc(s)
+      .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+      .replace(/\[(\d+)\]/g, '<span class="tag" style="padding:0 4px">[$1]</span>');
+  }
+  function renderChatWelcome() {
+    const log = $('#chatLog');
+    if (log.children.length) return;
+    const starters = [
+      'Summarize critical discrepancies in this DPR',
+      'Check TCS & carriageway width requirements',
+      'Which mandatory deliverables are missing?',
+    ];
+    log.innerHTML = `<div class="chat-welcome">Ask across the selected DPR documents and the IRC / MoRTH / NHAI standards library. Attach a drawing or cross-section with <b>+</b> if needed.
+      <div class="chat-starters">${starters.map((q) => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`;
+    $$('[data-q]', log).forEach((b) => b.addEventListener('click', () => sendChat(b.dataset.q)));
+  }
+  async function loadChatDocs(pid) {
+    const docSel = $('#chatDoc');
+    docSel.innerHTML = '<option value="">Loading documents…</option>';
+    const baseOpts = '<option value="">All project docs + Standards KB</option><option value="__standards__">Standards KB only (IRC/MoRTH)</option>';
+    if (!pid) { docSel.innerHTML = '<option value="__standards__">Standards KB only (IRC/MoRTH)</option>'; C.book = '__standards__'; return; }
+    try {
+      const res = await store.books(pid);
+      const books = res.books || [];
+      docSel.innerHTML = baseOpts + books.map((b) => `<option value="${esc(b.book_slug)}">${esc(b.book_title)} (${b.indexed_pages ?? 0}p)</option>`).join('');
+      if ([...docSel.options].some((o) => o.value === C.book)) docSel.value = C.book;
+      else { C.book = ''; docSel.value = ''; }
+    } catch {
+      docSel.innerHTML = baseOpts;
+      C.book = '';
+    }
+  }
+  async function refreshChatScope() {
+    if (!store.live) return;
+    const projSel = $('#chatProj');
+    try {
+      const res = await api('/api/desk/projects');
+      const list = res.projects || [];
+      if (!list.length) {
+        projSel.innerHTML = '<option value="">No project (Standards KB)</option>';
+        C.pid = '';
+        await loadChatDocs('');
+        return;
+      }
+      projSel.innerHTML = list.map((p) => {
+        const lbl = p.meta?.nh_number ? `${p.meta.nh_number} · ${p.project_id}` : p.project_id;
+        return `<option value="${esc(p.project_id)}">${esc(lbl)}</option>`;
+      }).join('');
+      const has = (id) => id && list.some((p) => p.project_id === id);
+      if (!has(C.pid)) {
+        C.pid = (S.pid && S.pid !== DEMO_ID && has(S.pid)) ? S.pid : list[0].project_id;
+        C.book = '';
+      }
+      projSel.value = C.pid;
+      await loadChatDocs(C.pid);
+    } catch {
+      projSel.innerHTML = '<option value="">Unavailable</option>';
+    }
+  }
+  function setChatOpen(open) {
+    C.open = open;
+    $('#chatBox').hidden = !open;
+    $('#chatFab').setAttribute('aria-expanded', String(open));
+    if (open) {
+      renderChatWelcome();
+      refreshChatScope();
+      $('#chatIn').focus();
+    }
+  }
+  function clearChatImage() {
+    C.img = null;
+    $('#chatImgIn').value = '';
+    const bar = $('#chatImgBar');
+    bar.hidden = true;
+    bar.innerHTML = '';
+  }
+  function clearChat() {
+    C.urls.forEach((u) => URL.revokeObjectURL(u));
+    C.urls = [];
+    $('#chatLog').innerHTML = '';
+    clearChatImage();
+    renderChatWelcome();
+  }
+  async function sendChat(overrideText) {
+    const inp = $('#chatIn');
+    const q = (overrideText ?? inp.value).trim();
+    const img = C.img;
+    if ((!q && !img) || C.busy) return;
+    C.busy = true;
+    $('#chatSend').disabled = true;
+    const log = $('#chatLog');
+    const wel = $('.chat-welcome', log);
+    if (wel) wel.remove();
+    const me = document.createElement('div');
+    me.className = 'chat-msg me';
+    let thumbHtml = '';
+    if (img) {
+      const u = URL.createObjectURL(img);
+      C.urls.push(u);
+      thumbHtml = `<img class="chat-thumb" src="${u}" alt="${esc(img.name)}">`;
+    }
+    me.innerHTML = `${thumbHtml}${esc(q || `[Image: ${img?.name}]`)}`;
+    log.append(me);
+    if (overrideText == null) inp.value = '';
+    clearChatImage();
+    const bot = document.createElement('div');
+    bot.className = 'chat-msg bot';
+    bot.innerHTML = '<div class="row muted"><span class="spin"></span> Searching DPR &amp; IRC/MoRTH knowledge bases…</div>';
+    log.append(bot);
+    log.scrollTop = log.scrollHeight;
+    try {
+      const r = await store.ask({ project: C.pid, query: q, bookSlug: C.book, image: img });
+      const ps = r.passages || [];
+      const ms = r.timings_ms?.total != null ? ` · ${r.timings_ms.total} ms` : '';
+      const cites = ps.length ? `<details class="chat-cites"><summary>${ps.length} grounded source(s)${ms}</summary>${ps.slice(0, 6).map((x) => `<div class="chat-cite-item"><div class="src">[${esc(x.n)}] ${esc(x.book_title)} · p. ${esc(x.page_number)}</div>${esc(String(x.text || '').slice(0, 320))}</div>`).join('')}</details>` : '';
+      bot.innerHTML = `<div class="chat-ans">${fmtAnswer(r.answer || 'No grounded answer returned.')}</div>${cites}`;
+    } catch (e) {
+      bot.innerHTML = `<div class="muted">Chat failed: ${esc(e.message)}</div>`;
+    } finally {
+      C.busy = false;
+      $('#chatSend').disabled = false;
+      log.scrollTop = log.scrollHeight;
+    }
+  }
+  $('#chatFab').addEventListener('click', () => setChatOpen(!C.open));
+  $('#chatClose').addEventListener('click', () => setChatOpen(false));
+  $('#chatClear').addEventListener('click', clearChat);
+  $('#chatProj').addEventListener('change', (e) => {
+    C.pid = e.target.value;
+    C.manualProj = true;
+    C.book = '';
+    loadChatDocs(C.pid);
+  });
+  $('#chatDoc').addEventListener('change', (e) => { C.book = e.target.value; });
+  $('#chatImgBtn').addEventListener('click', () => $('#chatImgIn').click());
+  $('#chatImgIn').addEventListener('change', (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    C.img = f;
+    const u = URL.createObjectURL(f);
+    C.urls.push(u);
+    const bar = $('#chatImgBar');
+    bar.hidden = false;
+    bar.innerHTML = `<img src="${u}" alt=""><span class="fn grow">${esc(f.name)}</span><button type="button" class="btn sm ghost" id="chatImgRm" aria-label="Remove image">×</button>`;
+    $('#chatImgRm').onclick = clearChatImage;
+  });
+  $('#chatForm').addEventListener('submit', (e) => { e.preventDefault(); sendChat(); });
+  $('#chatIn').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
+  });
+
   // ------------------------------------------------------------------ keyboard
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && C.open && e.target.closest('#chatBox')) { setChatOpen(false); return; }
+    if (e.target.closest('#chatBox')) return;
     if (route().stage !== 'review' || S.lens !== 'queue' || !S.proj?.report) return;
     if (e.target.matches('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) {
       if (e.key === 'Escape') e.target.blur();

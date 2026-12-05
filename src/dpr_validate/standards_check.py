@@ -409,9 +409,9 @@ def _check_standards_with_ai(
     kb: StandardsKBClient,
 ) -> list[ConsistencyObservation]:
     """Topic-paired Dual-Qdrant compliance check: pairs top Project Qdrant chunks directly against top Standards KB clauses."""
-    load_dotenv(".env")
-    api_key = os.environ.get("OPENCODE_API_KEY", "").strip()
-    if not api_key:
+    from src.llm import gateway as _gw
+
+    if not _gw.available():
         return []
 
     ws = ProjectWorkspace(project_id, base_dir=norm.project_dir.parent)
@@ -450,66 +450,60 @@ def _check_standards_with_ai(
     if not topic_pairs:
         return []
 
+    from src.llm import gateway
+    from src.llm.verify import find_quote
+
+    schema = {
+        "type": "object",
+        "properties": {"findings": {"type": "array", "items": {"type": "object", "properties": {
+            "severity": {"type": "string", "enum": ["Critical", "Major", "Minor", "Advisory"]},
+            "title": {"type": "string"}, "description": {"type": "string"},
+            "dpr_doc": {"type": "string"}, "dpr_page": {"type": "string"}, "dpr_quote": {"type": "string"},
+            "std_doc": {"type": "string"}, "std_page": {"type": "string"}, "std_quote": {"type": "string"},
+            "delta": {"type": "string"}, "suggested_action": {"type": "string"}},
+            "required": ["severity", "title", "description", "dpr_doc", "dpr_page", "dpr_quote", "std_doc",
+                         "std_page", "std_quote", "delta", "suggested_action"]}}},
+        "required": ["findings"],
+    }
     prompt = (
-        "You are an NHAI DPR Appraisal Officer auditing project DPR excerpts against matching IRC/MoRTH/NHAI/BIS standard clauses.\n"
-        "For each TOPIC_PAIR, compare `project_evidence` against `standard_clauses`.\n"
-        "Report ONLY concrete compliance discrepancies, parameter mismatches, outdated material grades/specs, or missing mandatory provisions (skip trivial/matching items and avoid duplicating basic curve radius or 50mm-vs-40mm BC checks).\n"
-        "Cite exact document names and page numbers from `project_evidence` and `standard_clauses`.\n"
-        "Return strict JSON: {\"findings\": [{\"severity\": \"Critical|Major|Minor|Advisory\", "
-        "\"title\": str, \"description\": str, \"dpr_doc\": str, \"dpr_page\": str, \"dpr_quote\": str, "
-        "\"std_doc\": str, \"std_page\": str, \"std_quote\": str, \"delta\": str, \"suggested_action\": str}]}.\n\n"
+        "You are assisting an NHAI DPR appraisal officer. For each TOPIC_PAIR compare `project_evidence` with "
+        "`standard_clauses` (IRC / MoRTH / NHAI). Report ONLY concrete non-compliances or parameter mismatches that "
+        "the excerpts themselves demonstrate. Skip anything that needs information not shown. Do not repeat curve "
+        "radius or 50 mm vs 40 mm BC checks. dpr_quote and std_quote must be copied verbatim from the excerpts.\n\n"
         f"TOPIC_PAIRS:\n{json.dumps(topic_pairs, ensure_ascii=False)}"
     )
-
-    base_url = os.environ.get("OPENCODE_BASE_URL", "https://opencode.ai/zen/go/v1").rstrip("/")
-    model = os.environ.get("OPENCODE_TEXT_MODEL", "deepseek-v4.1-flash").strip()
     try:
-        resp = httpx.post(
-            f"{base_url}/chat/completions",
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "x-opencode-session": f"nhai-std-{project_id}",
-            },
-            json={
-                "model": model,
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.0,
-                "max_tokens": 2500,
-                "reasoning_effort": "low",
-                "response_format": {"type": "json_object"},
-            },
-            timeout=60.0,
-        )
-        resp.raise_for_status()
-        content = resp.json()["choices"][0]["message"].get("content", "") or "{}"
-        m = re.search(r"\{.*\}", content, re.DOTALL)
-        parsed = json.loads(m.group(0) if m else content)
-    except Exception:
+        res = gateway.generate(prompt, schema=schema, max_tokens=4000, task="suite7:standards")
+    except gateway.LLMUnavailable:
         return []
-
+    proj_text = "\n".join(e["excerpt"] for tp in topic_pairs for e in tp["project_evidence"])
+    std_text = "\n".join(e["excerpt"] for tp in topic_pairs for e in tp["standard_clauses"])
     obs: list[ConsistencyObservation] = []
-    for idx, item in enumerate(parsed.get("findings", []), start=1):
+    for item in (res.data or {}).get("findings", []):
+        if not (find_quote(item.get("dpr_quote", ""), proj_text)[0] and find_quote(item.get("std_quote", ""), std_text)[0]):
+            continue
         sev = item.get("severity", "Major")
-        if sev not in {"Critical", "Major", "Minor", "Advisory"}:
-            sev = "Major"
+        sev = sev if sev in {"Critical", "Major", "Minor", "Advisory"} else "Minor"
+        # The quotes are verbatim, but reading a figure out of them is still the model's interpretation:
+        # cap AI compliance findings at Minor, and at Advisory when the DPR quote is a bare row of numbers.
+        words = re.findall(r"[A-Za-z]{3,}", str(item.get("dpr_quote") or ""))
+        if len(words) < 2:
+            sev = "Advisory"
+        elif sev in {"Critical", "Major"}:
+            sev = "Minor"
         obs.append(
             ConsistencyObservation(
-                obs_id=f"S7-AI-{idx:02d}",
+                obs_id=f"S7-AI-{len(obs) + 1:02d}",
                 suite=SUITE_NAME,
                 severity=sev,
                 title=item.get("title", "Standards compliance finding"),
-                description=item.get("description", ""),
-                evidence_a=SourceRef(
-                    doc_name=str(item.get("dpr_doc") or "Project DPR"),
-                    page_or_sheet=str(item.get("dpr_page") or "-"),
-                    raw_value=str(item.get("dpr_quote") or ""),
-                ),
-                evidence_b=SourceRef(
-                    doc_name=str(item.get("std_doc") or "IRC / MoRTH KB"),
-                    page_or_sheet=str(item.get("std_page") or "-"),
-                    raw_value=str(item.get("std_quote") or ""),
-                ),
-                delta=item.get("delta"),
+                description=item.get("description", "") + f" [AI-assisted ({res.model}); DPR and code quotes verified verbatim; "
+                            "the reading of the figures is the model's and needs an engineer's confirmation]",
+                evidence_a=SourceRef(doc_name=str(item.get("dpr_doc") or "Project DPR"), page_or_sheet=str(item.get("dpr_page") or "-"),
+                                     raw_value=str(item.get("dpr_quote") or "")),
+                evidence_b=SourceRef(doc_name=str(item.get("std_doc") or "IRC / MoRTH KB"), page_or_sheet=str(item.get("std_page") or "-"),
+                                     raw_value=str(item.get("std_quote") or "")),
+                delta=item.get("delta") or "",
                 suggested_action=item.get("suggested_action", "Verify compliance with governing IRC/MoRTH standard."),
             )
         )
@@ -544,5 +538,15 @@ def check_suite_7_standards(
     obs.extend(_check_curves_against_kb(norm, client))
     obs.extend(_check_structures_and_specs_kb(norm, client))
     if use_ai:
-        obs.extend(_check_standards_with_ai(project_id, norm, client))
+        # drop AI findings on a topic a deterministic Suite 7 rule has already raised
+        topics = {
+            "shoulder": r"shoulder", "median": r"median", "row": r"\b(row|prow|right of way)\b",
+            "radius": r"radius|curve", "bc": r"\bbc\b|bituminous concrete", "morth": r"morth",
+        }
+        covered = {k for k, rx in topics.items() for o in obs if re.search(rx, o.title, re.I)}
+        for a in _check_standards_with_ai(project_id, norm, client):
+            hit = {k for k, rx in topics.items() if re.search(rx, a.title, re.I)}
+            if hit and hit <= covered:
+                continue
+            obs.append(a)
     return obs

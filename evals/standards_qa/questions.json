@@ -1,0 +1,180 @@
+{
+ "_about": "Officer-style questions on IRC / MoRTH highway codes. Each answer was read from the code PDF (pdf_page is 1-based in the file the knowledge-base manifest points to). 'accept' is a regex the answer value must match. 'answerable': false items test that the system abstains instead of inventing a number.",
+ "items": [
+  {
+   "id": "Q01",
+   "q": "For a 4-lane national highway in plain or rolling terrain, what ruling design speed does the 4-laning manual prescribe?",
+   "doc": "IRC:SP:84-2019",
+   "page": 19,
+   "accept": "\\b100\\b"
+  },
+  {
+   "id": "Q02",
+   "q": "What minimum right of way is required for a 4-lane highway under IRC:SP:84?",
+   "doc": "IRC:SP:84-2019",
+   "page": 19,
+   "accept": "\\b60\\b"
+  },
+  {
+   "id": "Q03",
+   "q": "What is the standard lane width of the project highway in the 4-laning manual?",
+   "doc": "IRC:SP:84-2019",
+   "page": 19,
+   "accept": "3\\.5"
+  },
+  {
+   "id": "Q04",
+   "q": "In IRC:SP:84, what is the minimum design period for a new flexible pavement, and the minimum design traffic it must be designed for?",
+   "doc": "IRC:SP:84-2019",
+   "page": 56,
+   "accept": "15[^0-9]{1,40}20|20[^0-9]{1,40}15"
+  },
+  {
+   "id": "Q05",
+   "q": "For how many years must a new rigid pavement be designed on a 4-lane highway?",
+   "doc": "IRC:SP:84-2019",
+   "page": 56,
+   "accept": "\\b30\\b"
+  },
+  {
+   "id": "Q06",
+   "q": "Is stage construction of new flexible pavement permitted under the 4-laning manual?",
+   "doc": "IRC:SP:84-2019",
+   "page": 56,
+   "accept": "\\b(no|not)\\b"
+  },
+  {
+   "id": "Q07",
+   "q": "What minimum vertical and horizontal clearance is required for a Vehicular Underpass (VUP) on a 4-lane project highway?",
+   "doc": "IRC:SP:84-2019",
+   "page": 23,
+   "accept": "5\\.5[^0-9]{1,40}20|20[^0-9]{1,40}5\\.5"
+  },
+  {
+   "id": "Q08",
+   "q": "What vertical clearance does IRC:SP:84 require for a Light Vehicular Underpass (LVUP)?",
+   "doc": "IRC:SP:84-2019",
+   "page": 23,
+   "accept": "\\b4(\\.0)?\\s*m|^4(\\.0)?$"
+  },
+  {
+   "id": "Q09",
+   "q": "What width of paved shoulder must a 4-lane highway tunnel have on its left side?",
+   "doc": "IRC:SP:84-2019",
+   "page": 216,
+   "accept": "3(\\.0)?"
+  },
+  {
+   "id": "Q10",
+   "q": "What is the minimum width of a wide depressed median recommended in IRC:SP:84?",
+   "doc": "IRC:SP:84-2019",
+   "page": 113,
+   "accept": "\\b7\\b"
+  },
+  {
+   "id": "Q11",
+   "q": "What stopping sight distance corresponds to a design speed of 100 km/h in IRC:SP:84?",
+   "doc": "IRC:SP:84-2019",
+   "page": null,
+   "accept": "\\b180\\b"
+  },
+  {
+   "id": "Q12",
+   "q": "When additional land is needed for two-laning an existing NH, what ROW should the Authority acquire as per IRC:SP:73?",
+   "doc": "IRC:SP:73-2018",
+   "page": 24,
+   "accept": "\\b30\\b"
+  },
+  {
+   "id": "Q13",
+   "q": "What right of way does the 2-laning manual IRC:SP:73 specify for bypasses?",
+   "doc": "IRC:SP:73-2018",
+   "page": 24,
+   "accept": "45\\s*(-|–|to)\\s*60"
+  },
+  {
+   "id": "Q14",
+   "q": "For a 2-lane highway in mountainous and steep terrain, what are the ruling and minimum design speeds under IRC:SP:73?",
+   "doc": "IRC:SP:73-2018",
+   "page": 24,
+   "accept": "60[^0-9]{1,40}40"
+  },
+  {
+   "id": "Q15",
+   "q": "On a 2-lane highway in open country with isolated built-up area (plain/rolling), what paved shoulder width is required on either side?",
+   "doc": "IRC:SP:73-2018",
+   "page": 25,
+   "accept": "2\\.5"
+  },
+  {
+   "id": "Q16",
+   "q": "What minimum vertical clearance must be provided at all points of the carriageway of a 2-lane project highway?",
+   "doc": "IRC:SP:73-2018",
+   "page": 29,
+   "accept": "5\\.5"
+  },
+  {
+   "id": "Q17",
+   "q": "Per IRC:SP:19, what is the desirable traffic projection period for lower category roads?",
+   "doc": "IRC:SP:19-2020",
+   "page": 22,
+   "accept": "\\b10\\b"
+  },
+  {
+   "id": "Q18",
+   "q": "Per IRC:SP:19, what forecast periods are adopted for major trunk routes?",
+   "doc": "IRC:SP:19-2020",
+   "page": 22,
+   "accept": "15\\s*/\\s*20\\s*/\\s*30|15[^0-9]{1,10}20[^0-9]{1,10}30"
+  },
+  {
+   "id": "Q19",
+   "q": "What design period does IRC:37 recommend for the structural design of flexible pavements on National Highways?",
+   "doc": "IRC:37-2018",
+   "page": 24,
+   "accept": "\\b20\\b"
+  },
+  {
+   "id": "Q20",
+   "q": "For very high density corridors above 300 msa that are not designed as long-life pavements, what minimum design period applies under IRC:37?",
+   "doc": "IRC:37-2018",
+   "page": 24,
+   "accept": "\\b30\\b"
+  },
+  {
+   "id": "Q21",
+   "q": "What minimum right of way should be available for developing a 6-lane highway?",
+   "doc": "IRC:SP:87-2019",
+   "page": 19,
+   "accept": "\\b60\\b"
+  },
+  {
+   "id": "Q22",
+   "q": "In IRC:SP:13 culvert design, what minimum free board of approaches should be kept?",
+   "doc": "IRC:SP:13-2022",
+   "page": 51,
+   "accept": "1750|1\\.75"
+  },
+  {
+   "id": "Q23",
+   "q": "According to the road safety audit manual, at which stage does the Stage 2 audit take place?",
+   "doc": "IRC:SP:88-2019",
+   "page": 19,
+   "accept": "detailed design|final DPR"
+  },
+  {
+   "id": "Q24",
+   "q": "What toll rate per km for cars does IRC:SP:84 prescribe?",
+   "doc": null,
+   "page": null,
+   "answerable": false
+  },
+  {
+   "id": "Q25",
+   "q": "What is the minimum number of electric-vehicle charging points per km that IRC:SP:73 mandates?",
+   "doc": null,
+   "page": null,
+   "answerable": false
+  }
+ ]
+}

@@ -517,7 +517,7 @@
       <td><b>${esc(m.nh_number || p.project_id)}</b>${p.demo ? ' <span class="tag">sample</span>' : ''}<div class="muted" style="font-size:12px">${esc(m.section || '')}${m.length_km ? ` · ${esc(m.length_km)} km` : ''}</div></td>
       <td>${esc(m.stage || '—')}${m.revision ? ` <span class="tag">${esc(m.revision)}</span>` : ''}<div class="muted" style="font-size:12px">${esc(m.mode || '')}${m.lanes ? ' · ' + esc(m.lanes) : ''}</div></td>
       <td>${bar}</td><td>${comp}</td><td>${rv}</td><td>${ind}</td>
-      <td class="act">${store.live && !p.demo ? `<button type="button" class="btn sm ghost danger" data-del-proj="${esc(p.project_id)}" title="Delete project and vector index">Delete</button>` : ''}</td></tr>`;
+      <td class="p-del">${store.live && !p.demo ? `<button type="button" class="btn sm ghost danger" data-del-proj="${esc(p.project_id)}" title="Delete project and vector index">Delete</button>` : ''}</td></tr>`;
   }
 
   // ------------------------------------------------------------------ 1. PARTICULARS

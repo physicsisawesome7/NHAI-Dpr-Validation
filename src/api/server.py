@@ -466,8 +466,19 @@ def _consistency_to_validation_report(project_id: str) -> dict[str, Any]:
     }
 
 
+def _llm_available() -> bool:
+    from src.llm import gateway
+
+    return gateway.available()
+
+
 @app.get("/")
 def root_index() -> FileResponse:
+    return FileResponse(WEB_DIR / "desk" / "index.html")
+
+
+@app.get("/classic")
+def classic_index() -> FileResponse:
     return FileResponse(WEB_DIR / "index.html")
 
 
@@ -604,12 +615,16 @@ def stats(project: str | None = None) -> dict[str, Any]:
 
 @app.get("/api/models/config")
 def models_config() -> dict[str, Any]:
-    has_key = bool(os.environ.get("OPENCODE_API_KEY"))
+    from src.llm import gateway
+
+    st = gateway.status()
+    prov = st["provider"]
     return {
-        "provider": "openai_compat" if has_key else "offline",
-        "status": "ok" if has_key else "built-in",
+        "provider": "vertex_adc" if prov == "vertex" else ("openai_compat" if prov == "opencode" else "offline"),
+        "status": "ok" if prov != "offline" else "built-in",
         "can_edit": False,
-        "active_route": f"OpenCode Go ({os.environ.get('OPENCODE_VISION_MODEL', 'deepseek-v4.1-flash')})",
+        "active_route": (f"Gemini {', '.join(st.get('models', []))} on Vertex AI (ADC)" if prov == "vertex"
+                         else "OpenCode" if prov == "opencode" else "extractive offline"),
     }
 
 
@@ -771,47 +786,57 @@ async def bridge_chat(
         return "\n".join(lines)
 
     answer = "No matching records found in the project documents or Standards Knowledge Base."
-    api_key = os.environ.get("OPENCODE_API_KEY", "").strip()
-    model_name = os.environ.get("OPENCODE_TEXT_MODEL", "deepseek-v4.1-flash") if api_key else "extractive-offline"
-    if (passages or img_bytes) and api_key:
+    from src.llm import gateway as _gw
+    from src.llm.verify import find_quote as _fq
+
+    model_name = "extractive-offline"
+    verification: dict[str, Any] = {}
+    if (passages or img_bytes) and _gw.available():
         ctx = "\n\n".join(
-            f"[{p['n']}] ({p['book_title']} | p.{p['page_number']}):\n{p['text'][:850]}"
-            for p in passages
-        ) or "No text passages matched; rely strictly on the attached engineering image."
+            f"[{p['n']}] ({p['book_title']} | p.{p['page_number']}):\n{p['text'][:1200]}" for p in passages
+        ) or "No text passages matched; use only the attached engineering image."
+        schema = {
+            "type": "object",
+            "properties": {
+                "abstain": {"type": "boolean"},
+                "sentences": {"type": "array", "items": {"type": "object", "properties": {
+                    "text": {"type": "string"},
+                    "source": {"type": "integer", "description": "passage number, 0 for the attached image"},
+                    "quote": {"type": "string", "description": "verbatim supporting text from that passage"}},
+                    "required": ["text", "source", "quote"]}},
+            },
+            "required": ["abstain", "sentences"],
+        }
         prompt_txt = (
-            "Answer strictly using ONLY the numbered Project DPR / Standards KB passages (and attached image if provided). "
-            "Cite sources inline like [1], [2]. Distinguish project DPR data from IRC/MoRTH standards. Do not invent facts.\n\n"
-            f"Question: {q or 'Extract key dimensions, chainages, or standards deviations shown in this image.'}\n\nPassages:\n{ctx}"
+            "Answer the question using ONLY the numbered passages (project DPR and IRC/MoRTH/NHAI standards) "
+            "and the attached image if any. Write short sentences; give each one its passage number and a verbatim "
+            "supporting quote from that passage. Say which statements are project data and which are code requirements. "
+            "If the passages do not answer the question, set abstain=true.\n\n"
+            f"Question: {q or 'Extract key dimensions, chainages or standards deviations shown in this image.'}\n\nPassages:\n{ctx}"
         )
-        msg_content: Any = prompt_txt
-        if img_bytes:
-            b64 = base64.b64encode(img_bytes).decode("ascii")
-            msg_content = [
-                {"type": "text", "text": prompt_txt},
-                {"type": "image_url", "image_url": {"url": f"data:{img_mime};base64,{b64}"}},
-            ]
-        llm_txt = ""
         try:
-            r = httpx.post(
-                os.environ.get("OPENCODE_BASE_URL", "https://opencode.ai/zen/go/v1").rstrip("/") + "/chat/completions",
-                headers={"Authorization": f"Bearer {api_key}", "x-opencode-session": f"nhai-ask-{proj}"},
-                json={
-                    "model": model_name,
-                    "messages": [{"role": "user", "content": msg_content}],
-                    "temperature": 0.0,
-                    "max_tokens": 900,
-                    "reasoning_effort": "low",
-                },
-                timeout=45.0,
-            )
-            if r.status_code == 200:
-                llm_txt = (r.json().get("choices") or [{}])[0].get("message", {}).get("content", "") or ""
-        except Exception:
-            llm_txt = ""
-        if llm_txt.strip():
-            answer = llm_txt
-        elif passages:
-            answer = _extractive_fallback()
+            res = _gw.generate(prompt_txt, schema=schema, images=[(img_bytes, img_mime)] if img_bytes else None,
+                               max_tokens=2000, task="ask")
+            model_name = f"{res.model} (Vertex AI)" if res.provider == "vertex" else res.model
+            by_n = {p["n"]: p for p in passages}
+            kept, dropped = [], 0
+            for snt in (res.data or {}).get("sentences", []):
+                n = int(snt.get("source") or 0)
+                if n == 0 and img_bytes:
+                    kept.append(f"{snt.get('text', '').strip()} [image]")
+                    continue
+                src = by_n.get(n)
+                if src and _fq(snt.get("quote", ""), src["text"])[0]:
+                    kept.append(f"{snt.get('text', '').strip()} [{n}]")
+                else:
+                    dropped += 1
+            verification = {"sentences": len(kept) + dropped, "verified": len(kept), "dropped_unsupported": dropped}
+            if kept and not (res.data or {}).get("abstain"):
+                answer = " ".join(kept)
+            elif passages:
+                answer = "The retrieved passages do not support a verified answer. Closest passages:\n" + _extractive_fallback()
+        except _gw.LLMUnavailable:
+            answer = _extractive_fallback() if passages else answer
     elif passages:
         answer = _extractive_fallback()
 
@@ -822,7 +847,8 @@ async def bridge_chat(
         "answer": answer,
         "abstained": len(passages) == 0,
         "passages": passages,
-        "route": "dual_qdrant+opencode",
+        "route": "dual_qdrant+gemini_vertex_adc",
+        "verification": verification,
         "embed_model": "BAAI/bge-small-en-v1.5 + BM25 + KB MatchText",
         "model": model_name,
         "timings_ms": {"total": total_ms},
@@ -877,7 +903,7 @@ async def bridge_upload(
             }
         )
     # Refresh consistency & Suite 7 report after ingesting new project documents
-    run_consistency(proj, base_dir=PROJECTS_DIR, use_ai=bool(os.environ.get("OPENCODE_API_KEY")))
+    run_consistency(proj, base_dir=PROJECTS_DIR, use_ai=_llm_available())
     _VALIDATION_HISTORY[proj].clear()
     job_id = f"job-{proj}-{int(time.time())}"
     job = {
@@ -1135,7 +1161,13 @@ def _execute_validation_pipeline(
             job["warnings"] = warnings
             job["stage"] = "Running Suites 1–8 cross-document & IRC/MoRTH audit..."
 
-        run_consistency(proj, base_dir=PROJECTS_DIR, use_ai=bool(os.environ.get("OPENCODE_API_KEY")))
+        from src.api import desk as _desk
+
+        prev_report = _desk.archive_report(proj)
+        run_consistency(proj, base_dir=PROJECTS_DIR, use_ai=_llm_available())
+        carried = _desk.carry_forward_reviews(proj, prev_report)
+        if job is not None and carried:
+            job["carried_forward"] = carried
         rep = _consistency_to_validation_report(proj)
         if document_title.strip():
             rep["document_title"] = document_title.strip()
@@ -1451,3 +1483,8 @@ def audit() -> dict[str, Any]:
 @app.get("/api/documents")
 def documents() -> list[Any]:
     return []
+
+
+from src.api.desk import router as _desk_router  # noqa: E402  (needs the names above)
+
+app.include_router(_desk_router)

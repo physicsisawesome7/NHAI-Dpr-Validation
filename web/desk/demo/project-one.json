@@ -1,0 +1,2554 @@
+{
+ "project_id": "project-one",
+ "generated_at": "2026-12-02T05:52:34.688039+00:00",
+ "documents_checked": [
+  "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+  "Curve Reports NH-753B.xlsx",
+  "NH 753B - Pavement Design Report.pdf",
+  "NH 753B - Plan & Profile.pdf",
+  "NH 753B Draft DPR (Main Report)-R1.pdf",
+  "NH 753B TCS -02-09-2026.pdf",
+  "NH 753B Traffic Survey Report.pdf",
+  "NH-753B Alignment R11.kmz",
+  "Netrang Road Furniture Drawing.pdf",
+  "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+  "Schedule A (NH-753B).pdf",
+  "Schedule B (NH-753B).pdf",
+  "Schedule C (NH-753B).pdf",
+  "Schedule D (NH-753B).pdf",
+  "TCS Schedule NH-753B (02-09-2026).pdf"
+ ],
+ "severity_counts": {
+  "Critical": 34,
+  "Minor": 22,
+  "Major": 37,
+  "Advisory": 2
+ },
+ "suite_counts": {
+  "Suite 1: Scope & Code Consistency": 4,
+  "Suite 2: Chainage Math & Continuity": 1,
+  "Suite 4: Structure Reconciliation": 58,
+  "Suite 5: Alignment vs. Schedule-D Deviations": 16,
+  "Suite 6: Cost & Excel Integrity": 6,
+  "Suite 7: IRC / MoRTH / NHAI Standards Compliance": 6,
+  "Suite 8: DPR Completeness & Deliverable Gate": 4
+ },
+ "completeness_matrix": [
+  {
+   "deliverable_id": "MAIN_DPR",
+   "deliverable": "Main DPR / Feasibility Report",
+   "status": "PRESENT",
+   "matched_files": [
+    "NH 753B Draft DPR (Main Report)-R1.pdf"
+   ],
+   "standard_ref": "MoRTH DPR Consultancy RFP / SOP",
+   "notes": "Dedicated submission present (NH 753B Draft DPR (Main Report)-R1.pdf)"
+  },
+  {
+   "deliverable_id": "SCHEDULE_A",
+   "deliverable": "Schedule A — Site of Project Highway",
+   "status": "PRESENT",
+   "matched_files": [
+    "Schedule A (NH-753B).pdf"
+   ],
+   "standard_ref": "NHAI Model Concession Agreement",
+   "notes": "Dedicated submission present (Schedule A (NH-753B).pdf)"
+  },
+  {
+   "deliverable_id": "SCHEDULE_B",
+   "deliverable": "Schedule B — Development of Project Highway",
+   "status": "PRESENT",
+   "matched_files": [
+    "Schedule B (NH-753B).pdf"
+   ],
+   "standard_ref": "NHAI Model Concession Agreement",
+   "notes": "Dedicated submission present (Schedule B (NH-753B).pdf)"
+  },
+  {
+   "deliverable_id": "SCHEDULE_C",
+   "deliverable": "Schedule C — Project Facilities",
+   "status": "PRESENT",
+   "matched_files": [
+    "Schedule C (NH-753B).pdf"
+   ],
+   "standard_ref": "NHAI Model Concession Agreement",
+   "notes": "Dedicated submission present (Schedule C (NH-753B).pdf)"
+  },
+  {
+   "deliverable_id": "SCHEDULE_D",
+   "deliverable": "Schedule D — Specifications & Standards",
+   "status": "PRESENT",
+   "matched_files": [
+    "Schedule D (NH-753B).pdf"
+   ],
+   "standard_ref": "NHAI Model Concession Agreement",
+   "notes": "Dedicated submission present (Schedule D (NH-753B).pdf)"
+  },
+  {
+   "deliverable_id": "COST_BOQ",
+   "deliverable": "Cost Estimate & Abstract / BOQ (.xlsx)",
+   "status": "PRESENT",
+   "matched_files": [
+    "Cost Estimate - Road works (R4) (15.09.2026).xlsx"
+   ],
+   "standard_ref": "NHAI PATSC / Cost Estimate Checklist",
+   "notes": "Dedicated submission present (Cost Estimate - Road works (R4) (15.09.2026).xlsx)"
+  },
+  {
+   "deliverable_id": "PATSC_PPT",
+   "deliverable": "PATSC Appraisal Presentation (.pptx)",
+   "status": "PRESENT",
+   "matched_files": [
+    "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx"
+   ],
+   "standard_ref": "NHAI PATSC Appraisal SOP",
+   "notes": "Dedicated submission present (PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx)"
+  },
+  {
+   "deliverable_id": "PAVEMENT_REPORT",
+   "deliverable": "Pavement Design Report (CBR / MSA / Crust)",
+   "status": "PRESENT",
+   "matched_files": [
+    "NH 753B - Pavement Design Report.pdf"
+   ],
+   "standard_ref": "IRC:37-2018 / MoRTH DPR Checklist",
+   "notes": "Dedicated submission present (NH 753B - Pavement Design Report.pdf)"
+  },
+  {
+   "deliverable_id": "TRAFFIC_REPORT",
+   "deliverable": "Traffic Survey & Forecast Report (AADT / PCU)",
+   "status": "PRESENT",
+   "matched_files": [
+    "NH 753B Traffic Survey Report.pdf"
+   ],
+   "standard_ref": "IRC:SP:19-2020 / MoRTH Checklist",
+   "notes": "Dedicated submission present (NH 753B Traffic Survey Report.pdf)"
+  },
+  {
+   "deliverable_id": "PLAN_PROFILE",
+   "deliverable": "Plan & Profile CAD Drawings",
+   "status": "PRESENT",
+   "matched_files": [
+    "NH 753B - Plan & Profile.pdf"
+   ],
+   "standard_ref": "IRC:SP:19-2020 / Datalake DPR SOP",
+   "notes": "Dedicated submission present (NH 753B - Plan & Profile.pdf)"
+  },
+  {
+   "deliverable_id": "TCS_DRAWINGS",
+   "deliverable": "Typical Cross Sections (TCS Drawings & Schedule)",
+   "status": "PRESENT",
+   "matched_files": [
+    "NH 753B TCS -02-09-2026.pdf",
+    "TCS Schedule NH-753B (02-09-2026).pdf"
+   ],
+   "standard_ref": "IRC:SP:84-2019 / Schedule B §2.10",
+   "notes": "Dedicated submission present (NH 753B TCS -02-09-2026.pdf, TCS Schedule NH-753B (02-09-2026).pdf)"
+  },
+  {
+   "deliverable_id": "CURVE_DATA",
+   "deliverable": "Curve & Horizontal Alignment Report / KMZ",
+   "status": "PRESENT",
+   "matched_files": [
+    "Curve Reports NH-753B.xlsx",
+    "NH-753B Alignment R11.kmz"
+   ],
+   "standard_ref": "MoRTH Alignment Approval OM",
+   "notes": "Dedicated submission present (Curve Reports NH-753B.xlsx, NH-753B Alignment R11.kmz)"
+  },
+  {
+   "deliverable_id": "ROAD_FURNITURE",
+   "deliverable": "Road Furniture, Signage & Marking Drawings",
+   "status": "PRESENT",
+   "matched_files": [
+    "Netrang Road Furniture Drawing.pdf"
+   ],
+   "standard_ref": "IRC:67-2022 / IRC:119-2015",
+   "notes": "Dedicated submission present (Netrang Road Furniture Drawing.pdf)"
+  },
+  {
+   "deliverable_id": "GAD_STRUCTURES",
+   "deliverable": "Bridge / VUP / Culvert / ROB GAD Drawings",
+   "status": "PARTIAL",
+   "matched_files": [
+    "Schedule A (NH-753B).pdf"
+   ],
+   "standard_ref": "Datalake DPR Deliverables SOP / NHAI 7.3.6",
+   "notes": "Standalone file not uploaded; related content detected inside Schedule A (NH-753B).pdf."
+  },
+  {
+   "deliverable_id": "GEOTECH_REPORT",
+   "deliverable": "Geotechnical & Soil Investigation Report",
+   "status": "MISSING",
+   "matched_files": [],
+   "standard_ref": "IRC:78-2024 / MoRTH DPR RFP",
+   "notes": "Not found in uploaded filenames or extracted chapters."
+  },
+  {
+   "deliverable_id": "HYDROLOGY_REPORT",
+   "deliverable": "Hydrology & Hydraulic Design Report",
+   "status": "MISSING",
+   "matched_files": [],
+   "standard_ref": "IRC:SP:13-2022 / IRC:5-2024",
+   "notes": "Not found in uploaded filenames or extracted chapters."
+  },
+  {
+   "deliverable_id": "ROAD_SAFETY_AUDIT",
+   "deliverable": "Stage Road Safety Audit (RSA) Report",
+   "status": "MISSING",
+   "matched_files": [],
+   "standard_ref": "IRC:SP:88-2019 / MoRTH Safety Circular",
+   "notes": "Not found in uploaded filenames or extracted chapters."
+  }
+ ],
+ "observations": [
+  {
+   "obs_id": "S1-DET-01",
+   "severity": "Critical",
+   "suite": "Suite 1: Scope & Code Consistency",
+   "title": "Conflicting IRC Laning Manuals cited within the same document",
+   "description": "Schedule D (NH-753B).pdf cites IRC:SP:73 (Two-Laning with Paved Shoulder) on page 1, but specifies IRC:SP:84 (Four-Laning) on page 2.",
+   "evidence_a": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 1,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "IRC:SP:73 (Two-Laning)"
+   },
+   "evidence_b": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 2,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "IRC:SP:84 (Four-Laning)"
+   },
+   "delta": "",
+   "suggested_action": "Correct Clause 2(a) to reference IRC:SP:84-2019 consistently for this 4-lane project.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S1-DET-NH-NH-113",
+   "severity": "Critical",
+   "suite": "Suite 1: Scope & Code Consistency",
+   "title": "Foreign highway identifier (NH-113) found in NH-753B DPR",
+   "description": "Intro/cover text references NH-113 instead of the primary project highway NH-753B.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "RECAP (HAM)",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Context: Name of Work: Consultancy Services for Preparation of DPR for Upgradation of Existing 2-Lane to 4-Lane of Netrang – Dediapada - Sagbara - GJ/MH Border Section of NH-753B in Gujarat | RECAPULA"
+   },
+   "evidence_b": {
+    "doc_name": "NH 753B - Pavement Design Report.pdf",
+    "page_or_sheet": 1,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Consultancy Services for Preparation of DPR for (i) Upgradation of existing 2-lane to 4-lane of Netrang - Dediapada - Sagbara - GJ/MH border section of NH-753B in Gujarat; (ii) Upgradation of existing"
+   },
+   "delta": "NH-113 != NH-753B",
+   "suggested_action": "Remove leftover copy-paste reference to NH-113 and replace with NH-753B.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S1-DET-NH-NH-20",
+   "severity": "Critical",
+   "suite": "Suite 1: Scope & Code Consistency",
+   "title": "Foreign highway identifier (NH-20) found in NH-753B DPR",
+   "description": "Intro/cover text references NH-20 instead of the primary project highway NH-753B.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "RECAP (HAM)",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Context: Name of Work: Consultancy Services for Preparation of DPR for Upgradation of Existing 2-Lane to 4-Lane of Netrang – Dediapada - Sagbara - GJ/MH Border Section of NH-753B in Gujarat | RECAPULA"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": 1,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "[PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx | Slide 1 | 4-L+PS of Bijni to Mandi section from existing Km 202.815 to Km 208.000 of NH-20 (New NH-154) (Desig]"
+   },
+   "delta": "NH-20 != NH-753B",
+   "suggested_action": "Remove leftover copy-paste reference to NH-20 and replace with NH-753B.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S1-DET-NH-NH-154",
+   "severity": "Critical",
+   "suite": "Suite 1: Scope & Code Consistency",
+   "title": "Foreign highway identifier (NH-154) found in NH-753B DPR",
+   "description": "Intro/cover text references NH-154 instead of the primary project highway NH-753B.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "RECAP (HAM)",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Context: Name of Work: Consultancy Services for Preparation of DPR for Upgradation of Existing 2-Lane to 4-Lane of Netrang – Dediapada - Sagbara - GJ/MH Border Section of NH-753B in Gujarat | RECAPULA"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": 1,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "[PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx | Slide 1 | 4-L+PS of Bijni to Mandi section from existing Km 202.815 to Km 208.000 of NH-20 (New NH-154) (Desig]"
+   },
+   "delta": "NH-154 != NH-753B",
+   "suggested_action": "Remove leftover copy-paste reference to NH-154 and replace with NH-753B.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S2-TOT-01",
+   "severity": "Minor",
+   "suite": "Suite 2: Chainage Math & Continuity",
+   "title": "Schedule-D speed-deviation table sum mismatch",
+   "description": "The 14 speed-deviation stretches sum to 24756 m, but the printed Total Length cell states 24760 m.",
+   "evidence_a": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Total Length = 24760.0"
+   },
+   "evidence_b": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Sum of 14 rows = 24756 m"
+   },
+   "delta": "-4 m",
+   "suggested_action": "Update Total Length in Schedule-D Annexure-II from 24,760 m to 24,756 m (or verify row 7: 2,016 m).",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-CNT-FOB",
+   "severity": "Critical",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "FOB structure count mismatch (Cost Estimate - Road works (R4) (15.09.2026).xlsx vs PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx)",
+   "description": "Cost Estimate - Road works (R4) (15.09.2026).xlsx lists 2 FOB structure(s), whereas PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx lists 0.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "FOB count = 2"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "FOB count = 0"
+   },
+   "delta": "-2",
+   "suggested_action": "Reconcile total FOB inventory between Cost Estimate - Road works (R4) (15.09.2026).xlsx and PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-PRP-01",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Proposal type contradiction (Reconstruction vs New Construction) at Ch. 117+585",
+   "description": "MNB at 117+585 is marked 'Reconstruction' in Cost Estimate - Road works (R4) (15.09.2026).xlsx but 'New Construction' in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 117585 (4 x 8)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 19",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MNB @ 117+585 (4 x 8.00)"
+   },
+   "delta": "Reconstruction != New Construction",
+   "suggested_action": "Clarify whether structure is Reconstruction or New Construction consistently.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SPN-02",
+   "severity": "Critical",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Span / length mismatch for MNB at Ch. 119+192",
+   "description": "Cost Estimate - Road works (R4) (15.09.2026).xlsx specifies '2 x 6.5' (13.0 m), whereas PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx specifies '2 x 7.00' (14.0 m).",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 119192 (2 x 6.5)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 19",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MNB @ 119+192 (2 x 7.00)"
+   },
+   "delta": "+1.00 m",
+   "suggested_action": "Update span arrangement and associated BOQ/slab area so Cost Estimate matches Schedule B & PATSC PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SHF-03",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (5 m) for MNB",
+   "description": "Same MNB appears at 134+215 in Cost Estimate - Road works (R4) (15.09.2026).xlsx vs. 134+210 in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 134215 (3 x 10)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 19",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MNB @ 134+210 (3 x 10.00)"
+   },
+   "delta": "-5 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-PRP-04",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Proposal type contradiction (Reconstruction vs New Construction) at Ch. 134+215",
+   "description": "MNB at 134+215 is marked 'Reconstruction' in Cost Estimate - Road works (R4) (15.09.2026).xlsx but 'New Construction' in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 134215 (3 x 10)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 19",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MNB @ 134+210 (3 x 10.00)"
+   },
+   "delta": "Reconstruction != New Construction",
+   "suggested_action": "Clarify whether structure is Reconstruction or New Construction consistently.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SHF-05",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (15 m) for MNB",
+   "description": "Same MNB appears at 135+095 in Cost Estimate - Road works (R4) (15.09.2026).xlsx vs. 135+110 in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 135095 (3 x 10)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 19",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MNB @ 135+110 (3 x 10.00)"
+   },
+   "delta": "+15 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-PRP-06",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Proposal type contradiction (Reconstruction vs New Construction) at Ch. 135+095",
+   "description": "MNB at 135+095 is marked 'Reconstruction' in Cost Estimate - Road works (R4) (15.09.2026).xlsx but 'New Construction' in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 135095 (3 x 10)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 19",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MNB @ 135+110 (3 x 10.00)"
+   },
+   "delta": "Reconstruction != New Construction",
+   "suggested_action": "Clarify whether structure is Reconstruction or New Construction consistently.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-PRP-07",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Proposal type contradiction (Reconstruction vs New Construction) at Ch. 144+810",
+   "description": "MNB at 144+810 is marked 'Reconstruction' in Cost Estimate - Road works (R4) (15.09.2026).xlsx but 'New Construction' in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 144810 (2 x 6)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 20",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MNB @ 144+810 (2 x 6.00)"
+   },
+   "delta": "Reconstruction != New Construction",
+   "suggested_action": "Clarify whether structure is Reconstruction or New Construction consistently.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-PRP-08",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Proposal type contradiction (Reconstruction vs New Construction) at Ch. 155+893",
+   "description": "MNB at 155+893 is marked 'Reconstruction' in Cost Estimate - Road works (R4) (15.09.2026).xlsx but 'New Construction' in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 155893 (2 x 6)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 20",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MNB @ 155+893 (2 x 6.00)"
+   },
+   "delta": "Reconstruction != New Construction",
+   "suggested_action": "Clarify whether structure is Reconstruction or New Construction consistently.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SHF-09",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (38 m) for MNB",
+   "description": "Same MNB appears at 166+093 in Cost Estimate - Road works (R4) (15.09.2026).xlsx vs. 166+055 in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 166093 (2 x 6)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 20",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MNB @ 166+055 (2 x 6.00)"
+   },
+   "delta": "-38 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SHF-10",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (5 m) for MNB",
+   "description": "Same MNB appears at 122+500 in Cost Estimate - Road works (R4) (15.09.2026).xlsx vs. 122+505 in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 122500 (1 x 22)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 19",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MNB @ 122+505 (1 x 22.00)"
+   },
+   "delta": "+5 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SHF-11",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (2 m) for MNB",
+   "description": "Same MNB appears at 124+068 in Cost Estimate - Road works (R4) (15.09.2026).xlsx vs. 124+070 in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 124068 (1 x 20)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 19",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MNB @ 124+070 (1 x 20.00)"
+   },
+   "delta": "+2 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-PRP-12",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Proposal type contradiction (Reconstruction vs New Construction) at Ch. 124+068",
+   "description": "MNB at 124+068 is marked 'Reconstruction' in Cost Estimate - Road works (R4) (15.09.2026).xlsx but 'New Construction' in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 124068 (1 x 20)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 19",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MNB @ 124+070 (1 x 20.00)"
+   },
+   "delta": "Reconstruction != New Construction",
+   "suggested_action": "Clarify whether structure is Reconstruction or New Construction consistently.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-PRP-13",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Proposal type contradiction (Reconstruction vs New Construction) at Ch. 131+650",
+   "description": "MNB at 131+650 is marked 'Reconstruction' in Cost Estimate - Road works (R4) (15.09.2026).xlsx but 'New Construction' in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 131650 (1 x 20)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 19",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MNB @ 131+650 (1 x 20.00)"
+   },
+   "delta": "Reconstruction != New Construction",
+   "suggested_action": "Clarify whether structure is Reconstruction or New Construction consistently.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SHF-14",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (3 m) for MNB",
+   "description": "Same MNB appears at 150+247 in Cost Estimate - Road works (R4) (15.09.2026).xlsx vs. 150+250 in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 150247 (2 x 30)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 20",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MNB @ 150+250 (2 x 30.00)"
+   },
+   "delta": "+3 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-PRP-15",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Proposal type contradiction (Reconstruction vs New Construction) at Ch. 133+100",
+   "description": "MJB at 133+100 is marked 'Reconstruction' in Cost Estimate - Road works (R4) (15.09.2026).xlsx but 'New Construction' in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Major Bridge @ 133100 (3 x 30)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 18",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MJB @ 133+100 (3 x 30.00)"
+   },
+   "delta": "Reconstruction != New Construction",
+   "suggested_action": "Clarify whether structure is Reconstruction or New Construction consistently.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-PRP-16",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Proposal type contradiction (Reconstruction vs New Construction) at Ch. 133+700",
+   "description": "MJB at 133+700 is marked 'Reconstruction' in Cost Estimate - Road works (R4) (15.09.2026).xlsx but 'New Construction' in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Major Bridge @ 133700 (5 x 30)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 18",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MJB @ 133+700 (5 x 30.00)"
+   },
+   "delta": "Reconstruction != New Construction",
+   "suggested_action": "Clarify whether structure is Reconstruction or New Construction consistently.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SPN-17",
+   "severity": "Critical",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Span / length mismatch for MJB at Ch. 135+540",
+   "description": "Cost Estimate - Road works (R4) (15.09.2026).xlsx specifies '2 x 20' (40.0 m), whereas PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx specifies '2 x 35.00' (70.0 m).",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Major Bridge @ 135540 (2 x 20)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 18",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MJB @ 135+540 (2 x 35.00)"
+   },
+   "delta": "+30.00 m",
+   "suggested_action": "Update span arrangement and associated BOQ/slab area so Cost Estimate matches Schedule B & PATSC PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-PRP-18",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Proposal type contradiction (Reconstruction vs New Construction) at Ch. 135+540",
+   "description": "MJB at 135+540 is marked 'Reconstruction' in Cost Estimate - Road works (R4) (15.09.2026).xlsx but 'New Construction' in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Major Bridge @ 135540 (2 x 20)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 18",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MJB @ 135+540 (2 x 35.00)"
+   },
+   "delta": "Reconstruction != New Construction",
+   "suggested_action": "Clarify whether structure is Reconstruction or New Construction consistently.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SHF-19",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (2 m) for MJB",
+   "description": "Same MJB appears at 147+968 in Cost Estimate - Road works (R4) (15.09.2026).xlsx vs. 147+970 in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Major Bridge @ 147968 (3 x 25)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 18",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MJB @ 147+970 (3 x 35.35)"
+   },
+   "delta": "+2 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SPN-20",
+   "severity": "Critical",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Span / length mismatch for MJB at Ch. 147+968",
+   "description": "Cost Estimate - Road works (R4) (15.09.2026).xlsx specifies '3 x 25' (75.0 m), whereas PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx specifies '3 x 35.35' (106.06 m).",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Major Bridge @ 147968 (3 x 25)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 18",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MJB @ 147+970 (3 x 35.35)"
+   },
+   "delta": "+31.06 m",
+   "suggested_action": "Update span arrangement and associated BOQ/slab area so Cost Estimate matches Schedule B & PATSC PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-PRP-21",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Proposal type contradiction (Reconstruction vs New Construction) at Ch. 147+968",
+   "description": "MJB at 147+968 is marked 'Reconstruction' in Cost Estimate - Road works (R4) (15.09.2026).xlsx but 'New Construction' in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Major Bridge @ 147968 (3 x 25)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 18",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MJB @ 147+970 (3 x 35.35)"
+   },
+   "delta": "Reconstruction != New Construction",
+   "suggested_action": "Clarify whether structure is Reconstruction or New Construction consistently.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SHF-22",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (15 m) for MJB",
+   "description": "Same MJB appears at 160+655 in Cost Estimate - Road works (R4) (15.09.2026).xlsx vs. 160+670 in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Major Bridge @ 160655 (3 x 30)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 18",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MJB @ 160+670 (3 x 30.00)"
+   },
+   "delta": "+15 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-PRP-23",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Proposal type contradiction (Reconstruction vs New Construction) at Ch. 160+655",
+   "description": "MJB at 160+655 is marked 'Reconstruction' in Cost Estimate - Road works (R4) (15.09.2026).xlsx but 'New Construction' in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Major Bridge @ 160655 (3 x 30)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 18",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "MJB @ 160+670 (3 x 30.00)"
+   },
+   "delta": "Reconstruction != New Construction",
+   "suggested_action": "Clarify whether structure is Reconstruction or New Construction consistently.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SHF-24",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (5 m) for VUP",
+   "description": "Same VUP appears at 162+945 in Cost Estimate - Road works (R4) (15.09.2026).xlsx vs. 162+950 in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Grade Separator",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "VUP @ 162945 (1x20)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 23",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "VUP @ 162+950 (1 x 20.00)"
+   },
+   "delta": "+5 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SHF-25",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (10 m) for LVUP",
+   "description": "Same LVUP appears at 126+070 in Cost Estimate - Road works (R4) (15.09.2026).xlsx vs. 126+080 in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Grade Separator",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 126070 (1x12)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 21",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 126+080 (1 x 12.00)"
+   },
+   "delta": "+10 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SHF-26",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (10 m) for LVUP",
+   "description": "Same LVUP appears at 140+300 in Cost Estimate - Road works (R4) (15.09.2026).xlsx vs. 140+310 in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Grade Separator",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 140300 (1x12)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 22",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 140+310 (1 x 12.00)"
+   },
+   "delta": "+10 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SHF-27",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (5 m) for LVUP",
+   "description": "Same LVUP appears at 151+470 in Cost Estimate - Road works (R4) (15.09.2026).xlsx vs. 151+465 in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Grade Separator",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 151470 (1x12)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 23",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 151+465 (1 x 12.00)"
+   },
+   "delta": "-5 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SHF-28",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (5 m) for LVUP",
+   "description": "Same LVUP appears at 152+800 in Cost Estimate - Road works (R4) (15.09.2026).xlsx vs. 152+795 in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Grade Separator",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 152800 (1x12)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 23",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 152+795 (1 x 12.00)"
+   },
+   "delta": "-5 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SHF-29",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (5 m) for LVUP",
+   "description": "Same LVUP appears at 159+140 in Cost Estimate - Road works (R4) (15.09.2026).xlsx vs. 159+135 in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Grade Separator",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 159140 (1x12)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 23",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 159+135 (1 x 12.00)"
+   },
+   "delta": "-5 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SHF-30",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (20 m) for LVUP",
+   "description": "Same LVUP appears at 164+880 in Cost Estimate - Road works (R4) (15.09.2026).xlsx vs. 164+900 in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Grade Separator",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 164880 (1x12)"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "Slide 23",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 164+900 (1 x 12.00)"
+   },
+   "delta": "+20 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-MIS-31",
+   "severity": "Critical",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "FOB at Ch. 119+630 missing in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+   "description": "FOB () at design chainage 119+630 in Cost Estimate - Road works (R4) (15.09.2026).xlsx has no matching structure within ±50 m in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Grade Separator",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "FOB @ 119630 ()"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "No matching structure within ±50 m"
+   },
+   "delta": "",
+   "suggested_action": "Verify whether this structure was omitted, shifted >50 m, or reclassified.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-MIS-32",
+   "severity": "Critical",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "FOB at Ch. 148+370 missing in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+   "description": "FOB () at design chainage 148+370 in Cost Estimate - Road works (R4) (15.09.2026).xlsx has no matching structure within ±50 m in PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx.",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Grade Separator",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "FOB @ 148370 ()"
+   },
+   "evidence_b": {
+    "doc_name": "PATSC PPT (NH-753B) Netrang-Sagbara (R02).pptx",
+    "page_or_sheet": "",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "No matching structure within ±50 m"
+   },
+   "delta": "",
+   "suggested_action": "Verify whether this structure was omitted, shifted >50 m, or reclassified.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SHF-01",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (5 m) for VUP",
+   "description": "Same VUP appears at 162+950 in Schedule B (NH-753B).pdf vs. 162+945 in Cost Estimate - Road works (R4) (15.09.2026).xlsx.",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "6 | 162+950 | 22.50 | 22.50 | Yes | 1 x 20 | 5.5 | - | New Construction"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Grade Separator",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "VUP @ 162945 (1x20)"
+   },
+   "delta": "-5 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SHF-02",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (10 m) for LVUP",
+   "description": "Same LVUP appears at 126+080 in Schedule B (NH-753B).pdf vs. 126+070 in Cost Estimate - Road works (R4) (15.09.2026).xlsx.",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 12,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "2 | 126+080 | 22.50 | 22.50 | Yes | 1 x 12 | 4.0 | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Grade Separator",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 126070 (1x12)"
+   },
+   "delta": "-10 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SHF-03",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (10 m) for LVUP",
+   "description": "Same LVUP appears at 140+310 in Schedule B (NH-753B).pdf vs. 140+300 in Cost Estimate - Road works (R4) (15.09.2026).xlsx.",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 12,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "6 | 140+310 | 22.50 | 22.50 | Yes | 1 x 12 | 4.0 | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Grade Separator",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 140300 (1x12)"
+   },
+   "delta": "-10 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SHF-04",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (5 m) for LVUP",
+   "description": "Same LVUP appears at 151+465 in Schedule B (NH-753B).pdf vs. 151+470 in Cost Estimate - Road works (R4) (15.09.2026).xlsx.",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 12,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "7 | 151+465 | 22.50 | 22.50 | Yes | 1 x 12 | 4.0 | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Grade Separator",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 151470 (1x12)"
+   },
+   "delta": "+5 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SHF-05",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (5 m) for LVUP",
+   "description": "Same LVUP appears at 152+795 in Schedule B (NH-753B).pdf vs. 152+800 in Cost Estimate - Road works (R4) (15.09.2026).xlsx.",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 12,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "8 | 152+795 | 22.50 | 22.50 | Yes | 1 x 12 | 4.0 | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Grade Separator",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 152800 (1x12)"
+   },
+   "delta": "+5 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SHF-06",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (5 m) for LVUP",
+   "description": "Same LVUP appears at 159+135 in Schedule B (NH-753B).pdf vs. 159+140 in Cost Estimate - Road works (R4) (15.09.2026).xlsx.",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 12,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "9 | 159+135 | 22.50 | 22.50 | Yes | 1 x 12 | 4.0 | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Grade Separator",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 159140 (1x12)"
+   },
+   "delta": "+5 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SHF-07",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (20 m) for LVUP",
+   "description": "Same LVUP appears at 164+900 in Schedule B (NH-753B).pdf vs. 164+880 in Cost Estimate - Road works (R4) (15.09.2026).xlsx.",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 12,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "11 | 164+900 | 22.50 | 22.50 | Yes | 1 x 12 | 4.0 | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Grade Separator",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "LVUP @ 164880 (1x12)"
+   },
+   "delta": "-20 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SPN-08",
+   "severity": "Critical",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Span / length mismatch for MNB at Ch. 119+192",
+   "description": "Schedule B (NH-753B).pdf specifies '2 x 7.0' (14.0 m), whereas Cost Estimate - Road works (R4) (15.09.2026).xlsx specifies '2 x 6.5' (13.0 m).",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 40,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "1 | 119+192 | 2 | x | 7.0 | 14.0 | 33.0 | - | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 119192 (2 x 6.5)"
+   },
+   "delta": "-1.00 m",
+   "suggested_action": "Update span arrangement and associated BOQ/slab area so Cost Estimate matches Schedule B & PATSC PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SHF-09",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (5 m) for MNB",
+   "description": "Same MNB appears at 121+570 in Schedule B (NH-753B).pdf vs. 121+575 in Cost Estimate - Road works (R4) (15.09.2026).xlsx.",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 40,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "2 | 121+570 | 2 | x | 10.0 | 20.0 | 22.0 | 5.5 | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 121575 (2 x 10)"
+   },
+   "delta": "+5 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SHF-10",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (5 m) for MNB",
+   "description": "Same MNB appears at 122+505 in Schedule B (NH-753B).pdf vs. 122+500 in Cost Estimate - Road works (R4) (15.09.2026).xlsx.",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 40,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "3 | 122+505 | 1 | x | 22.0 | 22.0 | 20.6 | - | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 122500 (1 x 22)"
+   },
+   "delta": "-5 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SPN-11",
+   "severity": "Critical",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Span / length mismatch for MNB at Ch. 138+830",
+   "description": "Schedule B (NH-753B).pdf specifies '2 x 5.0' (10.0 m), whereas Cost Estimate - Road works (R4) (15.09.2026).xlsx specifies '2 x 6' (12.0 m).",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 40,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "9 | 138+830 | 2 | x | 5.0 | 10.0 | 20.6 | - | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 138830 (2 x 6)"
+   },
+   "delta": "+2.00 m",
+   "suggested_action": "Update span arrangement and associated BOQ/slab area so Cost Estimate matches Schedule B & PATSC PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SHF-12",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (40 m) for MNB",
+   "description": "Same MNB appears at 166+053 in Schedule B (NH-753B).pdf vs. 166+093 in Cost Estimate - Road works (R4) (15.09.2026).xlsx.",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 40,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "16 | 166+053 | 2 | x | 6.0 | 12.0 | 20.6 | - | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 166093 (2 x 6)"
+   },
+   "delta": "+40 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SHF-13",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (3 m) for MNB",
+   "description": "Same MNB appears at 150+250 in Schedule B (NH-753B).pdf vs. 150+247 in Cost Estimate - Road works (R4) (15.09.2026).xlsx.",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 40,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "19 | Existing Ch 150+250 | 2 | x | 30 | 60 | 2 x 12.775 | - | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 150247 (2 x 30)"
+   },
+   "delta": "-3 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SPN-14",
+   "severity": "Critical",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Span / length mismatch for MJB at Ch. 133+100",
+   "description": "Schedule B (NH-753B).pdf specifies '3 x 30.00 x 3 x 30.00' (180.0 m), whereas Cost Estimate - Road works (R4) (15.09.2026).xlsx specifies '3 x 30' (90.0 m).",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 41,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "1 | 133+100 | 3 x 30.00 | 90.00 | Viaduct | 2 x 12.775 | - | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Major Bridge @ 133100 (3 x 30)"
+   },
+   "delta": "-90.00 m",
+   "suggested_action": "Update span arrangement and associated BOQ/slab area so Cost Estimate matches Schedule B & PATSC PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SPN-15",
+   "severity": "Critical",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Span / length mismatch for MJB at Ch. 133+700",
+   "description": "Schedule B (NH-753B).pdf specifies '5 x 30.00 x 5 x 30.00' (300.0 m), whereas Cost Estimate - Road works (R4) (15.09.2026).xlsx specifies '5 x 30' (150.0 m).",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 41,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "2 | 133+700 | 5 x 30.00 | 150.00 | Viaduct | 2 x 12.775 | - | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Major Bridge @ 133700 (5 x 30)"
+   },
+   "delta": "-150.00 m",
+   "suggested_action": "Update span arrangement and associated BOQ/slab area so Cost Estimate matches Schedule B & PATSC PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SPN-16",
+   "severity": "Critical",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Span / length mismatch for MJB at Ch. 135+540",
+   "description": "Schedule B (NH-753B).pdf specifies '2 x 35.00 x 2 x 35.00' (140.0 m), whereas Cost Estimate - Road works (R4) (15.09.2026).xlsx specifies '2 x 20' (40.0 m).",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 41,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "3 | 135+540 | 2 x 35.00 | 70.00 | Stream | 2 x 12.775 | - | 55°"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Major Bridge @ 135540 (2 x 20)"
+   },
+   "delta": "-100.00 m",
+   "suggested_action": "Update span arrangement and associated BOQ/slab area so Cost Estimate matches Schedule B & PATSC PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SHF-17",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (2 m) for MJB",
+   "description": "Same MJB appears at 147+970 in Schedule B (NH-753B).pdf vs. 147+968 in Cost Estimate - Road works (R4) (15.09.2026).xlsx.",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 41,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "4 | 147+970 | 3 x 35.35 | 106.06 | Stream | 2 x 12.775 | - | 45°"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Major Bridge @ 147968 (3 x 25)"
+   },
+   "delta": "-2 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SPN-18",
+   "severity": "Critical",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Span / length mismatch for MJB at Ch. 147+970",
+   "description": "Schedule B (NH-753B).pdf specifies '3 x 35.35 x 3 x 35.35' (212.1 m), whereas Cost Estimate - Road works (R4) (15.09.2026).xlsx specifies '3 x 25' (75.0 m).",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 41,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "4 | 147+970 | 3 x 35.35 | 106.06 | Stream | 2 x 12.775 | - | 45°"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Major Bridge @ 147968 (3 x 25)"
+   },
+   "delta": "-137.10 m",
+   "suggested_action": "Update span arrangement and associated BOQ/slab area so Cost Estimate matches Schedule B & PATSC PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SHF-19",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (15 m) for MJB",
+   "description": "Same MJB appears at 160+670 in Schedule B (NH-753B).pdf vs. 160+655 in Cost Estimate - Road works (R4) (15.09.2026).xlsx.",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 41,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "5 | 160+670 | 3 x 30.00 | 90.00 | Stream | 2 x 12.775 | - | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Major Bridge @ 160655 (3 x 30)"
+   },
+   "delta": "-15 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SPN-20",
+   "severity": "Critical",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Span / length mismatch for MJB at Ch. 160+670",
+   "description": "Schedule B (NH-753B).pdf specifies '3 x 30.00 x 3 x 30.00' (180.0 m), whereas Cost Estimate - Road works (R4) (15.09.2026).xlsx specifies '3 x 30' (90.0 m).",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 41,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "5 | 160+670 | 3 x 30.00 | 90.00 | Stream | 2 x 12.775 | - | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Major Bridge @ 160655 (3 x 30)"
+   },
+   "delta": "-90.00 m",
+   "suggested_action": "Update span arrangement and associated BOQ/slab area so Cost Estimate matches Schedule B & PATSC PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SHF-21",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (2 m) for MNB",
+   "description": "Same MNB appears at 124+070 in Schedule B (NH-753B).pdf vs. 124+068 in Cost Estimate - Road works (R4) (15.09.2026).xlsx.",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 42,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "2 | 124+070 | 1 | x | 20.0 | Stream | 2 x 11.0 | 4.0 | 20 o"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 124068 (1 x 20)"
+   },
+   "delta": "-2 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SHF-22",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (5 m) for MNB",
+   "description": "Same MNB appears at 134+210 in Schedule B (NH-753B).pdf vs. 134+215 in Cost Estimate - Road works (R4) (15.09.2026).xlsx.",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 42,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "4 | 134+210 | 3 | x | 10 | Stream | 2 x 11.0 | - | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 134215 (3 x 10)"
+   },
+   "delta": "+5 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-SB-SHF-23",
+   "severity": "Minor",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Structure chainage shift (5 m) for MNB",
+   "description": "Same MNB appears at 135+100 in Schedule B (NH-753B).pdf vs. 135+095 in Cost Estimate - Road works (R4) (15.09.2026).xlsx.",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 42,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "5 | 135+100 | 3 | x | 10 | Stream | 2 x 11.0 | - | -"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Bridge",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Minor Bridge @ 135095 (3 x 10)"
+   },
+   "delta": "-5 m",
+   "suggested_action": "Standardize exact design chainage across Cost Estimate, Schedule B, and PPT.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-FAC-BUS_SHELTER",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Schedule C vs Cost Estimate Bus Shelter count mismatch (21 vs 20)",
+   "description": "Schedule C (NH-753B).pdf specifies 21 Bus Shelter count, whereas Cost Estimate - Road works (R4) (15.09.2026).xlsx provisions 20.",
+   "evidence_a": {
+    "doc_name": "Schedule C (NH-753B).pdf",
+    "page_or_sheet": 17,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Schedule C Section 6.1 Bus Shelters = 21"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Abs-Bus Bay",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "2 20 0 Providing Bus Shelter with Marking 187382 0 3747640"
+   },
+   "delta": "-1",
+   "suggested_action": "Align Schedule C facility count with Cost Estimate BOQ quantities for Bus Shelter count.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S4-FAC-TRUCK_LAY_BYE",
+   "severity": "Major",
+   "suite": "Suite 4: Structure Reconciliation",
+   "title": "Schedule C Truck Lay-Bye count (2) has no matching civil BOQ line in Cost Estimate Bus/Lay-Bye sheet",
+   "description": "Schedule C (NH-753B).pdf specifies 2 Truck Lay-Bye locations, but no corresponding civil lay-bye quantity row was found in Cost Estimate - Road works (R4) (15.09.2026).xlsx Abs-Bus Bay.",
+   "evidence_a": {
+    "doc_name": "Schedule C (NH-753B).pdf",
+    "page_or_sheet": 17,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Schedule C Section 5 Truck Lay-Byes = 2"
+   },
+   "evidence_b": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Abs-Bus Bay",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Truck Lay-Bye count = 0"
+   },
+   "delta": "-2",
+   "suggested_action": "Verify whether Truck Lay-Bye civil pavement works are costed in Main Carriageway or omitted from Cost Estimate.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S5-SPD-01",
+   "severity": "Critical",
+   "suite": "Suite 5: Alignment vs. Schedule-D Deviations",
+   "title": "Reduced-speed alignment element (80 km/h) outside Schedule-D Annexure-II",
+   "description": "HCR element Line from 126+765 to 126+804 uses 80 km/h, which is not fully covered by any approved 80 km/h stretch in Schedule-D Annexure-II.",
+   "evidence_a": {
+    "doc_name": "Curve Reports NH-753B.xlsx",
+    "page_or_sheet": "HCR",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "126+764.56m-126+804.07m @ 80 km/h (R=)"
+   },
+   "evidence_b": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Annexure-II 14 approved stretches"
+   },
+   "delta": "",
+   "suggested_action": "Either include this chainage stretch in Schedule-D Annexure-II or upgrade geometry to 100 km/h.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S5-SPD-02",
+   "severity": "Critical",
+   "suite": "Suite 5: Alignment vs. Schedule-D Deviations",
+   "title": "Reduced-speed alignment element (80 km/h) outside Schedule-D Annexure-II",
+   "description": "HCR element Spiral-Curve-Spiral from 126+804 to 126+854 uses 80 km/h, which is not fully covered by any approved 80 km/h stretch in Schedule-D Annexure-II.",
+   "evidence_a": {
+    "doc_name": "Curve Reports NH-753B.xlsx",
+    "page_or_sheet": "HCR",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "126+804.07m-126+854.07m @ 80 km/h (R=)"
+   },
+   "evidence_b": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Annexure-II 14 approved stretches"
+   },
+   "delta": "",
+   "suggested_action": "Either include this chainage stretch in Schedule-D Annexure-II or upgrade geometry to 100 km/h.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S5-SPD-03",
+   "severity": "Critical",
+   "suite": "Suite 5: Alignment vs. Schedule-D Deviations",
+   "title": "Reduced-speed alignment element (80 km/h) outside Schedule-D Annexure-II",
+   "description": "HCR element Spiral-Curve-Spiral from 126+854 to 127+019 uses 80 km/h, which is not fully covered by any approved 80 km/h stretch in Schedule-D Annexure-II.",
+   "evidence_a": {
+    "doc_name": "Curve Reports NH-753B.xlsx",
+    "page_or_sheet": "HCR",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "126+854.07m-127+019.02m @ 80 km/h (R=1000.000m)"
+   },
+   "evidence_b": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Annexure-II 14 approved stretches"
+   },
+   "delta": "",
+   "suggested_action": "Either include this chainage stretch in Schedule-D Annexure-II or upgrade geometry to 100 km/h.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S5-SPD-04",
+   "severity": "Critical",
+   "suite": "Suite 5: Alignment vs. Schedule-D Deviations",
+   "title": "Reduced-speed alignment element (80 km/h) outside Schedule-D Annexure-II",
+   "description": "HCR element Spiral-Curve-Spiral from 127+019 to 127+069 uses 80 km/h, which is not fully covered by any approved 80 km/h stretch in Schedule-D Annexure-II.",
+   "evidence_a": {
+    "doc_name": "Curve Reports NH-753B.xlsx",
+    "page_or_sheet": "HCR",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "127+019.02m-127+069.02m @ 80 km/h (R=)"
+   },
+   "evidence_b": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Annexure-II 14 approved stretches"
+   },
+   "delta": "",
+   "suggested_action": "Either include this chainage stretch in Schedule-D Annexure-II or upgrade geometry to 100 km/h.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S5-SPD-05",
+   "severity": "Critical",
+   "suite": "Suite 5: Alignment vs. Schedule-D Deviations",
+   "title": "Reduced-speed alignment element (80 km/h) outside Schedule-D Annexure-II",
+   "description": "HCR element Line from 127+069 to 127+167 uses 80 km/h, which is not fully covered by any approved 80 km/h stretch in Schedule-D Annexure-II.",
+   "evidence_a": {
+    "doc_name": "Curve Reports NH-753B.xlsx",
+    "page_or_sheet": "HCR",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "127+069.02m-127+166.71m @ 80 km/h (R=)"
+   },
+   "evidence_b": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Annexure-II 14 approved stretches"
+   },
+   "delta": "",
+   "suggested_action": "Either include this chainage stretch in Schedule-D Annexure-II or upgrade geometry to 100 km/h.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S5-SPD-06",
+   "severity": "Critical",
+   "suite": "Suite 5: Alignment vs. Schedule-D Deviations",
+   "title": "Reduced-speed alignment element (80 km/h) outside Schedule-D Annexure-II",
+   "description": "HCR element Curve from 132+107 to 132+379 uses 80 km/h, which is not fully covered by any approved 80 km/h stretch in Schedule-D Annexure-II.",
+   "evidence_a": {
+    "doc_name": "Curve Reports NH-753B.xlsx",
+    "page_or_sheet": "HCR",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "132+106.92m-132+379.09m @ 80 km/h (R=1200.000m)"
+   },
+   "evidence_b": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Annexure-II 14 approved stretches"
+   },
+   "delta": "",
+   "suggested_action": "Either include this chainage stretch in Schedule-D Annexure-II or upgrade geometry to 100 km/h.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S5-SPD-07",
+   "severity": "Critical",
+   "suite": "Suite 5: Alignment vs. Schedule-D Deviations",
+   "title": "Reduced-speed alignment element (80 km/h) outside Schedule-D Annexure-II",
+   "description": "HCR element Spiral-Curve-Spiral from 150+713 to 150+843 uses 80 km/h, which is not fully covered by any approved 80 km/h stretch in Schedule-D Annexure-II.",
+   "evidence_a": {
+    "doc_name": "Curve Reports NH-753B.xlsx",
+    "page_or_sheet": "HCR",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "150+713.29m-150+843.29m @ 80 km/h (R=)"
+   },
+   "evidence_b": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Annexure-II 14 approved stretches"
+   },
+   "delta": "",
+   "suggested_action": "Either include this chainage stretch in Schedule-D Annexure-II or upgrade geometry to 100 km/h.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S5-SPD-08",
+   "severity": "Critical",
+   "suite": "Suite 5: Alignment vs. Schedule-D Deviations",
+   "title": "Reduced-speed alignment element (80 km/h) outside Schedule-D Annexure-II",
+   "description": "HCR element Spiral-Curve-Spiral from 150+843 to 150+909 uses 80 km/h, which is not fully covered by any approved 80 km/h stretch in Schedule-D Annexure-II.",
+   "evidence_a": {
+    "doc_name": "Curve Reports NH-753B.xlsx",
+    "page_or_sheet": "HCR",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "150+843.29m-150+909.26m @ 80 km/h (R=360.000m)"
+   },
+   "evidence_b": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Annexure-II 14 approved stretches"
+   },
+   "delta": "",
+   "suggested_action": "Either include this chainage stretch in Schedule-D Annexure-II or upgrade geometry to 100 km/h.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S5-SPD-09",
+   "severity": "Critical",
+   "suite": "Suite 5: Alignment vs. Schedule-D Deviations",
+   "title": "Reduced-speed alignment element (80 km/h) outside Schedule-D Annexure-II",
+   "description": "HCR element Spiral-Curve-Spiral from 150+909 to 151+039 uses 80 km/h, which is not fully covered by any approved 80 km/h stretch in Schedule-D Annexure-II.",
+   "evidence_a": {
+    "doc_name": "Curve Reports NH-753B.xlsx",
+    "page_or_sheet": "HCR",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "150+909.26m-151+039.26m @ 80 km/h (R=)"
+   },
+   "evidence_b": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Annexure-II 14 approved stretches"
+   },
+   "delta": "",
+   "suggested_action": "Either include this chainage stretch in Schedule-D Annexure-II or upgrade geometry to 100 km/h.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S5-SPD-10",
+   "severity": "Critical",
+   "suite": "Suite 5: Alignment vs. Schedule-D Deviations",
+   "title": "Reduced-speed alignment element (80 km/h) outside Schedule-D Annexure-II",
+   "description": "HCR element Line from 151+039 to 151+232 uses 80 km/h, which is not fully covered by any approved 80 km/h stretch in Schedule-D Annexure-II.",
+   "evidence_a": {
+    "doc_name": "Curve Reports NH-753B.xlsx",
+    "page_or_sheet": "HCR",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "151+039.26m-151+231.82m @ 80 km/h (R=)"
+   },
+   "evidence_b": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Annexure-II 14 approved stretches"
+   },
+   "delta": "",
+   "suggested_action": "Either include this chainage stretch in Schedule-D Annexure-II or upgrade geometry to 100 km/h.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S5-SPD-11",
+   "severity": "Critical",
+   "suite": "Suite 5: Alignment vs. Schedule-D Deviations",
+   "title": "Reduced-speed alignment element (80 km/h) outside Schedule-D Annexure-II",
+   "description": "HCR element Curve from 151+232 to 151+532 uses 80 km/h, which is not fully covered by any approved 80 km/h stretch in Schedule-D Annexure-II.",
+   "evidence_a": {
+    "doc_name": "Curve Reports NH-753B.xlsx",
+    "page_or_sheet": "HCR",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "151+231.82m-151+531.82m @ 80 km/h (R=14978.374m)"
+   },
+   "evidence_b": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Annexure-II 14 approved stretches"
+   },
+   "delta": "",
+   "suggested_action": "Either include this chainage stretch in Schedule-D Annexure-II or upgrade geometry to 100 km/h.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S5-SPD-12",
+   "severity": "Critical",
+   "suite": "Suite 5: Alignment vs. Schedule-D Deviations",
+   "title": "Reduced-speed alignment element (80 km/h) outside Schedule-D Annexure-II",
+   "description": "HCR element Line from 151+532 to 151+986 uses 80 km/h, which is not fully covered by any approved 80 km/h stretch in Schedule-D Annexure-II.",
+   "evidence_a": {
+    "doc_name": "Curve Reports NH-753B.xlsx",
+    "page_or_sheet": "HCR",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "151+531.82m-151+986.28m @ 80 km/h (R=)"
+   },
+   "evidence_b": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Annexure-II 14 approved stretches"
+   },
+   "delta": "",
+   "suggested_action": "Either include this chainage stretch in Schedule-D Annexure-II or upgrade geometry to 100 km/h.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S5-SPD-13",
+   "severity": "Critical",
+   "suite": "Suite 5: Alignment vs. Schedule-D Deviations",
+   "title": "Reduced-speed alignment element (80 km/h) outside Schedule-D Annexure-II",
+   "description": "HCR element Curve from 151+986 to 152+090 uses 80 km/h, which is not fully covered by any approved 80 km/h stretch in Schedule-D Annexure-II.",
+   "evidence_a": {
+    "doc_name": "Curve Reports NH-753B.xlsx",
+    "page_or_sheet": "HCR",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "151+986.28m-152+090.46m @ 80 km/h (R=28901.963m)"
+   },
+   "evidence_b": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Annexure-II 14 approved stretches"
+   },
+   "delta": "",
+   "suggested_action": "Either include this chainage stretch in Schedule-D Annexure-II or upgrade geometry to 100 km/h.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S5-SPD-14",
+   "severity": "Critical",
+   "suite": "Suite 5: Alignment vs. Schedule-D Deviations",
+   "title": "Reduced-speed alignment element (80 km/h) outside Schedule-D Annexure-II",
+   "description": "HCR element Spiral-Curve-Spiral from 158+858 to 158+953 uses 80 km/h, which is not fully covered by any approved 80 km/h stretch in Schedule-D Annexure-II.",
+   "evidence_a": {
+    "doc_name": "Curve Reports NH-753B.xlsx",
+    "page_or_sheet": "HCR",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "158+857.97m-158+952.97m @ 80 km/h (R=)"
+   },
+   "evidence_b": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Annexure-II 14 approved stretches"
+   },
+   "delta": "",
+   "suggested_action": "Either include this chainage stretch in Schedule-D Annexure-II or upgrade geometry to 100 km/h.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S5-SPD-15",
+   "severity": "Critical",
+   "suite": "Suite 5: Alignment vs. Schedule-D Deviations",
+   "title": "Reduced-speed alignment element (80 km/h) outside Schedule-D Annexure-II",
+   "description": "HCR element Spiral-Curve-Spiral from 158+953 to 159+011 uses 80 km/h, which is not fully covered by any approved 80 km/h stretch in Schedule-D Annexure-II.",
+   "evidence_a": {
+    "doc_name": "Curve Reports NH-753B.xlsx",
+    "page_or_sheet": "HCR",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "158+952.97m-159+010.66m @ 80 km/h (R=500.000m)"
+   },
+   "evidence_b": {
+    "doc_name": "Schedule D (NH-753B).pdf",
+    "page_or_sheet": 11,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Annexure-II 14 approved stretches"
+   },
+   "delta": "",
+   "suggested_action": "Either include this chainage stretch in Schedule-D Annexure-II or upgrade geometry to 100 km/h.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S5-SPD-MORE",
+   "severity": "Critical",
+   "suite": "Suite 5: Alignment vs. Schedule-D Deviations",
+   "title": "8 additional reduced-speed alignment elements outside Schedule-D Annexure-II",
+   "description": "Total 23 HCR elements with <100 km/h design speed fell outside Schedule-D Annexure-II bounds.",
+   "evidence_a": {
+    "doc_name": "Curve Reports NH-753B.xlsx",
+    "page_or_sheet": "HCR",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "159+010.66m-159+105.66m @ 80 km/h (R=)"
+   },
+   "evidence_b": null,
+   "delta": "",
+   "suggested_action": "Audit full Curve Reports HCR table against Schedule-D Annexure-II.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S6-ERR-01",
+   "severity": "Major",
+   "suite": "Suite 6: Cost & Excel Integrity",
+   "title": "Excel formula errors (#REF! / #N/A / #VALUE!) in 'Mes-SR(RE)'",
+   "description": "Sheet 'Mes-SR(RE)' in Cost Estimate - Road works (R4) (15.09.2026).xlsx contains 4 broken formula error cell(s).",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Mes-SR(RE)",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "4 error cells"
+   },
+   "evidence_b": null,
+   "delta": "",
+   "suggested_action": "Fix broken cell references in 'Mes-SR(RE)' before finalizing cost/quantity estimate.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S6-ERR-02",
+   "severity": "Major",
+   "suite": "Suite 6: Cost & Excel Integrity",
+   "title": "Excel formula errors (#REF! / #N/A / #VALUE!) in 'Abs-Misc'",
+   "description": "Sheet 'Abs-Misc' in Cost Estimate - Road works (R4) (15.09.2026).xlsx contains 3 broken formula error cell(s).",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Abs-Misc",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "3 error cells"
+   },
+   "evidence_b": null,
+   "delta": "",
+   "suggested_action": "Fix broken cell references in 'Abs-Misc' before finalizing cost/quantity estimate.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S6-ERR-03",
+   "severity": "Major",
+   "suite": "Suite 6: Cost & Excel Integrity",
+   "title": "Excel formula errors (#REF! / #N/A / #VALUE!) in 'MES Toe Wall'",
+   "description": "Sheet 'MES Toe Wall' in Cost Estimate - Road works (R4) (15.09.2026).xlsx contains 1 broken formula error cell(s).",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "MES Toe Wall",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "1 error cells"
+   },
+   "evidence_b": null,
+   "delta": "",
+   "suggested_action": "Fix broken cell references in 'MES Toe Wall' before finalizing cost/quantity estimate.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S6-ERR-04",
+   "severity": "Major",
+   "suite": "Suite 6: Cost & Excel Integrity",
+   "title": "Excel formula errors (#REF! / #N/A / #VALUE!) in 'ABS Retaining.'",
+   "description": "Sheet 'ABS Retaining.' in Cost Estimate - Road works (R4) (15.09.2026).xlsx contains 3 broken formula error cell(s).",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "ABS Retaining.",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "3 error cells"
+   },
+   "evidence_b": null,
+   "delta": "",
+   "suggested_action": "Fix broken cell references in 'ABS Retaining.' before finalizing cost/quantity estimate.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S6-ERR-05",
+   "severity": "Major",
+   "suite": "Suite 6: Cost & Excel Integrity",
+   "title": "Excel formula errors (#REF! / #N/A / #VALUE!) in 'ABS-Re wall'",
+   "description": "Sheet 'ABS-Re wall' in Cost Estimate - Road works (R4) (15.09.2026).xlsx contains 3 broken formula error cell(s).",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "ABS-Re wall",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "3 error cells"
+   },
+   "evidence_b": null,
+   "delta": "",
+   "suggested_action": "Fix broken cell references in 'ABS-Re wall' before finalizing cost/quantity estimate.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S6-ERR-06",
+   "severity": "Major",
+   "suite": "Suite 6: Cost & Excel Integrity",
+   "title": "Excel formula errors (#REF! / #N/A / #VALUE!) in 'Mes-RE Wall'",
+   "description": "Sheet 'Mes-RE Wall' in Cost Estimate - Road works (R4) (15.09.2026).xlsx contains 6 broken formula error cell(s).",
+   "evidence_a": {
+    "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+    "page_or_sheet": "Mes-RE Wall",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "6 error cells"
+   },
+   "evidence_b": null,
+   "delta": "",
+   "suggested_action": "Fix broken cell references in 'Mes-RE Wall' before finalizing cost/quantity estimate.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S7-TCS-SHLD-TCS-1",
+   "severity": "Major",
+   "suite": "Suite 7: IRC / MoRTH / NHAI Standards Compliance",
+   "title": "6 TCS variant(s) (TCS-1, TCS-2, TCS-3, TCS-4, TCS-11, TCS-12) have paved/earthen shoulder width vs IRC:SP:84 & MoRTH Circular",
+   "description": "TCS-1 specifies paved shoulder = 1.5 m and earthen shoulder = 1.0 m. MoRTH/NHAI shoulder circulars and IRC:SP:84 open-country standards prescribe wider shoulders (up to 2.0 m paved / 2.0 m earthen in open terrain) unless justified as constrained/built-up or approved in Schedule-D.",
+   "evidence_a": {
+    "doc_name": "NH 753B TCS -02-09-2026.pdf",
+    "page_or_sheet": 2,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "TCS-1, TCS-2, TCS-3, TCS-4, TCS-11, TCS-12: Paved shoulder=1.5 m, Earthen shoulder=1.0 m"
+   },
+   "evidence_b": {
+    "doc_name": "RW/NH-33044/2212020-S&R(P&B), 186381 [as printed]; 04-06-2024",
+    "page_or_sheet": "p.3",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Annexure Width of Shoulders in Plain and Rolling Terrain (2/4/6/8 Lane Highways) | Type of Section | Width of Shoulder (m) - Paved | Width of Shoulder (m) - Earthen | Width of Shoulder (m) - Total | Extra Earthen - Width"
+   },
+   "delta": "Paved: 1.5 m (check 1.5m constrained vs 2.0m standard); Earthen: 1.0 m",
+   "suggested_action": "Confirm terrain classification (open vs built-up/widening) and record any shoulder relaxation in Schedule-D Annexure.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S7-TCS-MED-TCS-2",
+   "severity": "Advisory",
+   "suite": "Suite 7: IRC / MoRTH / NHAI Standards Compliance",
+   "title": "9 TCS variant(s) (TCS-2, TCS-5, TCS-6, TCS-7, TCS-8, TCS-9) use narrow median (1.61 m < 4.5 m) with NJ crash barrier",
+   "description": "TCS-2 adopts a 1.61 m median with rigid crash barrier instead of standard 4.5–5.0 m open-country depressed median under IRC:SP:84-2019.",
+   "evidence_a": {
+    "doc_name": "NH 753B TCS -02-09-2026.pdf",
+    "page_or_sheet": 3,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "TCS-2, TCS-5, TCS-6, TCS-7, TCS-8, TCS-9: Median=1.61 m"
+   },
+   "evidence_b": {
+    "doc_name": "IRC:73-2023",
+    "page_or_sheet": "p.30",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "- (viii)The median in the built-up areas shall be paved. In such locations, crash barrier/wire ropes and antiglare measures shall be provided for safety consideration and headlight glare respectively. Suitable antiglare"
+   },
+   "delta": "2.89 m narrower than 4.5 m depressed median",
+   "suggested_action": "Verify NJ crash barrier design & sight-distance clearance on curves along narrow median.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S7-TCS-ROW-TCS-1",
+   "severity": "Major",
+   "suite": "Suite 7: IRC / MoRTH / NHAI Standards Compliance",
+   "title": "6 TCS variant(s) (TCS-1, TCS-2, TCS-3, TCS-4, TCS-7, TCS-13) show PROW 30.0 m (< 45–60 m 4-lane reference)",
+   "description": "TCS-1 shows minimum PROW = 30.0 m (requiring retaining/toe walls to contain embankment within PROW). Verify Schedule-D/land acquisition adequacy for 4-laning.",
+   "evidence_a": {
+    "doc_name": "NH 753B TCS -02-09-2026.pdf",
+    "page_or_sheet": 2,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "TCS-1, TCS-2, TCS-3, TCS-4, TCS-7, TCS-13: Minimum PROW = 30.0 m"
+   },
+   "evidence_b": {
+    "doc_name": "IRC:73-2023",
+    "page_or_sheet": "p.11",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "## LIST OF TABLES | S. No. | Description | Page No. | |-----------|----------------------------------------------------------------------------------------------------|------------| | Table 1.1 | List of Guidelines for A"
+   },
+   "delta": "15.0 m below 45 m reference ROW",
+   "suggested_action": "Verify toe/retaining wall chainages in Schedule-B/Cost Estimate cover all constrained 30 m ROW stretches.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S7-CRV-RUL-01",
+   "severity": "Minor",
+   "suite": "Suite 7: IRC / MoRTH / NHAI Standards Compliance",
+   "title": "5 curve(s) between absolute and ruling minimum radius",
+   "description": "Example: 137+958.50m-138+101.99m @ 100 km/h (R=360.000m) has R=360.0 m, below ruling minimum 400.0 m (above absolute min 250.0 m) for 100 km/h.",
+   "evidence_a": {
+    "doc_name": "Curve Reports NH-753B.xlsx",
+    "page_or_sheet": "HCR",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "137+958.50m-138+101.99m @ 100 km/h (R=360.000m)"
+   },
+   "evidence_b": {
+    "doc_name": "IRC:38-1988",
+    "page_or_sheet": "p.19",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "## 4.4. Minimum Curve Radius - 4.4.1. The minimum curve radii are governed by two factors: (i) the design speed and allowable superelevation and friction; (ii) the minimum turning radii of design vehicle. - 4.4.2. The ma"
+   },
+   "delta": "5 curve(s) below ruling minimum radius",
+   "suggested_action": "Confirm superelevation and transition length satisfy IRC:73-2023 / IRC:SP:84-2019.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S7-CRUST-BC-MISMATCH",
+   "severity": "Critical",
+   "suite": "Suite 7: IRC / MoRTH / NHAI Standards Compliance",
+   "title": "Bituminous Concrete (BC) thickness mismatch: Schedule B (50 mm) vs TCS Drawing (40 mm)",
+   "description": "Schedule B (NH-753B).pdf §5.3.1 mandates minimum 50 mm BC, whereas NH 753B TCS -02-09-2026.pdf (p.2) shows 40 mm BC.",
+   "evidence_a": {
+    "doc_name": "Schedule B (NH-753B).pdf",
+    "page_or_sheet": 25,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "5.3.1 Minimum BC = 50 mm"
+   },
+   "evidence_b": {
+    "doc_name": "NH 753B TCS -02-09-2026.pdf",
+    "page_or_sheet": 2,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "TCS Drawing specifies 40 mm BC (vs IRC:37-2018)"
+   },
+   "delta": "-10 mm BC",
+   "suggested_action": "Align TCS drawing crust thickness with Schedule B §5.3.1 and Pavement Design Report (IRC:37-2018).",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S7-SPEC-MORTH5",
+   "severity": "Advisory",
+   "suite": "Suite 7: IRC / MoRTH / NHAI Standards Compliance",
+   "title": "MoRTH 5th Revision cited — verify applicability against 6th Revision / latest circulars",
+   "description": "NH 753B Draft DPR (Main Report)-R1.pdf specifies MoRTH 5th Revision. Confirm tender cut-off date and update referenced clauses if MoRTH 6th Revision or 2024–2026 circulars govern.",
+   "evidence_a": {
+    "doc_name": "NH 753B Draft DPR (Main Report)-R1.pdf",
+    "page_or_sheet": 53,
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "[NH 753B Draft DPR (Main Report)-R1.pdf | Page 53 | 11.1. Borrow Pits for Soil]\nThe suitability of physical properties required for materials used for construction of Embankment as"
+   },
+   "evidence_b": {
+    "doc_name": "MoRTH 407.29; RW/NH-33044/41/2022-S&R(P&B), 29-10-2026",
+    "page_or_sheet": "p.1",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "<!-- image --> To 1. The Chief Secretaries of all the State Governments/UTs. 3. The Chairman, National Highways Authority of India, G-5 &amp; 6, Sector-10, Dwarka, New Delhi-110 075. 2. The Principal Secretaries/Secretar"
+   },
+   "delta": "5th Revision vs current MoRTH/NHAI circulars",
+   "suggested_action": "Cross-check bid/RFP date against MoRTH circular applicability in Schedule-D.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S8-PART-14",
+   "severity": "Major",
+   "suite": "Suite 8: DPR Completeness & Deliverable Gate",
+   "title": "Standalone 'Bridge / VUP / Culvert / ROB GAD Drawings' file not uploaded (section references only)",
+   "description": "No dedicated document matching 'Bridge / VUP / Culvert / ROB GAD Drawings' was uploaded, though related keywords appear inside Schedule A (NH-753B).pdf.",
+   "evidence_a": {
+    "doc_name": "Schedule A (NH-753B).pdf",
+    "page_or_sheet": "",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Partial section references found; standalone Bridge / VUP / Culvert / ROB GAD Drawings missing"
+   },
+   "evidence_b": {
+    "doc_name": "Datalake DPR Deliverables SOP / NHAI 7.3.6",
+    "page_or_sheet": "",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Mandatory NHAI DPR submission: Bridge / VUP / Culvert / ROB GAD Drawings"
+   },
+   "delta": "Standalone deliverable missing",
+   "suggested_action": "Upload dedicated Bridge / VUP / Culvert / ROB GAD Drawings for full verification (or confirm embedded annexure completeness).",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S8-MISS-15",
+   "severity": "Major",
+   "suite": "Suite 8: DPR Completeness & Deliverable Gate",
+   "title": "Missing mandatory DPR deliverable: Geotechnical & Soil Investigation Report",
+   "description": "Project submission (15 document(s)) does not contain 'Geotechnical & Soil Investigation Report' or matching technical sections.",
+   "evidence_a": {
+    "doc_name": "Uploaded DPR Bundle",
+    "page_or_sheet": "",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "15 file(s) checked — absent"
+   },
+   "evidence_b": {
+    "doc_name": "IRC:78-2024 / MoRTH DPR RFP",
+    "page_or_sheet": "",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Required deliverable: Geotechnical & Soil Investigation Report"
+   },
+   "delta": "Missing deliverable",
+   "suggested_action": "Obtain and upload Geotechnical & Soil Investigation Report prior to PATSC / appraisal clearance.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S8-MISS-16",
+   "severity": "Major",
+   "suite": "Suite 8: DPR Completeness & Deliverable Gate",
+   "title": "Missing mandatory DPR deliverable: Hydrology & Hydraulic Design Report",
+   "description": "Project submission (15 document(s)) does not contain 'Hydrology & Hydraulic Design Report' or matching technical sections.",
+   "evidence_a": {
+    "doc_name": "Uploaded DPR Bundle",
+    "page_or_sheet": "",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "15 file(s) checked — absent"
+   },
+   "evidence_b": {
+    "doc_name": "IRC:SP:13-2022 / IRC:5-2024",
+    "page_or_sheet": "",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Required deliverable: Hydrology & Hydraulic Design Report"
+   },
+   "delta": "Missing deliverable",
+   "suggested_action": "Obtain and upload Hydrology & Hydraulic Design Report prior to PATSC / appraisal clearance.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  },
+  {
+   "obs_id": "S8-MISS-17",
+   "severity": "Major",
+   "suite": "Suite 8: DPR Completeness & Deliverable Gate",
+   "title": "Missing mandatory DPR deliverable: Stage Road Safety Audit (RSA) Report",
+   "description": "Project submission (15 document(s)) does not contain 'Stage Road Safety Audit (RSA) Report' or matching technical sections.",
+   "evidence_a": {
+    "doc_name": "Uploaded DPR Bundle",
+    "page_or_sheet": "",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "15 file(s) checked — absent"
+   },
+   "evidence_b": {
+    "doc_name": "IRC:SP:88-2019 / MoRTH Safety Circular",
+    "page_or_sheet": "",
+    "table_id": null,
+    "row_idx": null,
+    "raw_value": "Required deliverable: Stage Road Safety Audit (RSA) Report"
+   },
+   "delta": "Missing deliverable",
+   "suggested_action": "Obtain and upload Stage Road Safety Audit (RSA) Report prior to PATSC / appraisal clearance.",
+   "review_status": "PENDING_OFFICER_REVIEW",
+   "officer_note": ""
+  }
+ ],
+ "_demo": {
+  "source": "docs/NHAI_DPR_Consistency_project-one.xlsx",
+  "note": "Offline replay of the verified project-one run (NH-753B). Officer decisions are kept in this browser only."
+ },
+ "_meta": {
+  "nh_number": "NH-753B",
+  "section": "Netrang – Dediapada – Sagbara – GJ/MH Border",
+  "state": "Gujarat",
+  "length_km": 56.23,
+  "lanes": "2-lane to 4-lane",
+  "mode": "HAM",
+  "stage": "Draft DPR",
+  "revision": "R1",
+  "consultant": ""
+ }
+}

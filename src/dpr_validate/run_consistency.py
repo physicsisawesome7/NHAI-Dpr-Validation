@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -12,6 +13,7 @@ from .checks import (
     check_suite_5_speed_deviations,
     check_suite_6_cost_and_errors,
 )
+from .claims import check_suite_9_parameters
 from .completeness import check_suite_8_completeness
 from .llm_scope import check_semantic_scope_with_ai
 from .models import ConsistencyObservation, ConsistencyReport
@@ -64,7 +66,16 @@ def run_consistency(
     observations: list[ConsistencyObservation] = []
     observations.extend(check_suite_1_scope_and_codes(norm))
     if use_ai:
-        observations.extend(check_semantic_scope_with_ai(project_id, norm.docs))
+        # keep an AI scope finding only if no deterministic Suite 1 rule already raised the same identifier/manual
+        det = " ".join(f"{o.title} {o.evidence_a.raw_value if o.evidence_a else ''}" for o in observations
+                       if o.obs_id.startswith("S1-DET")).lower()
+        for a in check_semantic_scope_with_ai(project_id, norm.docs):
+            text = f"{a.title} {a.description} {a.evidence_a.raw_value if a.evidence_a else ''}".lower()
+            ids = set(re.findall(r"\bnh[- ]?\d+[a-z]?\b", text)) - {"nh-753b", "nh 753b", "nh753b"}
+            manual = bool(re.search(r"manual|laning|sp:7|sp:84", text)) and "laning manual" in det
+            if (ids and all(i.replace(" ", "-") in det for i in ids)) or (not ids and manual):
+                continue
+            observations.append(a)
     observations.extend(check_suite_2_chainage_and_math(norm))
     observations.extend(check_suite_3_tcs_reconciliation(norm))
     observations.extend(check_suite_4_structures(norm))
@@ -73,6 +84,8 @@ def run_consistency(
     observations.extend(check_suite_7_standards(project_id, norm, use_ai=use_ai))
     completeness_matrix, comp_obs = check_suite_8_completeness(norm)
     observations.extend(comp_obs)
+    if use_ai:
+        observations.extend(check_suite_9_parameters(project_id, norm))
 
     sev_counts = dict(Counter(o.severity for o in observations))
     suite_counts = dict(Counter(o.suite for o in observations))

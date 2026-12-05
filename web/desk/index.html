@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPR Appraisal Desk · CivilSmriti</title>
+<link rel="icon" type="image/svg+xml" href="/static/civilsmriti-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<link rel="stylesheet" href="/static/desk/desk.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="Appraisal Desk home">
+    <img src="/static/civilsmriti-logo.svg" width="28" height="28" alt="">
+    <span class="brand-txt"><b>DPR Appraisal Desk</b><small>CivilSmriti · NHAI Hackathon 8.0</small></span>
+  </a>
+  <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+  <span class="grow"></span>
+  <span class="mode-pill" id="modePill" hidden></span>
+  <label class="role">
+    <span>Acting as</span>
+    <select id="roleSel" aria-label="Reviewer role">
+      <option value="Reviewing Officer">Reviewing Officer (RO/PIU)</option>
+      <option value="Domain Expert">Domain Expert (Bridges/Pavement)</option>
+      <option value="PATSC Member">PATSC Member</option>
+    </select>
+  </label>
+  <a class="btn ghost sm" href="/classic" title="Previous interface: Ask Dual-KB, Library">Classic view</a>
+</header>
+<nav class="stepper" id="stepper" aria-label="Appraisal workflow" hidden></nav>
+<main id="main" tabindex="-1"></main>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="/static/desk/desk.js?v=1"></script>
+</body>
+</html>

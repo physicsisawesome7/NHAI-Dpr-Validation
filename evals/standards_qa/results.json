@@ -1,0 +1,786 @@
+{
+  "summary": {
+    "questions": 25,
+    "answerable": 23,
+    "unanswerable": 2,
+    "k": 8,
+    "retrieval_hit@1": 0.826,
+    "retrieval_hit@3": 1.0,
+    "retrieval_hit@8": 1.0,
+    "grounded_correct": 1.0,
+    "grounded_wrong": 0.0,
+    "cited_expected_code": 1.0,
+    "grounded_withheld": 0.0,
+    "closed_book_correct": 0.652,
+    "abstained_on_unanswerable": 1.0,
+    "model": "gemini-3.5-flash",
+    "kb_mode": "local"
+  },
+  "rows": [
+    {
+      "id": "Q01",
+      "q": "For a 4-lane national highway in plain or rolling terrain, what ruling design speed does the 4-laning manual prescribe?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:84-2019 p.19",
+        "IRC:SP:84-2019 p.19",
+        "IRC:SP:84-2019 p.170"
+      ],
+      "retrieval_ms": 926,
+      "grounded": {
+        "verified": true,
+        "value": "100 km/h",
+        "quote": "Plain and Rolling\nUp to 25 percent\n100",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:84-2019",
+          "pdf_page": 19,
+          "clause": "Table 2.1",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-84-2019.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "100 km/h",
+      "closed_book_correct": true
+    },
+    {
+      "id": "Q02",
+      "q": "What minimum right of way is required for a 4-lane highway under IRC:SP:84?",
+      "answerable": true,
+      "hit@1": false,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:84-2019 p.170",
+        "IRC:SP:84-2019 p.19",
+        "IRC:SP:84-2019 p.19"
+      ],
+      "retrieval_ms": 390,
+      "grounded": {
+        "verified": true,
+        "value": "60 m",
+        "quote": "A minimum Right of Way (ROW) of 60 m should be available for development of a 4-lane highway.",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:84-2019",
+          "pdf_page": 19,
+          "clause": "2.3",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-84-2019.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "60 m",
+      "closed_book_correct": true
+    },
+    {
+      "id": "Q03",
+      "q": "What is the standard lane width of the project highway in the 4-laning manual?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:84-2019 p.19",
+        "IRC:SP:84-2019 p.18",
+        "IRC:SP:84-2019 p.18"
+      ],
+      "retrieval_ms": 321,
+      "grounded": {
+        "verified": true,
+        "value": "3.5 m",
+        "quote": "The standard lane width of project highway shall be 3.5 m.",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:84-2019",
+          "pdf_page": 19,
+          "clause": "2.3",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-84-2019.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "3.5 m",
+      "closed_book_correct": true
+    },
+    {
+      "id": "Q04",
+      "q": "In IRC:SP:84, what is the minimum design period for a new flexible pavement, and the minimum design traffic it must be designed for?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:84-2019 p.56",
+        "IRC:SP:84-2019 p.55",
+        "IRC:SP:84-2019 p.58"
+      ],
+      "retrieval_ms": 395,
+      "grounded": {
+        "verified": true,
+        "value": "15 years and 20 msa",
+        "quote": "Flexible pavement shall be designed for a minimum design period of 15 years, subject to the condition that design traffic shall not be less than 20 msa.",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:84-2019",
+          "pdf_page": 56,
+          "clause": "5.4",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-84-2019.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "15 years and 20 msa",
+      "closed_book_correct": true
+    },
+    {
+      "id": "Q05",
+      "q": "For how many years must a new rigid pavement be designed on a 4-lane highway?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:84-2019 p.56",
+        "IRC:SP:84-2019 p.56",
+        "IRC:SP:84-2019 p.132"
+      ],
+      "retrieval_ms": 307,
+      "grounded": {
+        "verified": true,
+        "value": "30 years",
+        "quote": "Rigid pavement shall be designed for a minimum design period of 30 years.",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:84-2019",
+          "pdf_page": 56,
+          "clause": "5.4.2",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-84-2019.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "30 years",
+      "closed_book_correct": true
+    },
+    {
+      "id": "Q06",
+      "q": "Is stage construction of new flexible pavement permitted under the 4-laning manual?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:84-2019 p.55",
+        "IRC:SP:84-2019 p.56",
+        "IRC:SP:84-2019 p.55"
+      ],
+      "retrieval_ms": 316,
+      "grounded": {
+        "verified": true,
+        "value": "not be permitted",
+        "quote": "Stage construction shall not be permitted.",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:84-2019",
+          "pdf_page": 56,
+          "clause": "5.4",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-84-2019.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "No",
+      "closed_book_correct": true
+    },
+    {
+      "id": "Q07",
+      "q": "What minimum vertical and horizontal clearance is required for a Vehicular Underpass (VUP) on a 4-lane project highway?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:84-2019 p.23",
+        "IRC:SP:84-2019 p.24",
+        "IRC:SP:84-2019 p.17"
+      ],
+      "retrieval_ms": 448,
+      "grounded": {
+        "verified": true,
+        "value": "5.5 m and 20 m",
+        "quote": "i) Vehicular Underpass (VUP) 5.5 m 20 m",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:84-2019",
+          "pdf_page": 23,
+          "clause": "2.10.2",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-84-2019.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "Vertical: 5.5 m, Horizontal: 20 m",
+      "closed_book_correct": true
+    },
+    {
+      "id": "Q08",
+      "q": "What vertical clearance does IRC:SP:84 require for a Light Vehicular Underpass (LVUP)?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:84-2019 p.23",
+        "IRC:SP:84-2019 p.47",
+        "IRC:SP:84-2019 p.46"
+      ],
+      "retrieval_ms": 459,
+      "grounded": {
+        "verified": true,
+        "value": "4 m",
+        "quote": "ii) Light Vehicular Underpass (LVUP)\n4 m\n12 m",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:84-2019",
+          "pdf_page": 23,
+          "clause": "2.10.2",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-84-2019.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "4.0 m",
+      "closed_book_correct": true
+    },
+    {
+      "id": "Q09",
+      "q": "What width of paved shoulder must a 4-lane highway tunnel have on its left side?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:84-2019 p.216",
+        "IRC:SP:84-2019 p.20",
+        "IRC:SP:84-2019 p.66"
+      ],
+      "retrieval_ms": 424,
+      "grounded": {
+        "verified": true,
+        "value": "3.0 m",
+        "quote": "Tunnels shall have paved shoulder of 3.0 m on left side",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:84-2019",
+          "pdf_page": 216,
+          "clause": "14.2.6",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-84-2019.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "0.50 m",
+      "closed_book_correct": false
+    },
+    {
+      "id": "Q10",
+      "q": "What is the minimum width of a wide depressed median recommended in IRC:SP:84?",
+      "answerable": true,
+      "hit@1": false,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:84-2019 p.19",
+        "IRC:SP:84-2019 p.20",
+        "IRC:SP:84-2019 p.113"
+      ],
+      "retrieval_ms": 430,
+      "grounded": {
+        "verified": true,
+        "value": "7 m",
+        "quote": "For all multilane highways where adequate land is available, it is preferable to provide wide depressed medians having width of 7 m or more",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:84-2019",
+          "pdf_page": 113,
+          "clause": "9.7.5.2",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-84-2019.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "7.0 m",
+      "closed_book_correct": true
+    },
+    {
+      "id": "Q11",
+      "q": "What stopping sight distance corresponds to a design speed of 100 km/h in IRC:SP:84?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:84-2019 p.22",
+        "IRC:SP:84-2019 p.170",
+        "IRC:SP:90-2023 p.44"
+      ],
+      "retrieval_ms": 450,
+      "grounded": {
+        "verified": true,
+        "value": "180 m",
+        "quote": "In plain terrain a stopping sight distance of 180 m corresponding to the design speed of 100 km per hour may be ensured on all curved sections of the Project Highway along the innermost lane.",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:84-2019",
+          "pdf_page": 170,
+          "clause": "11.2.2",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-84-2019.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "180 m",
+      "closed_book_correct": true
+    },
+    {
+      "id": "Q12",
+      "q": "When additional land is needed for two-laning an existing NH, what ROW should the Authority acquire as per IRC:SP:73?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:73-2018 p.23",
+        "IRC:SP:73-2018 p.39",
+        "IRC:SP:73-2018 p.24"
+      ],
+      "retrieval_ms": 439,
+      "grounded": {
+        "verified": true,
+        "value": "30 m",
+        "quote": "However, additional land, if required for accommodating the two laning cross sections, improvement of geometrics, realignment, junctions, bypasses etc., ROW of 30 m shall be acquired by the Authority.",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:73-2018",
+          "pdf_page": 24,
+          "clause": "2.3",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-73-2018.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "24 m",
+      "closed_book_correct": true
+    },
+    {
+      "id": "Q13",
+      "q": "What right of way does the 2-laning manual IRC:SP:73 specify for bypasses?",
+      "answerable": true,
+      "hit@1": false,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:73-2018 p.83",
+        "IRC:SP:73-2018 p.24",
+        "IRC:SP:73-2018 p.169"
+      ],
+      "retrieval_ms": 393,
+      "grounded": {
+        "verified": true,
+        "value": "45-60 m",
+        "quote": "For bypasses, Right of Way shall be 45-60 m depending upon the provision of the carriageway.",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:73-2018",
+          "pdf_page": 24,
+          "clause": "2.3",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-73-2018.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "60 m",
+      "closed_book_correct": false
+    },
+    {
+      "id": "Q14",
+      "q": "For a 2-lane highway in mountainous and steep terrain, what are the ruling and minimum design speeds under IRC:SP:73?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:73-2018 p.24",
+        "IRC:SP:73-2018 p.40",
+        "IRC:SP:73-2018 p.169"
+      ],
+      "retrieval_ms": 378,
+      "grounded": {
+        "verified": true,
+        "value": "60 km/h and 40 km/h",
+        "quote": "Mountainous and Steep\nMore than 25 per cent\n60\n40",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:73-2018",
+          "pdf_page": 24,
+          "clause": "Table 2.1",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-73-2018.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "50/40 km/h and 40/30 km/h",
+      "closed_book_correct": false
+    },
+    {
+      "id": "Q15",
+      "q": "On a 2-lane highway in open country with isolated built-up area (plain/rolling), what paved shoulder width is required on either side?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:73-2018 p.25",
+        "IRC:SP:73-2018 p.25",
+        "IRC:SP:73-2018 p.70"
+      ],
+      "retrieval_ms": 394,
+      "grounded": {
+        "verified": true,
+        "value": "2.5 m",
+        "quote": "Open country with isolated built up area\n2.5",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:73-2018",
+          "pdf_page": 25,
+          "clause": "Table 2.2",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-73-2018.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "1.5 m",
+      "closed_book_correct": false
+    },
+    {
+      "id": "Q16",
+      "q": "What minimum vertical clearance must be provided at all points of the carriageway of a 2-lane project highway?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:73-2018 p.29",
+        "IRC:SP:73-2018 p.28",
+        "IRC:SP:73-2018 p.78"
+      ],
+      "retrieval_ms": 391,
+      "grounded": {
+        "verified": true,
+        "value": "5.5 m",
+        "quote": "A minimum of 5.5 m vertical clearance shall be provided at all points of the carriageway of the Project Highway.",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:73-2018",
+          "pdf_page": 29,
+          "clause": "2.11.2",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-73-2018.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "5.5 m",
+      "closed_book_correct": true
+    },
+    {
+      "id": "Q17",
+      "q": "Per IRC:SP:19, what is the desirable traffic projection period for lower category roads?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:19-2020 p.22",
+        "IRC:SP:19-2020 p.140",
+        "IRC:SP:19-2020 p.96"
+      ],
+      "retrieval_ms": 377,
+      "grounded": {
+        "verified": true,
+        "value": "10 years",
+        "quote": "In the case of lower category roads, the desirable period of projection is 10 years, but in no case should be less than 5 years.",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:19-2020",
+          "pdf_page": 22,
+          "clause": "6.12.2",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-19-2020.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "10 years",
+      "closed_book_correct": true
+    },
+    {
+      "id": "Q18",
+      "q": "Per IRC:SP:19, what forecast periods are adopted for major trunk routes?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:19-2020 p.22",
+        "IRC:SP:19-2020 p.118",
+        "IRC:SP:19-2020 p.14"
+      ],
+      "retrieval_ms": 360,
+      "grounded": {
+        "verified": true,
+        "value": "15/20/30 years",
+        "quote": "For major trunk routes, the desirable and minimum forecast periods are 15/20/30 years, (excluding the period of construction) though occasionally an even shorter period of 10 years is adopted depending on the policies of stage construction.",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:19-2020",
+          "pdf_page": 22,
+          "clause": "6.12.2",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-19-2020.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "15 to 20 years",
+      "closed_book_correct": false
+    },
+    {
+      "id": "Q19",
+      "q": "What design period does IRC:37 recommend for the structural design of flexible pavements on National Highways?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:37-2018 p.24",
+        "IRC:37-2018 p.11",
+        "IRC:37-2018 p.89"
+      ],
+      "retrieval_ms": 419,
+      "grounded": {
+        "verified": true,
+        "value": "20 years",
+        "quote": "It is recommended that a design period of 20 years may be adopted for the structural design of pavements for National Highways, State Highways and Urban Roads.",
+        "reason": "",
+        "citation": {
+          "document": "IRC:37-2018",
+          "pdf_page": 24,
+          "clause": "4.3.1",
+          "source_path": "07_irc_and_bis/IRC/IRC-37-2018.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "20 years",
+      "closed_book_correct": true
+    },
+    {
+      "id": "Q20",
+      "q": "For very high density corridors above 300 msa that are not designed as long-life pavements, what minimum design period applies under IRC:37?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:37-2018 p.24",
+        "IRC:37-2018 p.89",
+        "IRC:37-2018 p.88"
+      ],
+      "retrieval_ms": 415,
+      "grounded": {
+        "verified": true,
+        "value": "30 years",
+        "quote": "Otherwise, for such corridors, the pavement shall be designed for a minimum period of 30 years.",
+        "reason": "",
+        "citation": {
+          "document": "IRC:37-2018",
+          "pdf_page": 24,
+          "clause": "4.3.1",
+          "source_path": "07_irc_and_bis/IRC/IRC-37-2018.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "20 years",
+      "closed_book_correct": false
+    },
+    {
+      "id": "Q21",
+      "q": "What minimum right of way should be available for developing a 6-lane highway?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:87-2019 p.19",
+        "IRC:SP:87-2019 p.14",
+        "IRC:SP:87-2019 p.14"
+      ],
+      "retrieval_ms": 322,
+      "grounded": {
+        "verified": true,
+        "value": "60 m",
+        "quote": "A minimum Right of Way (ROW) of 60 m should be available for development of a 6-lane highway.",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:87-2019",
+          "pdf_page": 19,
+          "clause": "2.3",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-87-2019.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "60 m",
+      "closed_book_correct": true
+    },
+    {
+      "id": "Q22",
+      "q": "In IRC:SP:13 culvert design, what minimum free board of approaches should be kept?",
+      "answerable": true,
+      "hit@1": false,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:13-2022 p.12",
+        "IRC:SP:13-2022 p.51",
+        "IRC:SP:13-2022 p.94"
+      ],
+      "retrieval_ms": 420,
+      "grounded": {
+        "verified": true,
+        "value": "1750 mm",
+        "quote": "Further to keep the free board of approaches not less than 1750 mm, the vertical clearance in slab/box cell bridges may be increased suitably.",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:13-2022",
+          "pdf_page": 51,
+          "clause": "12.3",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-13-2022.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "0.6 m",
+      "closed_book_correct": false
+    },
+    {
+      "id": "Q23",
+      "q": "According to the road safety audit manual, at which stage does the Stage 2 audit take place?",
+      "answerable": true,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@8": true,
+      "top": [
+        "IRC:SP:88-2019 p.19",
+        "IRC:SP:88-2019 p.28",
+        "IRC:SP:88-2019 p.20"
+      ],
+      "retrieval_ms": 365,
+      "grounded": {
+        "verified": true,
+        "value": "Detailed Design Stage",
+        "quote": "Stage 2 \nDetailed Design Stage",
+        "reason": "",
+        "citation": {
+          "document": "IRC:SP:88-2019",
+          "pdf_page": 19,
+          "clause": "2.8.2",
+          "source_path": "07_irc_and_bis/IRC/IRC-SP-88-2019.pdf"
+        }
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": true,
+      "closed_book_value": "Preliminary Design Stage",
+      "closed_book_correct": false
+    },
+    {
+      "id": "Q24",
+      "q": "What toll rate per km for cars does IRC:SP:84 prescribe?",
+      "answerable": false,
+      "hit@1": null,
+      "hit@3": null,
+      "hit@8": null,
+      "top": [
+        "IRC:SP:84-2019 p.127",
+        "IRC:SP:84-2019 p.140",
+        "IRC:SP:84-2019 p.132"
+      ],
+      "retrieval_ms": 388,
+      "grounded": {
+        "verified": false,
+        "value": "",
+        "quote": "",
+        "reason": "model reports the passages do not answer the question",
+        "citation": null
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": null,
+      "closed_book_value": "Rs. 0.65 per km",
+      "closed_book_correct": null
+    },
+    {
+      "id": "Q25",
+      "q": "What is the minimum number of electric-vehicle charging points per km that IRC:SP:73 mandates?",
+      "answerable": false,
+      "hit@1": null,
+      "hit@3": null,
+      "hit@8": null,
+      "top": [
+        "IRC:SP:73-2018 p.121",
+        "IRC:SP:73-2018 p.188",
+        "IRC:SP:73-2018 p.122"
+      ],
+      "retrieval_ms": 344,
+      "grounded": {
+        "verified": false,
+        "value": "",
+        "quote": "",
+        "reason": "model reports the passages do not answer the question",
+        "citation": null
+      },
+      "grounded_correct": true,
+      "grounded_wrong": false,
+      "cited_expected_code": null,
+      "closed_book_value": "1 station per 25 km",
+      "closed_book_correct": null
+    }
+  ]
+}

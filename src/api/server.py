@@ -699,6 +699,117 @@ def bridge_book_detail(book_slug: str, domain: str = "highways", project: str | 
     return {"book": match, "entities": [], "related_books": [], "samples": samples}
 
 
+def _chunk_text_blocks(lines: list[str], limit: int = 760) -> list[str]:
+    """Pack text lines into blocks strictly under bridge_chat's 850-char prompt slice."""
+    blocks: list[str] = []
+    cur: list[str] = []
+    cur_len = 0
+    for line in lines:
+        add_len = len(line) + (1 if cur else 0)
+        if cur and cur_len + add_len > limit:
+            blocks.append("\n".join(cur))
+            cur = [line]
+            cur_len = len(line)
+        else:
+            cur.append(line)
+            cur_len += add_len
+    if cur:
+        blocks.append("\n".join(cur))
+    return blocks
+
+
+def _audit_chat_passages(proj: str, query: str) -> list[dict[str, Any]]:
+    """Build concise, grounded audit-report passages (completeness + findings) for bridge_chat."""
+    proj_dir = PROJECTS_DIR / proj
+    rep_path = proj_dir / "consistency_report.json"
+    if not rep_path.exists():
+        return []
+    try:
+        rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+
+    meta: dict[str, Any] = {}
+    meta_path = proj_dir / "desk_meta.json"
+    if meta_path.exists():
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        except Exception:
+            meta = {}
+
+    def _pkg(title: str, key: str, pid: str, txt: str) -> dict[str, Any]:
+        return {
+            "book_slug": f"audit_{pid}",
+            "book_title": title,
+            "page_number": "Audit",
+            "item_type": "audit_report",
+            "item_key": key,
+            "dense_score": 1.0,
+            "collection_name": f"{proj}/consistency_report.json",
+            "point_id": pid,
+            "text": txt,
+        }
+
+    out: list[dict[str, Any]] = []
+    comp = rep.get("completeness_matrix") or []
+    if comp:
+        present = [c for c in comp if c.get("status") == "PRESENT"]
+        partial = [c for c in comp if c.get("status") == "PARTIAL"]
+        missing = [c for c in comp if c.get("status") == "MISSING"]
+        lines = [
+            f"Suite 8 Completeness Gate ({proj}): {len(present)}/{len(comp)} PRESENT, {len(partial)} PARTIAL, {len(missing)} MISSING.",
+            *(["MISSING deliverables:"] + [
+                f"- {c.get('deliverable', '')} ({c.get('standard_ref', '')})" for c in missing
+            ] if missing else ["MISSING deliverables: None (all submitted)."]),
+            *(["PARTIAL deliverables:"] + [
+                f"- {c.get('deliverable', '')}: {c.get('note') or c.get('standard_ref', '')}" for c in partial
+            ] if partial else []),
+            *(["PRESENT deliverables: " + ", ".join(c.get("deliverable", "") for c in present)] if present else []),
+        ]
+        blocks = _chunk_text_blocks(lines)
+        for idx, blk in enumerate(blocks, start=1):
+            suffix = f" ({idx}/{len(blocks)})" if len(blocks) > 1 else ""
+            out.append(_pkg(f"[Audit Report] Suite 8 Completeness Gate{suffix}", "completeness_matrix", f"comp_{idx}", blk))
+
+    obs = rep.get("observations") or []
+    sev_rank = {"Critical": 0, "Major": 1, "Minor": 2, "Advisory": 3}
+    sev_counts = {"Critical": 0, "Major": 0, "Minor": 0, "Advisory": 0}
+    rev_counts = {"PENDING_OFFICER_REVIEW": 0, "CONFIRMED_BY_OFFICER": 0, "DISMISSED_BY_OFFICER": 0, "REFERRED_TO_EXPERT": 0}
+    for o in obs:
+        sv = o.get("officer_severity") or o.get("severity") or "Major"
+        sev_counts[sv] = sev_counts.get(sv, 0) + 1
+        rv = o.get("review_status") or "PENDING_OFFICER_REVIEW"
+        rev_counts[rv] = rev_counts.get(rv, 0) + 1
+
+    q_terms = {t for t in re.findall(r"[a-z0-9]{3,}", query.lower())}
+    scored_obs: list[tuple[int, int, dict[str, Any]]] = []
+    for o in obs:
+        sv = o.get("officer_severity") or o.get("severity") or "Major"
+        hay = f"{o.get('obs_id', '')} {sv} {o.get('suite', '')} {o.get('title', '')} {o.get('description', '')} {o.get('delta', '')}".lower()
+        hits = sum(1 for t in q_terms if t in hay)
+        scored_obs.append((-hits, sev_rank.get(sv, 9), o))
+    scored_obs.sort(key=lambda x: (x[0], x[1]))
+
+    proj_lbl = meta.get("nh_number") or proj
+    obs_lines = [
+        f"DPR Audit Summary ({proj_lbl}): {len(rep.get('documents_checked') or [])} docs checked, {len(obs)} observations — "
+        f"Critical={sev_counts['Critical']}, Major={sev_counts['Major']}, Minor={sev_counts['Minor']}, Advisory={sev_counts['Advisory']}. "
+        f"Review: Confirmed={rev_counts['CONFIRMED_BY_OFFICER']}, Pending={rev_counts['PENDING_OFFICER_REVIEW']}, "
+        f"Dismissed={rev_counts['DISMISSED_BY_OFFICER']}, Referred={rev_counts['REFERRED_TO_EXPERT']}.",
+    ]
+    for _, _, o in scored_obs[:16]:
+        sv = o.get("officer_severity") or o.get("severity") or ""
+        rv = o.get("review_status") or "PENDING_OFFICER_REVIEW"
+        delta = f" [Δ {o['delta']}]" if o.get("delta") else ""
+        obs_lines.append(f"- [{o.get('obs_id', '')}] {sv} ({rv}) | {o.get('suite', '')}: {o.get('title', '')}{delta}")
+
+    obs_blocks = _chunk_text_blocks(obs_lines)[:2]
+    for idx, blk in enumerate(obs_blocks, start=1):
+        suffix = f" ({idx}/{len(obs_blocks)})" if len(obs_blocks) > 1 else ""
+        out.append(_pkg(f"[Audit Report] Findings Summary{suffix}", "observations", f"obs_{idx}", blk))
+    return out
+
+
 @app.post("/api/bridge/chat")
 async def bridge_chat(
     query: str = Form(""),
@@ -768,10 +879,22 @@ async def bridge_chat(
                 }
             )
 
+    if not only_standards and not doc_name:
+        for ap in _audit_chat_passages(proj, effective_q):
+            ap["n"] = len(passages) + 1
+            passages.append(ap)
+
     def _extractive_fallback() -> str:
+        audit_hits = [p for p in passages if p.get("item_type") == "audit_report"]
+        other_hits = [p for p in passages if p.get("item_type") != "audit_report"]
+        wants_comp = bool(re.search(r"\b(missing|deliverable|complete)\b", effective_q.lower()))
+        wants_audit = wants_comp or bool(re.search(r"\b(discrepanc|finding|observation|critical|major|audit|summary)\b", effective_q.lower()))
+        if not wants_comp:
+            audit_hits.sort(key=lambda p: 0 if str(p.get("point_id", "")).startswith("obs_") else 1)
+        shown = (audit_hits[:3] + other_hits[:2]) if (wants_audit and audit_hits) else (other_hits[:4] + audit_hits[:2])
         lines = [f"Top grounded matches from `{proj}` & Standards KB:\n"]
-        for p in passages[:5]:
-            snippet = re.sub(r"\s+", " ", p.get("text", "")).strip()[:280]
+        for p in shown:
+            snippet = re.sub(r"\s+", " ", p.get("text", "")).strip()[:360]
             lines.append(f"- [{p['n']}] **{p['book_title']}** (p.{p['page_number']}): {snippet}")
         return "\n".join(lines)
 
@@ -784,8 +907,8 @@ async def bridge_chat(
             for p in passages
         ) or "No text passages matched; rely strictly on the attached engineering image."
         prompt_txt = (
-            "Answer strictly using ONLY the numbered Project DPR / Standards KB passages (and attached image if provided). "
-            "Cite sources inline like [1], [2]. Distinguish project DPR data from IRC/MoRTH standards. Do not invent facts.\n\n"
+            "Answer strictly using ONLY the numbered Project DPR / Standards KB / Audit Report passages (and attached image if provided). "
+            "Cite sources inline like [1], [2]. Distinguish project DPR data, Audit Report findings/completeness, and IRC/MoRTH standards. Do not invent facts.\n\n"
             f"Question: {q or 'Extract key dimensions, chainages, or standards deviations shown in this image.'}\n\nPassages:\n{ctx}"
         )
         msg_content: Any = prompt_txt

@@ -468,6 +468,11 @@ def _consistency_to_validation_report(project_id: str) -> dict[str, Any]:
 
 @app.get("/")
 def root_index() -> FileResponse:
+    return FileResponse(WEB_DIR / "desk" / "index.html")
+
+
+@app.get("/classic")
+def classic_index() -> FileResponse:
     return FileResponse(WEB_DIR / "index.html")
 
 
@@ -1135,7 +1140,13 @@ def _execute_validation_pipeline(
             job["warnings"] = warnings
             job["stage"] = "Running Suites 1–8 cross-document & IRC/MoRTH audit..."
 
+        from src.api import desk as _desk
+
+        prev_report = _desk.archive_report(proj)
         run_consistency(proj, base_dir=PROJECTS_DIR, use_ai=bool(os.environ.get("OPENCODE_API_KEY")))
+        carried = _desk.carry_forward_reviews(proj, prev_report)
+        if job is not None and carried:
+            job["carried_forward"] = carried
         rep = _consistency_to_validation_report(proj)
         if document_title.strip():
             rep["document_title"] = document_title.strip()
@@ -1451,3 +1462,8 @@ def audit() -> dict[str, Any]:
 @app.get("/api/documents")
 def documents() -> list[Any]:
     return []
+
+
+from src.api.desk import router as _desk_router  # noqa: E402  (needs the names above)
+
+app.include_router(_desk_router)

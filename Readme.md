@@ -27,6 +27,24 @@ An evidence-first, hybrid deterministic + Dual-KB AI platform built for the **Na
 
 ---
 
+## Appraisal Desk — officer workflow (`/`)
+
+The default page is a five-stage appraisal workflow built around how an NHAI officer actually processes a DPR. The previous interface (Ask Dual-KB, Library) remains at `/classic`.
+
+| Stage | What the officer does | What the desk adds |
+| :--- | :--- | :--- |
+| **1 · Particulars** | Registers NH number, section, length, laning, mode (HAM/EPC/BOT), DPR stage and revision | Scopes Suite 1 (foreign NH IDs, laning manual) and labels the memo |
+| **2 · Submission** | Drops the DPR bundle | Live **completeness gate**: each file is matched to one of 17 mandatory deliverables before any appraisal starts |
+| **3 · Automated audit** | Watches extraction and the 8 suites run | Per-file pipeline progress, stop-after-current-file, suite cards with results |
+| **4 · Officer review** | Confirms, dismisses, re-classifies severity or **refers to a domain expert**; bulk actions and keyboard triage (`J/K`, `C/D/R/U`, `X`, `/`) | **Evidence chain** card (document → page/sheet/row → value → requirement → delta → action), plus four lenses: **Corridor lens** (straight-line diagram of findings by chainage with 1-km hotspots), **Structure matrix** (every bridge/VUP/FOB across Sch-B, Cost Estimate and PATSC PPT with mismatched cells highlighted), **Document × suite heatmap**, **Completeness** |
+| **5 · Decision & memo** | Records the outcome (return / conditional / recommend) | Machine-listed approval blockers, **observation–compliance memo** (print to PDF) with blank consultant-compliance and NHAI-remarks columns, CSV/JSON/XLSX registers, **revision comparison** (resolved · persisting · new) and the decision audit trail |
+
+Every machine finding stays flagged until an officer decides it; decisions are logged with role and time in `data/projects/<id>/review_log.jsonl`. When the audit is re-run on a resubmission the previous report is archived to `revisions/` and decisions on unchanged findings carry forward. API: `src/api/desk.py` (`/api/desk/*`).
+
+**Offline demo.** Without the engine or data, the desk replays the verified NH-753B run from `web/desk/demo/project-one.json` (rebuilt from the exported register by `python -m scripts.build_demo_fixture`); demo decisions are kept in the browser only.
+
+---
+
 ## Quick Start
 
 ### 1. Start Qdrant & Restore Submission Snapshots

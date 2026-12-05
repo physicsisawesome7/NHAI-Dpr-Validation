@@ -288,6 +288,8 @@
     job: (id) => api(`/api/validation/jobs/${encodeURIComponent(id)}`),
     cancel: (id) => api(`/api/validation/jobs/${encodeURIComponent(id)}/cancel`, { method: 'POST' }),
     revision: (pid, rev) => api(`/api/desk/projects/${encodeURIComponent(pid)}/revisions/${encodeURIComponent(rev)}`),
+    deleteProject: (pid) => api(`/api/projects/${encodeURIComponent(pid)}`, { method: 'DELETE' }),
+    deleteFile: (pid, filename) => api(`/api/projects/${encodeURIComponent(pid)}/files?filename=${encodeURIComponent(filename)}`, { method: 'DELETE' }),
     async lookup(pid, q) {
       const fd = new FormData();
       fd.append('query', q);
@@ -465,11 +467,33 @@
       <div class="card">
         <div class="card-h"><h2>Appraisals</h2><span class="grow"></span>${store.live ? '' : '<span class="muted" style="font-size:12px">Engine offline — showing the bundled sample run. Start the FastAPI server to appraise new DPRs.</span>'}</div>
         <table class="ptable">
-          <thead><tr><th>Project</th><th>Stage / revision</th><th>Observations by severity</th><th>Completeness</th><th>Officer review</th><th>Machine indication</th></tr></thead>
-          <tbody>${list.map(projRow).join('') || '<tr><td colspan="6" class="empty">No projects yet.</td></tr>'}</tbody>
+          <thead><tr><th>Project</th><th>Stage / revision</th><th>Observations by severity</th><th>Completeness</th><th>Officer review</th><th>Machine indication</th><th></th></tr></thead>
+          <tbody>${list.map(projRow).join('') || '<tr><td colspan="7" class="empty">No projects yet.</td></tr>'}</tbody>
         </table>
       </div>`;
-    $$('tr.click', main).forEach((tr) => tr.addEventListener('click', () => go(tr.dataset.pid, tr.dataset.stage)));
+    $$('tr.click', main).forEach((tr) => tr.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      go(tr.dataset.pid, tr.dataset.stage);
+    }));
+    $$('[data-del-proj]', main).forEach((b) => b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const pid = b.dataset.delProj;
+      const item = list.find((x) => x.project_id === pid);
+      confirmDeleteProject(pid, item?.meta?.nh_number || pid, b, render);
+    }));
+  }
+  async function confirmDeleteProject(pid, label, btn, onDone) {
+    if (!confirm(`Delete "${label}" (${pid}) along with all uploaded files, reports, and Qdrant index? This cannot be undone.`)) return;
+    btn.disabled = true;
+    try {
+      await store.deleteProject(pid);
+      if (S.pid === pid) { S.pid = null; S.proj = null; }
+      toast(`Deleted ${pid}`);
+      onDone();
+    } catch (err) {
+      toast('Delete failed: ' + err.message);
+      btn.disabled = false;
+    }
   }
   function kpi(v, l, color) {
     return `<div class="card kpi"><div class="v" style="${color ? 'color:' + color : ''}">${esc(v)}</div><div class="l">${esc(l)}</div></div>`;
@@ -492,7 +516,8 @@
     return `<tr class="click" data-pid="${esc(p.project_id)}" data-stage="${stage}" tabindex="0">
       <td><b>${esc(m.nh_number || p.project_id)}</b>${p.demo ? ' <span class="tag">sample</span>' : ''}<div class="muted" style="font-size:12px">${esc(m.section || '')}${m.length_km ? ` · ${esc(m.length_km)} km` : ''}</div></td>
       <td>${esc(m.stage || '—')}${m.revision ? ` <span class="tag">${esc(m.revision)}</span>` : ''}<div class="muted" style="font-size:12px">${esc(m.mode || '')}${m.lanes ? ' · ' + esc(m.lanes) : ''}</div></td>
-      <td>${bar}</td><td>${comp}</td><td>${rv}</td><td>${ind}</td></tr>`;
+      <td>${bar}</td><td>${comp}</td><td>${rv}</td><td>${ind}</td>
+      <td class="row" style="justify-content:flex-end">${store.live && !p.demo ? `<button type="button" class="btn sm ghost danger" data-del-proj="${esc(p.project_id)}" title="Delete project and vector index">Delete</button>` : ''}</td></tr>`;
   }
 
   // ------------------------------------------------------------------ 1. PARTICULARS
@@ -520,9 +545,15 @@
           <label class="f">Regional Office<input type="text" name="ro" value="${val('ro')}"></label>
           <label class="f span3">Notes for reviewers<textarea name="notes" placeholder="Scope notes, sanctioned deviations, earlier PATSC directions…">${val('notes')}</textarea></label>
         </div>
-        <div class="row" style="margin-top:14px"><span class="grow"></span>
+        <div class="row" style="margin-top:14px">
+          ${!isNew && store.live && !p.demo ? '<button class="btn ghost danger" type="button" id="delProjBtn">Delete project</button>' : ''}
+          <span class="grow"></span>
           <button class="btn pri" type="submit">${isNew ? 'Create & continue to submission →' : 'Save particulars'}</button></div>
       </form>`;
+    const delProjBtn = $('#delProjBtn');
+    if (delProjBtn) delProjBtn.addEventListener('click', () => {
+      confirmDeleteProject(p.project_id, m.nh_number || p.project_id, delProjBtn, () => { location.hash = '#/'; });
+    });
     $('#pForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = Object.fromEntries(new FormData(e.target).entries());
@@ -572,17 +603,17 @@
     };
     main.innerHTML = `
       <div class="page-head"><div><div class="eyebrow">Stage 2</div><h1>Submission & completeness gate</h1>
-      <p>Drop the DPR bundle. Each file is matched to an NHAI deliverable as it is staged, so missing volumes (geotechnical, hydrology, road safety audit, GADs) are visible <i>before</i> any technical appraisal starts. Supported: PDF, XLSX, PPTX, KMZ/KML, CSV, images.</p></div></div>
+      <p>Drop the DPR bundle. Each file is matched to an NHAI deliverable as it is staged, so missing volumes (geotechnical, hydrology, road safety audit, GADs) are visible <i>before</i> any technical appraisal starts. Supported: PDF, XLSX/XLSM, DOCX, PPTX, KMZ/KML, CSV, images (convert legacy .xls to .xlsx).</p></div></div>
       ${p.demo ? '<div class="banner info">Sample project: the 15 NH-753B documents below were ingested by the engine. Uploading needs the live backend.</div>' : ''}
       <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start">
         <div class="grid">
           <div class="drop card" id="drop" tabindex="0" role="button" aria-label="Add DPR files">
             <b>Drop DPR files here</b><span class="muted">or <u>browse</u> — reports, schedules, BOQ, drawings, KMZ, PATSC PPT</span>
-            <input type="file" id="fileIn" multiple hidden accept=".pdf,.xlsx,.xls,.xlsm,.pptx,.kmz,.kml,.csv,.png,.jpg,.jpeg,.docx">
+            <input type="file" id="fileIn" multiple hidden accept=".pdf,.xlsx,.xlsm,.pptx,.kmz,.kml,.csv,.png,.jpg,.jpeg,.docx">
           </div>
           <div class="card"><div class="card-h"><h3>Staged for upload</h3></div><div class="card-b"><ul class="filelist" id="staged"></ul></div></div>
           <div class="card"><div class="card-h"><h3>Already in this project</h3><span class="grow"></span><span class="mono muted">${existing.length} file(s)</span></div>
-            <div class="card-b"><ul class="filelist">${(p.files || []).map((f) => `<li><span class="fn">${esc(f.filename)}</span><span class="tag">${esc(f.status)}</span><span class="mono muted">${f.chunks_count != null ? esc(f.chunks_count) + ' chunks' : ''}</span></li>`).join('') || '<li class="muted">None yet.</li>'}</ul></div></div>
+            <div class="card-b"><ul class="filelist">${(p.files || []).map((f) => `<li><span class="fn">${esc(f.filename)}</span><span class="row" style="gap:6px"><span class="tag">${esc(f.status)}</span>${f.chunks_count != null ? `<span class="mono muted">${esc(f.chunks_count)} chunks</span>` : ''}</span>${store.live && !p.demo ? `<button type="button" class="btn sm ghost danger" data-del-file="${esc(f.filename)}" aria-label="Delete ${esc(f.filename)}">Delete</button>` : ''}</li>`).join('') || '<li class="muted">None yet.</li>'}</ul></div></div>
           <div class="row"><span class="grow"></span><button class="btn pri" id="runBtn">Run audit →</button></div>
         </div>
         <div class="card"><div class="card-h"><h3>Completeness gate — 17 mandatory deliverables</h3><span class="grow"></span><span id="gateSum"></span></div>
@@ -591,10 +622,32 @@
       </div>`;
     const drop = $('#drop');
     const fin = $('#fileIn');
-    const add = (files) => { for (const f of files) if (!S.staged.some((x) => x.name === f.name)) S.staged.push(f); draw(); };
+    const add = (files) => {
+      const badXls = [];
+      for (const f of files) {
+        if (/\.xls$/i.test(f.name)) { badXls.push(f.name); continue; }
+        if (!S.staged.some((x) => x.name === f.name)) S.staged.push(f);
+      }
+      if (badXls.length) toast(`Legacy .xls is not supported — convert to .xlsx first (${badXls.join(', ')})`);
+      draw();
+    };
     drop.addEventListener('click', () => fin.click());
     drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fin.click(); } });
-    fin.addEventListener('change', () => add(fin.files));
+    fin.addEventListener('change', () => { add(fin.files); fin.value = ''; });
+    $$('[data-del-file]', main).forEach((b) => b.addEventListener('click', async () => {
+      const fname = b.dataset.delFile;
+      if (!confirm(`Delete "${fname}" from project ${p.project_id}? This removes the file, extracted data, and Qdrant index entries.`)) return;
+      b.disabled = true;
+      try {
+        await store.deleteFile(p.project_id, fname);
+        S.proj = null;
+        toast(`Deleted ${fname}`);
+        render();
+      } catch (err) {
+        toast('Delete failed: ' + err.message);
+        b.disabled = false;
+      }
+    }));
     ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
     ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
     drop.addEventListener('drop', (e) => add(e.dataTransfer.files));

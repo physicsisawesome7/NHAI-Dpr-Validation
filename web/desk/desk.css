@@ -113,6 +113,8 @@ main { padding: 20px 22px 60px; max-width: 1500px; margin: 0 auto; outline: none
 .btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
 .btn.dis { background: var(--card); color: var(--ink-2); }
 .btn.ref { background: var(--ref-bg); border-color: #CDB7F7; color: var(--ref); }
+.btn.danger { color: var(--crit); }
+.btn.danger:hover { border-color: var(--crit); background: var(--crit-bg); }
 input[type=text], input[type=number], input[type=search], select, textarea { border: 1px solid var(--rule); border-radius: 7px; padding: 7px 9px; background: #fff; min-height: 34px; }
 textarea { resize: vertical; min-height: 64px; width: 100%; }
 label.f { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-2); font-weight: 500; }

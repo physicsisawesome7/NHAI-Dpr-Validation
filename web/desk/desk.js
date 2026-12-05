@@ -376,7 +376,7 @@
     $('#modePill').hidden = false;
     $('#modePill').textContent = store.live ? 'LIVE · engine connected' : 'DEMO · offline replay';
     $('#chatFab').hidden = !store.live;
-    if (!store.live) $('#chatBox').hidden = true;
+    if (!store.live) { $('#chatBox').hidden = true; document.body.classList.remove('chat-docked'); }
     if (r.stage === 'home') { S.pid = null; S.proj = null; renderStepper(null); crumbs([]); return renderHome(main); }
     if (r.stage === 'new') { S.pid = null; S.proj = null; renderStepper(null, 'particulars'); crumbs([['New appraisal']]); return renderParticulars(main, null); }
     if (S.pid !== r.pid || !S.proj) {
@@ -1252,7 +1252,7 @@
   }
 
   // ------------------------------------------------------------------ floating Aagento Dual-KB chat
-  const C = { open: false, pid: '', book: '', manualProj: false, img: null, urls: [], busy: false };
+  const C = { open: false, max: false, pid: '', book: '', manualProj: false, img: null, urls: [], busy: false };
 
   function fmtAnswer(s) {
     return esc(s)
@@ -1314,10 +1314,25 @@
       projSel.innerHTML = '<option value="">Unavailable</option>';
     }
   }
+  function syncChatLayout() {
+    $('#chatBox').classList.toggle('max', C.max);
+    document.body.classList.toggle('chat-docked', C.open && C.max);
+    const mb = $('#chatMax');
+    if (mb) {
+      mb.setAttribute('aria-pressed', String(C.max));
+      mb.title = C.max ? 'Restore compact popup' : 'Dock to side (view alongside project)';
+    }
+    requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+  }
+  function setChatMax(max) {
+    C.max = !!max;
+    syncChatLayout();
+  }
   function setChatOpen(open) {
     C.open = open;
     $('#chatBox').hidden = !open;
     $('#chatFab').setAttribute('aria-expanded', String(open));
+    syncChatLayout();
     if (open) {
       renderChatWelcome();
       refreshChatScope();
@@ -1381,6 +1396,7 @@
   }
   $('#chatFab').addEventListener('click', () => setChatOpen(!C.open));
   $('#chatClose').addEventListener('click', () => setChatOpen(false));
+  $('#chatMax').addEventListener('click', () => setChatMax(!C.max));
   $('#chatClear').addEventListener('click', clearChat);
   $('#chatProj').addEventListener('change', (e) => {
     C.pid = e.target.value;

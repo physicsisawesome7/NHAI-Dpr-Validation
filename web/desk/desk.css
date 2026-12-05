@@ -164,6 +164,8 @@ label.f input, label.f select { width: 100%; }
 .ptable { width: 100%; border-collapse: collapse; }
 .ptable th { text-align: left; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 8px 12px; border-bottom: 1px solid var(--rule); }
 .ptable td { padding: 11px 12px; border-bottom: 1px solid var(--rule-2); vertical-align: middle; }
+.ptable td.act { text-align: right; white-space: nowrap; width: 1%; }
+.ptable tbody tr:last-child td { border-bottom: 0; }
 .ptable tr.click { cursor: pointer; }
 .ptable tr.click:hover td { background: #FAF9F5; }
 .minibar { display: flex; height: 8px; width: 140px; border-radius: 3px; overflow: hidden; background: var(--paper-2); }

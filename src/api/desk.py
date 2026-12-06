@@ -253,3 +253,44 @@ def desk_revision(pid: str, rev_id: str) -> dict[str, Any]:
 @router.get("/health")
 def desk_health() -> dict[str, Any]:
     return {"ok": True, "time": time.time(), "projects": len(srv._list_projects())}
+
+
+@router.get("/llm")
+def desk_llm() -> dict[str, Any]:
+    """Which model is answering, how it authenticates, and recent calls (latency, tokens, cache hits)."""
+    from src.llm import gateway
+    from src.dpr_validate.kb_client import StandardsKBClient
+
+    st = gateway.status()
+    kb = StandardsKBClient()
+    st["standards_kb"] = kb.health()
+    return st
+
+
+@router.get("/projects/{pid}/parameters")
+def desk_parameters(pid: str) -> dict[str, Any]:
+    d = _proj_dir(pid)
+    reg = _read_json(d / "parameter_register.json", None)
+    if not reg:
+        raise HTTPException(status_code=404, detail="No parameter register yet (runs with the audit when the LLM is available)")
+    return reg
+
+
+@router.post("/standards/ask")
+def desk_standards_ask(payload: dict[str, Any]) -> dict[str, Any]:
+    """Answer a codal question from the IRC/MoRTH/NHAI knowledge base; the answer is shown only if its quote verifies."""
+    from src.dpr_validate.kb_client import StandardsKBClient
+    from src.llm import gateway
+    from src.llm.grounded import grounded_answer
+
+    q = str(payload.get("question") or "").strip()
+    if not q:
+        raise HTTPException(status_code=400, detail="question required")
+    passages = StandardsKBClient().search(q, top_k=int(payload.get("top_k") or 8))
+    if not passages:
+        raise HTTPException(status_code=503, detail="Standards knowledge base not reachable")
+    if not gateway.available():
+        return {"question": q, "answer": None, "passages": passages, "note": "LLM unavailable: showing retrieved clauses only"}
+    ans = grounded_answer(q, passages)
+    return {"question": q, **ans,
+            "passages": [{k: p.get(k) for k in ("document", "pdf_page", "clause", "text")} for p in passages]}

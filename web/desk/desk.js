@@ -38,6 +38,7 @@
     { id: 'S6', name: 'Cost & BOQ integrity', what: 'Broken formulas, RECAP summation, Qty × Rate = Amount, duplicate items.' },
     { id: 'S7', name: 'IRC / MoRTH / NHAI standards', what: 'Shoulders, median, PROW, curve radii, crust layers and circular currency against the standards KB.' },
     { id: 'S8', name: 'Completeness gate', what: '17 mandatory NHAI DPR deliverables present, partial or missing.' },
+    { id: 'S9', name: 'Parameter register (AI, verified)', what: 'Gemini extracts length, design speed, lanes, ROW, shoulders, MSA, CBR, cost, structure counts and EIRR from every volume with a verbatim quote; each quote and number is verified against the page before values are compared.' },
   ];
   const DELIVERABLES = [
     ['MAIN_DPR', 'Main DPR / Feasibility Report', /draft\s*dpr|main\s*report|feasibility|dpr\s*report/i, 'MoRTH DPR RFP / SOP'],
@@ -285,6 +286,15 @@
       for (const f of files) fd.append('files', f, f.name);
       return api('/api/validation/run', { method: 'POST', body: fd });
     },
+    async parameters(pid) {
+      if (pid === DEMO_ID) return api(BASE + 'demo/parameter_register.json');
+      return api(`/api/desk/projects/${encodeURIComponent(pid)}/parameters`);
+    },
+    askCodes: (question) => api('/api/desk/standards/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }) }),
+    async llm() {
+      if (!this.live) return null;
+      try { return await api('/api/desk/llm'); } catch { return null; }
+    },
     job: (id) => api(`/api/validation/jobs/${encodeURIComponent(id)}`),
     cancel: (id) => api(`/api/validation/jobs/${encodeURIComponent(id)}/cancel`, { method: 'POST' }),
     revision: (pid, rev) => api(`/api/desk/projects/${encodeURIComponent(pid)}/revisions/${encodeURIComponent(rev)}`),
@@ -374,7 +384,7 @@
     const r = route();
     const main = $('#main');
     $('#modePill').hidden = false;
-    $('#modePill').textContent = store.live ? 'LIVE · engine connected' : 'DEMO · offline replay';
+    $('#modePill').textContent = store.live ? `LIVE · ${store.llmLabel || 'engine connected'}` : 'DEMO · offline replay';
     $('#chatFab').hidden = !store.live;
     if (!store.live) { $('#chatBox').hidden = true; document.body.classList.remove('chat-docked'); }
     if (r.stage === 'home') { S.pid = null; S.proj = null; renderStepper(null); crumbs([]); return renderHome(main); }
@@ -451,7 +461,7 @@
         <div class="lead">
           <div class="eyebrow" style="color:#A9B4CA">NHAI · DPR appraisal</div>
           <h1>Every observation traced to its page, its value and the clause it fails.</h1>
-          <p>The desk reads the whole DPR — reports, schedules, drawings, BOQ and cost estimate — runs eight deterministic validation suites,
+          <p>The desk reads the whole DPR — reports, schedules, drawings, BOQ and cost estimate — runs eight deterministic validation suites plus a Gemini parameter register whose every value is checked verbatim against its page,
           and hands the officer a queue of evidence-linked findings to confirm, dismiss or refer. Nothing reaches the consultant without an officer’s decision.</p>
           <div class="row">
             ${store.live ? '<a class="btn amber" href="#/new">+ New DPR appraisal</a>' : ''}
@@ -462,7 +472,7 @@
           <div class="eyebrow" style="margin-bottom:10px">How the desk works</div>
           <ul class="principles">
             <li><span class="ic">1</span><span><b>Gate first.</b> 17 mandatory deliverables are checked before technical appraisal starts.</span></li>
-            <li><span class="ic">2</span><span><b>Deterministic checks.</b> Arithmetic, chainages, spans and code clauses are computed, not generated.</span></li>
+            <li><span class="ic">2</span><span><b>Deterministic checks.</b> Arithmetic, chainages, spans and code clauses are computed, not generated. Model output is used only where its quote is found in the source.</span></li>
             <li><span class="ic">3</span><span><b>Evidence chain.</b> Document → page/sheet/row → extracted value → requirement → delta → action.</span></li>
             <li><span class="ic">4</span><span><b>Officer decides.</b> Machine findings stay marked until confirmed, dismissed or referred; every decision is logged.</span></li>
             <li><span class="ic">5</span><span><b>Revision aware.</b> A resubmission is compared with the last run: resolved, persisting, new.</span></li>
@@ -693,7 +703,7 @@
       <div class="page-head"><div><div class="eyebrow">Stage 3</div><h1>Automated audit</h1>
       <p>Extraction (Docling tables, vector-CAD data bands, Excel streaming, PPTX, KMZ) feeds canonical schedules; eight suites then compare them with each other and with the IRC / MoRTH / NHAI standards knowledge base.</p></div>
       <span class="grow"></span>${rep ? `<a class="btn pri" href="#/p/${encodeURIComponent(p.project_id)}/review">Start officer review →</a>` : ''}</div>
-      <div id="jobBox"></div>
+      <div id="jobBox"></div><div id="aiBox"></div>
       ${rep ? `<div class="card pad" style="margin-bottom:14px"><div class="row"><b>Last run</b><span class="mono muted">${esc(fmtDate(rep.generated_at))}</span><span class="tag">${(rep.documents_checked || []).length} documents</span><span class="tag">${rep.observations.length} observations</span>${(p.revisions || []).length ? `<span class="tag">${p.revisions.length} earlier run(s) archived</span>` : ''}</div></div>` : ''}
       <div class="grid g4">${SUITES.map((s) => {
         const c = counts[s.id];
@@ -706,6 +716,17 @@
       }).join('')}</div>`;
     $$('[data-suite]', main).forEach((a) => a.addEventListener('click', () => { S.f = { ...S.f, suite: a.dataset.suite, sev: '', status: '' }; S.lens = 'queue'; }));
     if (running || S.jobId) pollJob(p, job ? job.job_id : S.jobId);
+    store.llm().then((st) => {
+      if (!st || !$('#aiBox')) return;
+      const kb = st.standards_kb || {};
+      const sm = st.summary || {};
+      $('#aiBox').innerHTML = `<div class="card pad" style="margin-bottom:14px"><div class="row"><b>AI layer</b>
+        <span class="tag">${esc(st.provider === 'vertex' ? 'Gemini on Vertex AI · ' + (st.auth || 'ADC') : st.provider)}</span>
+        ${(st.models || []).map((m) => `<span class="tag">${esc(m)}</span>`).join('')}
+        <span class="tag">Standards KB: ${esc(kb.ok ? `${kb.mode || 'remote'} · ${kb.points_count} clauses` : 'offline')}</span>
+        ${sm.live_calls != null ? `<span class="tag">${sm.live_calls} live calls · ${sm.cache_hits} cached · ${sm.tokens_in + sm.tokens_out} tokens · ${sm.mean_latency_ms} ms avg</span>` : ''}</div>
+        <p class="muted" style="margin:6px 0 0;font-size:12.5px">AI is used for extraction (figures, parameters) and for two cross-checks; every model statement must quote the page it relies on and is discarded if the quote or its numbers are not found there. Responses are cached, so a re-run is reproducible.</p></div>`;
+    });
   }
   function pollJob(p, id) {
     const box = $('#jobBox');
@@ -777,7 +798,7 @@
       </div>
       <div class="lenses no-print">
         <div class="seg" role="group" aria-label="Lens">
-          ${[['queue', 'Review queue'], ['corridor', 'Corridor lens'], ['structures', 'Structure matrix'], ['heatmap', 'Document heatmap'], ['completeness', 'Completeness']].map(([k, t]) => `<button data-lens="${k}" aria-pressed="${S.lens === k}">${t}</button>`).join('')}
+          ${[['queue', 'Review queue'], ['corridor', 'Corridor lens'], ['structures', 'Structure matrix'], ['params', 'Parameter register'], ['codes', 'Ask the codes'], ['heatmap', 'Document heatmap'], ['completeness', 'Completeness']].map(([k, t]) => `<button data-lens="${k}" aria-pressed="${S.lens === k}">${t}</button>`).join('')}
         </div>
         <span class="grow"></span>
         <span class="ai-flag" title="Every finding is machine-generated and needs an officer decision before it reaches the consultant">⚑ Machine-generated findings — officer decision required</span>
@@ -786,7 +807,7 @@
     $$('[data-sev]', main).forEach((b) => b.addEventListener('click', () => { S.f.sev = S.f.sev === b.dataset.sev ? '' : b.dataset.sev; S.lens = 'queue'; renderReview(main, p); }));
     $$('[data-lens]', main).forEach((b) => b.addEventListener('click', () => { S.lens = b.dataset.lens; renderReview(main, p); }));
     const lens = $('#lens');
-    ({ queue: lensQueue, corridor: lensCorridor, structures: lensStructures, heatmap: lensHeatmap, completeness: lensCompleteness }[S.lens] || lensQueue)(lens, p);
+    ({ queue: lensQueue, corridor: lensCorridor, structures: lensStructures, params: lensParams, codes: lensCodes, heatmap: lensHeatmap, completeness: lensCompleteness }[S.lens] || lensQueue)(lens, p);
   }
 
   function lensQueue(el, p) {
@@ -955,7 +976,9 @@
         try {
           const r = await store.lookup(p.project_id, `${o.title}. ${o.evidence_a?.raw_value || ''}`.slice(0, 400));
           const ps = (r.passages || []).slice(0, 5);
-          out.innerHTML = ps.length ? ps.map((x) => `<div class="passage"><div class="src">${esc(x.book_title)} · p. ${esc(x.page_number)}</div>${esc(String(x.text || '').slice(0, 420))}</div>`).join('') : '<div class="muted">No passages found.</div>';
+          const vf = r.verification || {};
+          const ans = r.answer ? `<div class="act" style="margin-top:8px;background:#F5F8FF;border-color:#C9D6F2"><div class="lbl" style="color:var(--brand)">Answer · ${esc(r.model || '')}${vf.sentences != null ? ` · ${vf.verified}/${vf.sentences} sentences verified against passages` : ''}</div>${esc(r.answer)}</div>` : '';
+          out.innerHTML = ans + (ps.length ? ps.map((x) => `<div class="passage"><div class="src">${esc(x.book_title)} · p. ${esc(x.page_number)}</div>${esc(String(x.text || '').slice(0, 420))}</div>`).join('') : '<div class="muted">No passages found.</div>');
         } catch (e) { out.innerHTML = `<div class="muted">Lookup unavailable: ${esc(e.message)}</div>`; }
       });
     }
@@ -1093,6 +1116,78 @@
       </tbody></table></div>
       <div class="card-b legend"><span><i style="background:var(--crit-bg);border:1px solid var(--crit)"></i>Span differs from the other volumes</span><span><i style="background:var(--major-bg);border:1px solid var(--major)"></i>Chainage differs</span><span class="muted">Built from the evidence of Suite 4 findings; hover a cell for its page/sheet.</span></div></div>`;
     $$('[data-open]', el).forEach((b) => b.addEventListener('click', () => { S.sel = b.dataset.open; S.lens = 'queue'; S.f = { ...S.f, sev: '', suite: '', status: '', doc: '', q: '' }; renderReview($('#main'), p); }));
+  }
+
+  // Parameter register: model-extracted, quote-verified headline parameters across volumes.
+  async function lensParams(el, p) {
+    el.innerHTML = '<div class="card empty"><div class="spin" style="margin:0 auto 10px"></div>Loading parameter register…</div>';
+    let reg;
+    try { reg = await store.parameters(p.project_id); } catch (e) {
+      el.innerHTML = `<div class="card empty">No parameter register for this project yet. It is built by Suite 9 during the audit when the Gemini model is available (${esc(e.message)}).</div>`;
+      return;
+    }
+    const v = reg.verification || {};
+    const stCls = { MISMATCH: 'bad', CONSISTENT: '', SINGLE_SOURCE: '', NOT_STATED: 'none' };
+    const stTag = (st) => st === 'MISMATCH' ? '<span class="sev Critical">MISMATCH</span>' : st === 'CHECK_BASIS' ? '<span class="sev Advisory" title="Values differ but the headings show different definitions (e.g. incl. utility shifting)">confirm basis</span>' : st === 'CONSISTENT' ? '<span class="st CONFIRMED_BY_OFFICER">consistent</span>' : st === 'SINGLE_SOURCE' ? '<span class="tag">one source</span>' : '<span class="muted">not stated</span>';
+    const docs = [...new Set(reg.parameters.flatMap((r) => r.values.map((x) => x.doc)))];
+    el.innerHTML = `
+      <div class="grid g4" style="margin-bottom:12px">
+        ${kpi(v.claims_total ?? '—', 'statements extracted by the model')}
+        ${kpi(v.verified ?? '—', 'verified verbatim on the cited page', 'var(--ok)')}
+        ${kpi(v.rejected ?? '—', 'rejected (quote or number not in source)', 'var(--crit)')}
+        ${kpi(v.rate != null ? Math.round(v.rate * 100) + '%' : '—', 'verification rate')}
+      </div>
+      <div class="card"><div class="card-h"><h3>Key-parameter register</h3><span class="muted" style="font-size:12.5px">Whole-project values as each volume states them · model: ${esc((reg.llm || []).join(', ') || '—')} · ${esc(fmtDate(reg.generated_at))}</span></div>
+      <div style="overflow:auto"><table class="mx"><thead><tr><th>Parameter</th><th>Status</th>${docs.map((d) => `<th title="${esc(d)}">${esc(shortDoc(d))}</th>`).join('')}</tr></thead><tbody>
+      ${reg.parameters.filter((r) => r.values.length).map((r) => {
+        const vals = r.values.map((x) => +x.value);
+        const modeV = vals.sort((a, b) => vals.filter((y) => y === b).length - vals.filter((y) => y === a).length)[0];
+        return `<tr><td><b>${esc(r.label)}</b><div class="muted mono" style="font-size:11px">${esc(r.unit)}</div></td><td>${stTag(r.status)}</td>
+        ${docs.map((d) => { const x = r.values.find((y) => y.doc === d); if (!x) return '<td class="c none">—</td>';
+          const off = (r.status === 'MISMATCH' || r.status === 'CHECK_BASIS') && +x.value !== modeV;
+          return `<td class="c ${off ? (r.status === 'MISMATCH' ? 'bad' : 'warn') : ''}" data-tip="${esc(`<b>${esc(shortDoc(d))} p.${esc(x.page)}</b>${x.label ? `<br>Heading: “${esc(x.label)}”` : ''}<br>“${esc(x.quote)}”`)}">${esc(x.value)} <span style="font-size:11px">${esc(x.unit)}</span><div class="muted" style="font-size:10.5px">p. ${esc(x.page)}</div></td>`; }).join('')}</tr>`;
+      }).join('')}
+      </tbody></table></div>
+      <div class="card-b legend"><span><i style="background:var(--crit-bg);border:1px solid var(--crit)"></i>Differs from the other volumes (raised as a Suite 9 finding)</span><span><i style="background:var(--major-bg);border:1px solid var(--major)"></i>Differs, but headings show a different definition (Advisory: confirm basis)</span><span class="muted">Hover a value for its heading and verbatim quote. Only like-for-like whole-project figures are compared.</span>
+      ${reg.parameters.filter((r) => !r.values.length).length ? `<span class="muted">Not stated in any volume: ${reg.parameters.filter((r) => !r.values.length).map((r) => esc(r.label)).join(', ')}</span>` : ''}</div></div>
+      ${(() => { const ctx = reg.parameters.filter((r) => (r.context || []).length); return ctx.length ? `<details class="card" style="margin-top:12px"><summary class="card-h" style="cursor:pointer"><h3>Other figures found (${ctx.reduce((n, r) => n + r.context.length, 0)})</h3><span class="muted" style="font-size:12.5px">existing-road, new-construction-only, segment or differently-defined values — shown for context, not compared</span></summary>
+        <div class="card-b"><table class="mx"><thead><tr><th>Parameter</th><th>Document</th><th>Value</th><th>Basis</th><th>Heading in source</th><th>Quote</th></tr></thead><tbody>
+        ${ctx.flatMap((r) => r.context.map((x) => `<tr><td>${esc(r.label)}</td><td>${esc(shortDoc(x.doc))} <span class="muted">p.${esc(x.page)}</span></td><td class="c">${esc(x.value)} ${esc(x.unit)}</td><td style="font-size:12px">${esc(String(x.basis || '').replace(/_/g, ' '))}${x.scope && x.scope !== 'whole_project' ? ' · ' + esc(x.scope) : ''}</td><td style="font-size:12px">${esc(x.label || '')}</td><td style="font-size:12px">“${esc(String(x.quote || '').slice(0, 140))}”</td></tr>`)).join('')}
+        </tbody></table></div></details>` : ''; })()}
+      <details class="card" style="margin-top:12px"><summary class="card-h" style="cursor:pointer"><h3>Rejected model statements (${(reg.rejected || []).length})</h3><span class="muted" style="font-size:12.5px">shown for transparency; never used for findings</span></summary>
+        <div class="card-b"><table class="mx"><thead><tr><th>Document</th><th>Parameter</th><th>Value</th><th>Quote given by model</th><th>Why rejected</th></tr></thead><tbody>
+        ${(reg.rejected || []).slice(0, 80).map((x) => `<tr><td>${esc(shortDoc(x.doc))}</td><td class="mono">${esc(x.parameter)}</td><td class="c">${esc(x.value)} ${esc(x.unit)}</td><td style="font-size:12px">“${esc(String(x.quote || '').slice(0, 160))}”</td><td style="font-size:12px">${esc(x.reason)}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">None.</td></tr>'}
+        </tbody></table></div></details>`;
+    const tip = $('#tip');
+    $$('[data-tip]', el).forEach((c) => {
+      c.addEventListener('mousemove', (e) => { tip.innerHTML = c.dataset.tip; tip.hidden = false; tip.style.left = Math.min(e.clientX + 12, innerWidth - 350) + 'px'; tip.style.top = e.clientY + 14 + 'px'; });
+      c.addEventListener('mouseleave', () => { tip.hidden = true; });
+    });
+  }
+
+  // Ask IRC / MoRTH / NHAI: an answer is shown only when its quote is found verbatim in a retrieved clause.
+  function lensCodes(el, p) {
+    const samples = ['Minimum right of way for a 4-lane highway under IRC:SP:84?', 'Vertical clearance for an LVUP on a 4-lane NH?',
+      'Design period for flexible pavement on a National Highway (IRC:37)?', 'Paved shoulder width for 2-lane in open country (IRC:SP:73)?'];
+    el.innerHTML = `<div class="card"><div class="card-h"><h3>Ask the codes</h3><span class="muted" style="font-size:12.5px">IRC · MoRTH · NHAI circulars in the standards knowledge base. The answer is withheld unless its quote is found verbatim in a retrieved clause.</span></div>
+      <div class="card-b">${store.live && !p.demo ? `<form id="cqF" style="display:flex;gap:8px"><input id="cqQ" type="search" style="flex:1" placeholder="e.g. What vertical clearance is required at a VUP on a 4-lane NH?"><button class="btn pri">Ask</button></form>
+        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${samples.map((q) => `<button class="btn sm" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+        <div id="cqOut" style="margin-top:12px"></div>` : '<div class="muted">Available when the desk is connected to the server (not in demo mode).</div>'}</div></div>`;
+    const out = $('#cqOut', el);
+    const ask = async (q) => {
+      if (!q) return;
+      out.innerHTML = '<div class="muted"><span class="spin" style="display:inline-block;vertical-align:middle;margin-right:8px"></span>Searching the codes…</div>';
+      try {
+        const r = await store.askCodes(q);
+        const c = r.citation || {};
+        const head = r.verified
+          ? `<div class="act" style="background:#F1F8F3;border-color:#BFDCC8"><div class="lbl" style="color:var(--ok)">Verified answer · ${esc(c.document || '')} p.${esc(c.pdf_page || '')}${c.clause ? ' · cl. ' + esc(c.clause) : ''} · ${esc(r.model || '')}</div><div style="font-size:15px;margin:4px 0"><b>${esc(r.value)}</b> — ${esc(r.answer)}</div><div class="muted" style="font-size:12.5px">“${esc(r.quote)}”</div></div>`
+          : `<div class="act" style="background:#FBF7EE;border-color:#E8D9B0"><div class="lbl" style="color:var(--major)">No verified answer</div>${esc(r.reason || r.note || 'The retrieved clauses do not state this.')} Read the clauses below.</div>`;
+        out.innerHTML = head + `<div style="margin-top:10px"><div class="lbl muted" style="margin-bottom:4px">Retrieved clauses</div>${(r.passages || []).slice(0, 6).map((x) => `<div class="card-b" style="border-top:1px solid var(--line);font-size:12.5px"><b>${esc(x.document)}</b> <span class="muted">p.${esc(x.pdf_page)}${x.clause ? ' · cl. ' + esc(x.clause) : ''}</span><div style="white-space:pre-wrap;max-height:120px;overflow:auto">${esc(String(x.text || '').slice(0, 700))}</div></div>`).join('')}</div>`;
+      } catch (e) { out.innerHTML = `<div class="muted">Could not answer: ${esc(e.message)}</div>`; }
+    };
+    $('#cqF', el)?.addEventListener('submit', (e) => { e.preventDefault(); ask($('#cqQ', el).value.trim()); });
+    $$('[data-q]', el).forEach((b) => b.addEventListener('click', () => { $('#cqQ', el).value = b.dataset.q; ask(b.dataset.q); }));
   }
 
   // Document × suite heatmap: where the DPR is weakest.
@@ -1458,5 +1553,9 @@
   });
   window.addEventListener('hashchange', render);
   window.addEventListener('resize', () => { if (S.lens === 'corridor' && route().stage === 'review') { clearTimeout(S._rz); S._rz = setTimeout(render, 150); } });
-  store.init().then(render);
+  store.init().then(async () => {
+    const st = await store.llm();
+    if (st) store.llmLabel = st.provider === 'vertex' ? `${(st.models || [])[0] || 'Gemini'} · Vertex ADC` : st.provider === 'offline' ? 'deterministic only' : st.provider;
+    render();
+  });
 })();

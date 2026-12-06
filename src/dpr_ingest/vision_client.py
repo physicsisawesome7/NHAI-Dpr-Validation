@@ -120,9 +120,12 @@ class OpenCodeVisionClient:
 
     def __init__(self, project_id: str = "default") -> None:
         load_dotenv(".env")
+        from src.llm import gateway
+
+        self.use_gemini = gateway.provider() == "vertex"
         self.api_key = os.environ.get("OPENCODE_API_KEY", "").strip()
-        if not self.api_key:
-            raise RuntimeError("OPENCODE_API_KEY is missing in environment or .env")
+        if not self.api_key and not self.use_gemini:
+            raise RuntimeError("No vision model: configure Vertex ADC (VERTEX_PROJECT) or OPENCODE_API_KEY")
         self.base_url = os.environ.get("OPENCODE_BASE_URL", DEFAULT_BASE_URL).rstrip("/")
         self.model = os.environ.get("OPENCODE_VISION_MODEL", DEFAULT_VISION_MODEL).strip()
         self.session_id = f"nhai-dpr-{project_id}"
@@ -137,6 +140,28 @@ class OpenCodeVisionClient:
         prompt = _SKILL_PROMPTS[chosen_skill]
         if context_hint:
             prompt = f"Document context: {context_hint}\n\n{prompt}"
+
+        if self.use_gemini:
+            from io import BytesIO
+
+            from src.llm import gateway
+
+            buf = BytesIO()
+            img = image.convert("RGB")
+            img.thumbnail((2048, 2048))
+            img.save(buf, format="PNG")
+            res = gateway.generate(
+                prompt + "\nReturn one JSON object only.",
+                images=[(buf.getvalue(), "image/png")],
+                schema={"type": "object"},
+                max_tokens=6000,
+                task=f"vision:{chosen_skill}",
+            )
+            parsed = res.data if isinstance(res.data, dict) else _extract_json_object(res.text)
+            parsed["_model"] = res.model
+            parsed["_skill"] = chosen_skill
+            parsed["_tokens"] = res.tokens_in + res.tokens_out
+            return parsed
 
         data_url = _image_to_data_url(image)
         payload = {
